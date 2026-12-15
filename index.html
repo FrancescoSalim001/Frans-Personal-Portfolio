@@ -152,14 +152,20 @@
                         Ideas into real work. I study nursing at STIKES Elisabeth Semarang, hold a Music Production degree from UIC College BSD, publish music and drumming under my personal account franssalim122, and build across custom clothing, hats, and logos, Foley sound design, video editing, coding, and servers.
                     </p>
                     
-                    <div class="mt-10 flex flex-wrap items-center gap-4">
-                        <button type="button" onclick="switchView('music')" class="px-6 py-3.5 rounded-lg bg-amberAccent text-obsidian font-semibold text-sm hover:bg-amber-300 transition-colors">
-                            Open Music Production Section →
+                    <div class="mt-10 flex flex-wrap items-center gap-3">
+                        <button type="button" onclick="switchView('music')" class="px-5 py-3 rounded-lg bg-amberAccent text-obsidian font-semibold text-sm hover:bg-amber-300 transition-colors">
+                            Music Notes →
                         </button>
-                        <button type="button" onclick="switchView('biomedik')" class="px-6 py-3.5 rounded-lg bg-emeraldAccent text-obsidian font-semibold text-sm hover:bg-emerald-300 transition-colors">
-                            Open Human Biomedicine Section →
+                        <button type="button" onclick="switchView('biomedik')" class="px-5 py-3 rounded-lg bg-emeraldAccent text-obsidian font-semibold text-sm hover:bg-emerald-300 transition-colors">
+                            Biomedicine →
                         </button>
-                        <a href="#projects" class="px-6 py-3.5 rounded-lg bg-slateCard border border-borderSubtle text-white font-medium text-sm hover:border-cyanAccent transition-colors">
+                        <button type="button" onclick="switchView('ads')" class="px-5 py-3 rounded-lg bg-cyanAccent text-obsidian font-semibold text-sm hover:bg-sky-300 transition-colors">
+                            Ads &amp; Video →
+                        </button>
+                        <button type="button" onclick="switchView('apparel')" class="px-5 py-3 rounded-lg bg-slateCard border border-amberAccent/60 text-amberAccent font-semibold text-sm hover:border-amberAccent transition-colors">
+                            Apparel &amp; Logos →
+                        </button>
+                        <a href="#projects" class="px-5 py-3 rounded-lg bg-slateCard border border-borderSubtle text-white font-medium text-sm hover:border-cyanAccent transition-colors">
                             Explore Projects
                         </a>
                     </div>
@@ -192,9 +198,9 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="mb-8">
                     <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">Separate Views Inside This Website</span>
-                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Dedicated Music Production &amp; Biomedicine Repositories</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Notes, Workflows &amp; Studio Guides</h2>
                     <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-3xl">
-                        The Music Production and Human Biomedicine sections have their own tabs inside this page so notes stay easy to read and can be downloaded directly.
+                        Each topic has its own tab inside this page so the notes stay easy to read and can be downloaded as a PDF or plain text file whenever needed.
                     </p>
                 </div>
 
@@ -250,9 +256,9 @@
                                 <span>DEDICATED VIEW 03</span>
                                 <span>INSTAGRAM &amp; BUSINESS MEDIA</span>
                             </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Business Ads &amp; Daily Video Editing Docs</h3>
+                            <h3 class="text-xl font-bold text-white mb-2">Ads &amp; Daily Video Editing Notes</h3>
                             <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                                Practical tips and workflows for business ads, daily company video edits, hook pacing, aspect ratios, caption clarity, and Instagram publishing with direct file downloads.
+                                Stuff I picked up editing company videos every day and running ads in high school—keeping timelines fast, hooking people in the first couple seconds, and getting Instagram posts out cleanly.
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-borderSubtle">
@@ -272,9 +278,9 @@
                                 <span>DEDICATED VIEW 04</span>
                                 <span>ECLIPSE_STUDIO.ID • 13 CLIENTS</span>
                             </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Custom T-Shirts, Clothes, Hats &amp; Logos Docs</h3>
+                            <h3 class="text-xl font-bold text-white mb-2">Apparel, Hats &amp; Logos Studio Notes</h3>
                             <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                                Practical studio tips for custom t-shirts, garments, hats, and logos—covering hierarchy, contrast, print resolution, placement sizing, fabric/embroidery considerations, and client revision flow with direct file downloads.
+                                What actually matters when making custom shirts, hats, and logos at Eclipse_Studio.ID—keeping small marks readable, avoiding awkward seams, and handing off clean files without endless back-and-forth.
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-borderSubtle">
@@ -436,9 +442,9 @@
                                 <h3 class="text-xl font-bold text-white">Advertising Team Member &amp; Multimedia Content Editor</h3>
                                 <p class="text-sm text-cyanAccent font-medium mt-0.5">Family Businesses (Housing Development &amp; Psychology Context)</p>
                             </div>
-                            <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-obsidian border border-borderSubtle text-slate-400 w-fit">
-                                High School Tenure
-                            </span>
+                            <button type="button" onclick="switchView('ads')" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-obsidian border border-cyanAccent/50 text-cyanAccent hover:border-cyanAccent w-fit">
+                                Open Ads &amp; Video Notes →
+                            </button>
                         </div>
                         <p class="text-slate-300 text-sm leading-relaxed mb-5">
                             Helped with ads for family businesses during high school, putting together promotional graphics, editing company videos every day, and posting updates on Instagram.
@@ -457,9 +463,9 @@
                                 <h3 class="text-xl font-bold text-white">Founder &amp; Designer at Eclipse_Studio.ID</h3>
                                 <p class="text-sm text-amberAccent font-medium mt-0.5">Custom T-Shirts, Clothes, Hats, Logos &amp; Discord Bots</p>
                             </div>
-                            <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-obsidian border border-borderSubtle text-slate-400 w-fit">
-                                Started June 21, 2025 • 13 Clients
-                            </span>
+                            <button type="button" onclick="switchView('apparel')" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-obsidian border border-amberAccent/50 text-amberAccent hover:border-amberAccent w-fit">
+                                Open Apparel &amp; Logos Notes →
+                            </button>
                         </div>
                         <p class="text-slate-300 text-sm leading-relaxed mb-5">
                             Started Eclipse_Studio.ID on June 21, 2025 and have worked with 13 clients so far on custom clothes, hats, t-shirts, and logos, plus Discord bot builds when clients ask for them.
@@ -1085,7 +1091,7 @@
                         <div class="font-mono text-xs text-emeraldAccent mb-2">08 • ENDOCRINE</div>
                         <h2 class="text-base font-bold text-white mb-2">Glands, Hormones &amp; Feedback</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Negative/positive feedback; hypothalamus &amp; pituitary (GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin), thyroid/parathyroid (T3/T4, calcitonin, PTH), adrenals (aldosterone, cortisol, epinephrine/norepinephrine), pancreas (insulin, glucagon), pineal, thymus, gonads.
+                            Negative/positive feedback; hypothalamus &amp; pituitary (GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin), thyroid/parathyroid (T3/T4, calcitonin, PTH), adrenals (aldosterone, cortisol, epi/norepinephrine), pancreas (insulin, glucagon), pineal, thymus, gonads.
                         </p>
                     </article>
 
@@ -1093,7 +1099,7 @@
                         <div class="font-mono text-xs text-emeraldAccent mb-2">09 • CARDIOVASCULAR</div>
                         <h2 class="text-base font-bold text-white mb-2">Heart, Conduction &amp; Vessels</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Pericardium, 4 chambers, AV &amp; semilunar valves, SA node -> AV node -> bundle of His -> branches -> Purkinje fibers, S1/S2 sounds, CO = HR × SV, arteries/capillaries/veins, and pulmonary vs. systemic flow.
+                            Pericardium, 4 chambers, AV &amp; semilunar valves, SA node -> AV node -> bundle of His -> branches -> Purkinje fibers, S1/S2 sounds, CO = HR × SV, arteries, capillaries/veins, and pulmonary vs. systemic flow.
                         </p>
                     </article>
 
@@ -1185,15 +1191,15 @@
                 <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-slateCard border border-borderSubtle text-xs font-mono text-cyanAccent mb-5">
                     <span>BUSINESS ADS &amp; DAILY VIDEO EDITING</span>
                     <span class="text-slate-600">/</span>
-                    <span>INSTAGRAM &amp; BRAND MEDIA</span>
+                    <span>INSTAGRAM &amp; COMPANY CLIPS</span>
                     <span class="text-slate-600">/</span>
-                    <span>WORKFLOW ARCHIVE</span>
+                    <span>ROUGH EDITING NOTES</span>
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-4xl">
-                    Business Ads &amp; Daily Video Editing Tips
+                    Ads &amp; Daily Video Editing Notes
                 </h1>
                 <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
-                    Practical tips and repeatable workflows for creating business ads, editing company videos every day, and publishing consistently on Instagram without burning out.
+                    Things I picked up making ads and editing company videos every day for family businesses in high school—keeping daily cuts fast, hooking scrollers early, and getting Instagram posts out cleanly.
                 </p>
             </div>
         </header>
@@ -1203,9 +1209,9 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">Direct File Download</span>
-                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Business Ads &amp; Daily Video Editing Guide</h2>
+                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Ads &amp; Video Editing Notes</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                        Download the complete reference covering hooks, daily batching, pacing, captions, aspect ratios, and clean export settings.
+                        Grab the short notes on templates, rough cuts, hooks, captions, safe zones, and Instagram checks.
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-3 shrink-0">
@@ -1219,63 +1225,63 @@
             </div>
         </section>
 
-        <!-- Comprehensive Ads & Video Modules -->
+        <!-- Ads & Video Notes -->
         <section class="py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
                 <div class="grid md:grid-cols-2 gap-6">
                     <article class="bg-slateCard rounded-xl p-6 card-border">
-                        <div class="font-mono text-xs text-cyanAccent mb-2">01 • DAILY EDITING SYSTEM &amp; BATCHING</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Staying Fast on Daily Company Edits</h2>
+                        <div class="font-mono text-xs text-cyanAccent mb-2">01 • DAILY EDITS &amp; TEMPLATES</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Not Starting From Zero Every Day</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li><strong class="text-white">Consistent Templates:</strong> Reuse a clean base timeline with preset text styles, audio levels, and brand color swatches so daily cuts don't start from scratch.</li>
-                            <li><strong class="text-white">Rough Cut First:</strong> Trim dead air and keep only beats that move the message forward before touching transitions, effects, or color grades.</li>
-                            <li><strong class="text-white">Organized Bins:</strong> Separate raw clips, B-roll, voiceovers, music/SFX, and exports into clear folders before opening the timeline.</li>
+                            <li>When you have to put out company videos daily, rebuilding fonts, colors, and audio tracks from scratch eats way too much time. Keep one clean base project ready to duplicate.</li>
+                            <li>Do the rough cut first—chop out dead air, pauses, and clips that drag before messing with transitions or color tweaks.</li>
+                            <li>Drop raw footage, B-roll, voiceovers, music/SFX, and exports into labeled folders before touching the timeline so you aren't hunting for files mid-edit.</li>
                         </ul>
                     </article>
 
                     <article class="bg-slateCard rounded-xl p-6 card-border">
-                        <div class="font-mono text-xs text-cyanAccent mb-2">02 • AD STRUCTURE, HOOKS &amp; CTA</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Writing Ads That Hold Attention</h2>
+                        <div class="font-mono text-xs text-cyanAccent mb-2">02 • HOOKS &amp; KEEPING IT SIMPLE</div>
+                        <h2 class="text-lg font-bold text-white mb-3">First Few Seconds &amp; One Main Point</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li><strong class="text-white">First 2–3 Seconds:</strong> Open with a clear visual or direct statement tied to the viewer's problem, product, or curiosity instead of a slow logo intro.</li>
-                            <li><strong class="text-white">One Core Message per Ad:</strong> Keep each ad focused on one main takeaway or offer so the viewer isn't overwhelmed by competing points.</li>
-                            <li><strong class="text-white">Clear Next Step:</strong> End with a simple, specific call to action (where to look, what to check, or how to reach out) that matches the visuals.</li>
+                            <li>People scroll fast on Instagram—open right away with the actual subject, problem, or strongest visual in the first 2–3 seconds instead of a slow logo fade-in.</li>
+                            <li>Stick to one main message or offer per clip. Trying to cram five different points into one short ad usually makes people tune out.</li>
+                            <li>End with one clear next step (where to look, what to check, or how to message) that actually matches what the video showed.</li>
                         </ul>
                     </article>
 
                     <article class="bg-slateCard rounded-xl p-6 card-border">
-                        <div class="font-mono text-xs text-cyanAccent mb-2">03 • PACING, CUTS &amp; VISUAL CLARITY</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Rhythm, B-Roll &amp; On-Screen Text</h2>
+                        <div class="font-mono text-xs text-cyanAccent mb-2">03 • CUTS, B-ROLL &amp; ON-SCREEN TEXT</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Pacing &amp; Keeping Text Readable</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li><strong class="text-white">Purposeful Cuts:</strong> Cut on action, phrase endings, or visual shifts—avoid random flashy transitions that distract from the product or story.</li>
-                            <li><strong class="text-white">Show, Don't Just Tell:</strong> Pair spoken lines or captions with relevant B-roll showing the space, product details, or real use cases.</li>
-                            <li><strong class="text-white">Safe Margins &amp; Legibility:</strong> Keep key text and subjects away from platform UI edges and use high contrast or backing shapes over busy footage.</li>
+                            <li>Cut on movement, beat changes, or natural pauses in speech instead of throwing random flashy transitions everywhere.</li>
+                            <li>Show the actual space, product details, or real use case in B-roll while talking about it—seeing it works way better than just talking at the camera.</li>
+                            <li>Keep text and faces out of the bottom and right edges where Reels/Stories buttons sit, and add a subtle backing or contrast so words stay readable over busy clips.</li>
                         </ul>
                     </article>
 
                     <article class="bg-slateCard rounded-xl p-6 card-border">
-                        <div class="font-mono text-xs text-cyanAccent mb-2">04 • SOUND, CAPTIONS &amp; INSTAGRAM PUBLISHING</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Audio Polish, Subtitles &amp; Feed Consistency</h2>
+                        <div class="font-mono text-xs text-cyanAccent mb-2">04 • AUDIO, CAPTIONS &amp; FINAL CHECK</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Sound Balance &amp; Before Posting</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li><strong class="text-white">Readable Speech &amp; Balanced Music:</strong> Keep dialogue or voiceover clear and intelligible, with background music tucked underneath so it supports energy without masking words.</li>
-                            <li><strong class="text-white">Captions for Silent Scrollers:</strong> Add concise, accurate captions for viewers watching with sound muted, especially on Instagram Reels and feed videos.</li>
-                            <li><strong class="text-white">Aspect Ratios &amp; Export Check:</strong> Match format to placement (such as 9:16 vertical for Reels/Stories or 4:5 / 1:1 where fitting) and do a full watch-through at normal speed before posting.</li>
+                            <li>Keep voices clear and front-and-center, with background music tucked low enough that you never have to strain to hear what's being said.</li>
+                            <li>Add short, clean captions because plenty of people watch Instagram feeds and Reels on mute.</li>
+                            <li>Match the aspect ratio before exporting (9:16 for Reels/Stories, 4:5 or 1:1 for standard feed posts) and watch the exported file once all the way through at 1x speed to catch typos or audio spikes.</li>
                         </ul>
                     </article>
                 </div>
 
                 <!-- References Block -->
                 <div class="bg-slateCard rounded-xl p-6 md:p-8 border border-borderSubtle">
-                    <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">Official References</span>
-                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Official Video &amp; Instagram Ad References</h2>
+                    <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">Reference Links</span>
+                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Platform Specs &amp; Guidelines</h2>
                     <ul class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
                         <li>
-                            <strong class="text-white">1. Instagram Business — Reels &amp; Video Best Practices:</strong> Official guidance on vertical video formatting, sound, captions, and creative pacing on Instagram.
-                            <a href="https://business.instagram.com/" target="_blank" rel="noopener noreferrer" class="text-cyanAccent hover:underline font-mono ml-1">[https://business.instagram.com/ ↗]</a>
+                            <strong class="text-white">Instagram Business:</strong>
+                            <a href="https://business.instagram.com/" target="_blank" rel="noopener noreferrer" class="text-cyanAccent hover:underline font-mono ml-1">https://business.instagram.com/ ↗</a>
                         </li>
                         <li>
-                            <strong class="text-white">2. Meta Business Help Center — Video Ad Creative Guidelines:</strong> Official documentation covering aspect ratios, safe zones, duration, and ad creative specifications.
-                            <a href="https://www.facebook.com/business/help" target="_blank" rel="noopener noreferrer" class="text-cyanAccent hover:underline font-mono ml-1">[https://www.facebook.com/business/help ↗]</a>
+                            <strong class="text-white">Meta Business Help Center:</strong>
+                            <a href="https://www.facebook.com/business/help" target="_blank" rel="noopener noreferrer" class="text-cyanAccent hover:underline font-mono ml-1">https://www.facebook.com/business/help ↗</a>
                         </li>
                     </ul>
                 </div>
@@ -1310,10 +1316,10 @@
                     <span>13 CLIENTS SERVED</span>
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-4xl">
-                    Custom T-Shirts, Clothes, Hats &amp; Logos Tips
+                    Apparel, Hats &amp; Logos Studio Notes
                 </h1>
                 <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
-                    Practical studio tips from <strong class="text-white">Eclipse_Studio.ID</strong> for designing custom t-shirts, garments, hats, and logos—covering visual hierarchy, print &amp; embroidery constraints, sizing placement, and clean client workflows.
+                    Notes from running <strong class="text-white">Eclipse_Studio.ID</strong> (started June 21, 2025; 13 clients so far)—what actually holds up when making custom shirts, clothes, hats, and logos instead of designs that only look good zoomed in on a screen.
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-3">
@@ -1329,9 +1335,9 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">Direct File Download</span>
-                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Custom Apparel &amp; Logo Design Guide</h2>
+                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Apparel &amp; Logos Studio Notes</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                        Download the complete reference covering logo scalability, front/back shirt layouts, hat/garment considerations, color contrast, and client revisions.
+                        Grab the notes on logo scaling, front/back shirt placement, hat textures, and client file prep.
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-3 shrink-0">
@@ -1345,63 +1351,63 @@
             </div>
         </section>
 
-        <!-- Comprehensive Apparel & Logos Modules -->
+        <!-- Apparel & Logos Notes -->
         <section class="py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
                 <div class="grid md:grid-cols-2 gap-6">
                     <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">01 • LOGO DESIGN &amp; SCALABILITY</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Building Strong Logos &amp; Marks</h2>
+                        <div class="font-mono text-xs text-amberAccent mb-2">01 • LOGOS THAT ACTUALLY SCALE</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Keep Marks Clean Small &amp; Large</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li><strong class="text-white">Silhouette &amp; Readability:</strong> Make sure the core shape and focal point still read clearly at small sizes—like a hat crown, chest badge, or profile icon.</li>
-                            <li><strong class="text-white">Avoid Over-Clutter:</strong> Micro-details, ultra-thin hairlines, and tiny text often blur, fill in, or disappear once scaled down or transferred onto fabric.</li>
-                            <li><strong class="text-white">Light &amp; Dark Versions:</strong> Test marks against both light and dark backgrounds early so contrast stays strong across different garments.</li>
+                            <li>Zoom out until the logo is tiny—if the main shape and text still read like a chest badge, cap front, or profile icon, it's solid.</li>
+                            <li>Skip super-thin hairlines and tiny micro-text; they look sharp on a monitor but blur, bleed, or disappear once printed or stitched onto fabric.</li>
+                            <li>Check light and dark versions early so contrast doesn't fall apart when a client wants both black and white blanks.</li>
                         </ul>
                     </article>
 
                     <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">02 • T-SHIRTS &amp; CLOTHES LAYOUTS</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Front, Back &amp; Garment Composition</h2>
+                        <div class="font-mono text-xs text-amberAccent mb-2">02 • FRONT &amp; BACK SHIRT LAYOUTS</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Placement, Seams &amp; Breathing Room</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li><strong class="text-white">Front vs. Back Balance:</strong> Decide whether the front stays clean and minimal (small chest mark or compact graphic) while the back carries the larger statement piece.</li>
-                            <li><strong class="text-white">Respect Seams &amp; Drape:</strong> Avoid placing critical lettering or focal faces right over shoulder seams, armpits, plackets, or heavy fabric folds.</li>
-                            <li><strong class="text-white">Negative Space &amp; Fabric Tone:</strong> Let the garment color work as part of the composition instead of boxing every graphic inside a rigid rectangle.</li>
+                            <li>Decide the balance upfront: either a clean left-chest mark up front with the big artwork on the back, or one strong front centerpiece without both sides fighting for attention.</li>
+                            <li>Watch out for shoulder seams, collars, pockets, and underarm folds so important lettering or faces don't get cut in half when worn.</li>
+                            <li>Use the shirt color as part of the design instead of trapping every graphic inside a stiff box.</li>
                         </ul>
                     </article>
 
                     <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">03 • HATS &amp; TEXTURED SURFACES</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Designing for Caps, Hats &amp; Texture</h2>
+                        <div class="font-mono text-xs text-amberAccent mb-2">03 • HATS &amp; FABRIC TEXTURE</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Designing for Caps &amp; Rougher Weaves</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li><strong class="text-white">Curved &amp; Structured Panels:</strong> Keep hat graphics bold, centered, and compact enough to sit cleanly on the front panel without curving awkwardly at the edges.</li>
-                            <li><strong class="text-white">Texture Awareness:</strong> Weave, twill, canvas, and stitching affect edge sharpness—bolder shapes hold up much better than delicate gradients or fine strokes.</li>
-                            <li><strong class="text-white">Mockup Reality Check:</strong> Always preview on realistic garment/hat mockups so proportions feel natural when worn, not just flat on a canvas.</li>
+                            <li>Hat crowns curve and have limited vertical room—keep cap graphics compact, centered, and bold so the edges don't warp awkwardly.</li>
+                            <li>Twill, canvas, and heavy cotton texture eat delicate gradients and tiny details; cleaner shapes and solid edges hold up way better.</li>
+                            <li>Test artwork on realistic shirt and cap mockups so sizing looks right on a body, not just floating on a flat artboard.</li>
                         </ul>
                     </article>
 
                     <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">04 • CLIENT WORKFLOW &amp; PRODUCTION PREP</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Working Smoothly with Clients &amp; Print</h2>
+                        <div class="font-mono text-xs text-amberAccent mb-2">04 • CLIENT REVISIONS &amp; EXPORT FILES</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Smooth Commissions From Brief to Print</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li><strong class="text-white">Clarify the Brief Upfront:</strong> Confirm garment/hat style, color, placement (front, back, cap), mood/vibe, and required text before sketching concepts.</li>
-                            <li><strong class="text-white">Clean Revisions:</strong> Group feedback into clear, specific changes per round rather than scattered one-off tweaks.</li>
-                            <li><strong class="text-white">High-Res &amp; Transparent Exports:</strong> Deliver crisp, high-resolution files with transparent backgrounds and organized naming so production is straightforward.</li>
+                            <li>Lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts so you don't redo the whole layout later.</li>
+                            <li>Ask clients to send revision notes together in one batch instead of ten separate messages changing one tiny thing at a time.</li>
+                            <li>Export high-res PNGs with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.</li>
                         </ul>
                     </article>
                 </div>
 
                 <!-- References Block -->
                 <div class="bg-slateCard rounded-xl p-6 md:p-8 border border-borderSubtle">
-                    <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">Studio &amp; Design References</span>
-                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Apparel &amp; Graphic Design References</h2>
+                    <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">Reference Links</span>
+                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Studio &amp; Layout Resources</h2>
                     <ul class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
                         <li>
-                            <strong class="text-white">1. Eclipse_Studio.ID Studio Notes:</strong> Practical design &amp; commission notes from Eclipse_Studio.ID (started June 21, 2025; 13 clients served across custom clothes, t-shirts, hats, and logos).
-                            <a href="https://www.instagram.com/eclipse_studio.id/" target="_blank" rel="noopener noreferrer" class="text-amberAccent hover:underline font-mono ml-1">[https://www.instagram.com/eclipse_studio.id/ ↗]</a>
+                            <strong class="text-white">Eclipse_Studio.ID (Instagram):</strong>
+                            <a href="https://www.instagram.com/eclipse_studio.id/" target="_blank" rel="noopener noreferrer" class="text-amberAccent hover:underline font-mono ml-1">https://www.instagram.com/eclipse_studio.id/ ↗</a>
                         </li>
                         <li>
-                            <strong class="text-white">2. Canva Design School — Logo &amp; Brand Layout Guides:</strong> Foundational layout, typography hierarchy, contrast, and visual balance principles for brand and merchandise graphics.
-                            <a href="https://www.canva.com/designschool/" target="_blank" rel="noopener noreferrer" class="text-cyanAccent hover:underline font-mono ml-1">[https://www.canva.com/designschool/ ↗]</a>
+                            <strong class="text-white">Canva Design School:</strong>
+                            <a href="https://www.canva.com/designschool/" target="_blank" rel="noopener noreferrer" class="text-cyanAccent hover:underline font-mono ml-1">https://www.canva.com/designschool/ ↗</a>
                         </li>
                     </ul>
                 </div>
@@ -1778,7 +1784,7 @@ D3 Keperawatan — STIKES Elisabeth Semarang (Nov 2026)
 
 quick review notes from class & my summary doc.
 
-01. cells & biochemistry
+1. cells & biochemistry
 - homeostasis keeps internal stuff steady (blood pH around 7.35-7.45).
 - planes/directions: sagittal, frontal/coronal, transverse; superior/inferior, anterior/posterior, medial/lateral, proximal/distal.
 - cell parts: membrane (phospholipid bilayer), nucleus, mitochondria (~30-32 ATP), ribosomes, rough/smooth ER, golgi, lysosomes.
@@ -1845,47 +1851,56 @@ quick review notes from class & my summary doc.
 - female: ovaries, fallopian tubes, uterus, vagina, FSH/LH ovarian & menstrual cycles, mammary glands.
 `;
 
-        const adsDocumentContent = `Business Ads & Daily Video Editing Tips
-Francesco Salim
+        const adsDocumentContent = `ads & daily video editing notes
+francesco salim
 
-daily editing & batching
-- keep a clean base project/template with consistent text styles, audio levels, and brand colors so daily edits don't start from scratch.
-- build the rough cut first: trim dead air and keep only beats that move the message forward before adding transitions, effects, or color adjustments.
-- organize raw clips, b-roll, voice/audio, and exports into clear folders before editing.
+things i picked up making ads and editing company videos every day in high school.
 
-ad structure, hooks & cta
-- grab attention in the first 2-3 seconds with a clear visual or direct line tied to the viewer's need or curiosity instead of a slow intro.
-- stick to one main point or offer per ad so the viewer isn't overwhelmed.
-- end with a clear, simple next step (what to check, look for, or how to connect) that matches the video.
+daily edits & templates
+- when you have to put out company videos daily, rebuilding fonts, colors, and audio tracks from scratch eats way too much time. keep one clean base project ready to duplicate.
+- do the rough cut first: chop out dead air, pauses, and clips that drag before messing with transitions or color tweaks.
+- drop raw footage, b-roll, voiceovers, music/sfx, and exports into labeled folders before touching the timeline.
 
-pacing, visuals & instagram
-- cut with purpose on action, phrase breaks, or visual shifts instead of overusing random flashy effects.
-- pair claims or narration with b-roll showing real context, details, or use cases.
-- keep text and key subjects inside safe margins away from platform UI overlays, and add readable captions for silent viewers.
-- do a full watch-through at normal speed and check export settings before posting on Instagram.
+hooks & keeping it simple
+- people scroll fast on instagram - open right away with the actual subject, problem, or strongest visual in the first 2-3 seconds instead of a slow logo fade-in.
+- stick to one main message or offer per clip so viewers don't tune out.
+- end with one clear next step (where to look, what to check, or how to message) that matches what the video showed.
+
+cuts, b-roll, captions & checks
+- cut on movement, beat changes, or natural pauses instead of throwing random flashy transitions everywhere.
+- show the actual space, product details, or real use case in b-roll while talking about it.
+- keep text and faces away from the bottom and right edges where reels/stories buttons sit, and add short captions since plenty of people watch on mute.
+- keep voices clear with music tucked underneath, match the aspect ratio (9:16 for reels/stories, 4:5 or 1:1 for feed), and watch the exported video once at 1x speed before posting.
 
 links
 - https://business.instagram.com/
 - https://www.facebook.com/business/help
 `;
 
-        const apparelDocumentContent = `Custom T-Shirts, Clothes, Hats & Logos Tips
-Eclipse_Studio.ID (Started June 21, 2025 • 13 Clients)
+        const apparelDocumentContent = `apparel, hats & logos studio notes
+Eclipse_Studio.ID (started june 21, 2025 • 13 clients)
 
-logo design & scalability
-- make sure the main shape and focal point stay clear even when scaled down for a hat front, chest mark, or small icon.
-- avoid tiny text, ultra-thin lines, or heavy micro-details that can blur, fill in, or get lost on fabric.
-- test marks on both light and dark backgrounds early so contrast stays readable.
+what actually holds up when making custom shirts, clothes, hats, and logos.
 
-t-shirts, clothes & hats
-- decide front vs. back layout early: a clean chest/front mark paired with a stronger back graphic, or one focused centerpiece.
-- watch seams, plackets, pockets, and fabric folds so key lettering or focal elements aren't broken up awkwardly.
-- design with garment texture and hat curvature in mind—bold, clean shapes usually hold up better than delicate details.
+logos that scale
+- zoom out until the logo is tiny - if the main shape and text still read like a chest badge, cap front, or profile icon, it's solid.
+- skip super-thin hairlines and tiny micro-text; they look sharp on a monitor but blur, bleed, or disappear once printed or stitched onto fabric.
+- check light and dark versions early so contrast doesn't fall apart across different blank colors.
 
-client workflow & export prep
-- confirm garment/hat type, color, placement, text, and mood upfront before building concepts.
-- collect revision notes cleanly in batches rather than scattered one-off changes.
-- export high-resolution files with transparent backgrounds and clear filenames for smooth production.
+front & back shirt layouts
+- decide the balance upfront: either a clean left-chest mark up front with the big artwork on the back, or one strong front centerpiece without both sides fighting.
+- watch out for shoulder seams, collars, pockets, and underarm folds so important lettering or faces don't get cut in half when worn.
+- use the shirt color as part of the design instead of trapping every graphic inside a stiff box.
+
+hats & fabric texture
+- hat crowns curve and have limited vertical room - keep cap graphics compact, centered, and bold so the edges don't warp awkwardly.
+- twill, canvas, and heavy cotton texture eat delicate gradients and tiny details; cleaner shapes and solid edges hold up way better.
+- test artwork on realistic shirt and cap mockups so sizing looks right on a body, not just floating on a flat artboard.
+
+client revisions & export files
+- lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts.
+- ask clients to send revision notes together in one batch instead of ten separate messages changing one tiny thing at a time.
+- export high-res pngs with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.
 
 links
 - https://www.instagram.com/eclipse_studio.id/
@@ -1894,22 +1909,22 @@ links
 
         function downloadAdsFile(ext) {
             if (ext === 'pdf') {
-                const pdfBlob = buildPdfBlob('Business Ads & Daily Video Editing Tips', adsDocumentContent);
-                triggerBlobDownload(pdfBlob, 'Business_Ads_Daily_Video_Editing_Tips.pdf');
+                const pdfBlob = buildPdfBlob('Ads & Daily Video Editing Notes', adsDocumentContent);
+                triggerBlobDownload(pdfBlob, 'Ads_Daily_Video_Editing_Notes.pdf');
                 return;
             }
             const blob = new Blob([adsDocumentContent], { type: 'text/plain;charset=utf-8' });
-            triggerBlobDownload(blob, `Business_Ads_Daily_Video_Editing_Tips.${ext}`);
+            triggerBlobDownload(blob, `Ads_Daily_Video_Editing_Notes.${ext}`);
         }
 
         function downloadApparelFile(ext) {
             if (ext === 'pdf') {
-                const pdfBlob = buildPdfBlob('Custom T-Shirts, Clothes, Hats & Logos Tips — Eclipse_Studio.ID', apparelDocumentContent);
-                triggerBlobDownload(pdfBlob, 'Custom_Apparel_Logo_Tips_Eclipse_Studio.pdf');
+                const pdfBlob = buildPdfBlob('Apparel, Hats & Logos Studio Notes — Eclipse_Studio.ID', apparelDocumentContent);
+                triggerBlobDownload(pdfBlob, 'Apparel_Hats_Logos_Notes_Eclipse_Studio.pdf');
                 return;
             }
             const blob = new Blob([apparelDocumentContent], { type: 'text/plain;charset=utf-8' });
-            triggerBlobDownload(blob, `Custom_Apparel_Logo_Tips_Eclipse_Studio.${ext}`);
+            triggerBlobDownload(blob, `Apparel_Hats_Logos_Notes_Eclipse_Studio.${ext}`);
         }
 
         function downloadBiomedikFile(ext) {
