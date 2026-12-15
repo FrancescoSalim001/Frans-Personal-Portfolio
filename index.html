@@ -82,41 +82,41 @@
 
     <!-- Unified Navigation Bar with Separate Page Switcher -->
     <nav class="glass-nav fixed top-0 w-full z-50">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <button type="button" onclick="switchView('portfolio')" class="font-mono font-semibold text-white tracking-tight flex items-center gap-2.5 text-sm sm:text-base text-left">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <button type="button" onclick="switchView('portfolio')" class="font-mono font-semibold text-white tracking-tight flex items-center gap-2.5 text-sm sm:text-base text-left shrink-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-cyanAccent animate-pulse"></span>
                 FRANCESCO.SALIM
             </button>
             
             <!-- Desktop Navigation -->
-            <div class="hidden md:flex items-center gap-2 text-xs font-mono">
-                <button type="button" onclick="switchView('portfolio')" id="nav-portfolio" class="nav-tab px-3.5 py-2 rounded-lg bg-cyanAccent text-obsidian font-semibold transition-colors">
+            <div class="hidden lg:flex items-center gap-1.5 text-xs font-mono">
+                <button type="button" onclick="switchView('portfolio')" id="nav-portfolio" class="nav-tab px-3 py-2 rounded-lg bg-cyanAccent text-obsidian font-semibold transition-colors">
                     01. Portfolio Home
                 </button>
-                <button type="button" onclick="switchView('music')" id="nav-music" class="nav-tab px-3.5 py-2 rounded-lg bg-slateCard border border-borderSubtle text-amberAccent hover:border-amberAccent transition-colors">
+                <button type="button" onclick="switchView('music')" id="nav-music" class="nav-tab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-amberAccent hover:border-amberAccent transition-colors">
                     02. Music Production (@franssalim122)
                 </button>
-                <button type="button" onclick="switchView('biomedik')" id="nav-biomedik" class="nav-tab px-3.5 py-2 rounded-lg bg-slateCard border border-borderSubtle text-emeraldAccent hover:border-emeraldAccent transition-colors">
+                <button type="button" onclick="switchView('biomedik')" id="nav-biomedik" class="nav-tab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-emeraldAccent hover:border-emeraldAccent transition-colors">
                     03. Human Biomedicine (15 Systems)
                 </button>
-                <button type="button" onclick="switchView('ads')" id="nav-ads" class="nav-tab px-3.5 py-2 rounded-lg bg-slateCard border border-borderSubtle text-cyanAccent hover:border-cyanAccent transition-colors">
+                <button type="button" onclick="switchView('ads')" id="nav-ads" class="nav-tab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-cyanAccent hover:border-cyanAccent transition-colors">
                     04. Ads &amp; Video Editing
                 </button>
-                <button type="button" onclick="switchView('apparel')" id="nav-apparel" class="nav-tab px-3.5 py-2 rounded-lg bg-slateCard border border-borderSubtle text-amberAccent hover:border-amberAccent transition-colors">
+                <button type="button" onclick="switchView('apparel')" id="nav-apparel" class="nav-tab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-amberAccent hover:border-amberAccent transition-colors">
                     05. Apparel &amp; Logos
                 </button>
             </div>
 
-            <!-- Mobile Menu Toggle -->
-            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg bg-slateCard border border-borderSubtle text-slate-300 hover:text-white">
+            <!-- Mobile / Tablet Menu Toggle -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-lg bg-slateCard border border-borderSubtle text-slate-300 hover:text-white shrink-0">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                 </svg>
             </button>
         </div>
 
-        <!-- Mobile Dropdown -->
-        <div id="mobile-menu" class="hidden md:hidden bg-obsidian border-b border-borderSubtle px-6 py-4 space-y-2.5 text-xs font-mono">
+        <!-- Mobile / Tablet Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-obsidian border-b border-borderSubtle px-6 py-4 space-y-2.5 text-xs font-mono">
             <button type="button" onclick="switchView('portfolio')" class="block w-full text-left py-2 text-cyanAccent font-semibold">01. Portfolio Home</button>
             <button type="button" onclick="switchView('music')" class="block w-full text-left py-2 text-amberAccent font-semibold">02. Music Production (@franssalim122)</button>
             <button type="button" onclick="switchView('biomedik')" class="block w-full text-left py-2 text-emeraldAccent font-semibold">03. Human Biomedicine (15 Systems)</button>
@@ -280,7 +280,7 @@
                             </div>
                             <h3 class="text-xl font-bold text-white mb-2">Apparel, Hats &amp; Logos Studio Notes</h3>
                             <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                                What actually matters when making custom shirts, hats, and logos at Eclipse_Studio.ID—keeping small marks readable, avoiding awkward seams, and handing off clean files without endless back-and-forth.
+                                What actually matters when making custom shirts, hats, and logos at Eclipse_Studio.ID—keeping small marks readable, avoiding awkward seams, prepping 300 DPI transparent files, and handing off clean work without endless back-and-forth.
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-borderSubtle">
@@ -473,7 +473,7 @@
                         <ul class="grid sm:grid-cols-2 gap-2.5 text-xs text-slate-400 font-mono">
                             <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> 13 clients served on custom wear &amp; hats</li>
                             <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Front and back shirt layouts &amp; logos</li>
-                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Canva Pro layouts and print prep</li>
+                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> 300 DPI exports, transparent PNGs &amp; Canva Pro</li>
                             <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Discord bots and client briefs</li>
                         </ul>
                     </div>
@@ -1337,7 +1337,7 @@
                     <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">Direct File Download</span>
                     <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Apparel &amp; Logos Studio Notes</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                        Grab the notes on logo scaling, front/back shirt placement, hat textures, and client file prep.
+                        Grab the notes on logo scaling, front/back shirt placement, hat textures, 300 DPI transparent PNGs, and client file prep.
                     </p>
                 </div>
                 <div class="flex flex-wrap gap-3 shrink-0">
@@ -1391,7 +1391,7 @@
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
                             <li>Lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts so you don't redo the whole layout later.</li>
                             <li>Ask clients to send revision notes together in one batch instead of ten separate messages changing one tiny thing at a time.</li>
-                            <li>Export high-res PNGs with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.</li>
+                            <li>Export crisp, high-resolution files (aiming for ~300 DPI for print) with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.</li>
                         </ul>
                     </article>
                 </div>
@@ -1483,7 +1483,7 @@
             tshirt: {
                 tag: 'Eclipse_Studio.ID // Apparel, Hats & Logos',
                 title: 'Custom T-Shirts, Clothes, Hats & Logos',
-                body: 'Started June 21, 2025 with 13 clients served so far. I make custom clothes, hats, front and back t-shirts, and logos using Canva Pro and print-ready layouts alongside painting.'
+                body: 'Started June 21, 2025 with 13 clients served so far. I make custom clothes, hats, front and back t-shirts, and logos using Canva Pro, 300 DPI exports, and transparent PNGs alongside painting.'
             },
             ads: {
                 tag: 'Advertising & Video // Business Media',
@@ -1900,7 +1900,7 @@ hats & fabric texture
 client revisions & export files
 - lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts.
 - ask clients to send revision notes together in one batch instead of ten separate messages changing one tiny thing at a time.
-- export high-res pngs with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.
+- export high-res pngs (~300 dpi for print) with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.
 
 links
 - https://www.instagram.com/eclipse_studio.id/
