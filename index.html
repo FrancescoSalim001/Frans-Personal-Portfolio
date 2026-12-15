@@ -9,33 +9,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
-            boxSizing: borderBox;
             box-sizing: border-box;
         }
         html {
-            scrollBehavior: smooth;
             scroll-behavior: smooth;
         }
         body {
             margin: 0;
             padding: 0;
-            backgroundColor: #0b0d12;
             background-color: #0b0d12;
             color: #e2e8f0;
-            fontFamily: 'Inter', sans-serif;
             font-family: 'Inter', sans-serif;
-            lineHeight: 1.5;
             line-height: 1.5;
-            overflowX: hidden;
             overflow-x: hidden;
         }
         a {
             color: inherit;
-            textDecoration: none;
             text-decoration: none;
         }
         button, input, select, textarea {
-            fontFamily: inherit;
             font-family: inherit;
         }
         button {
@@ -44,19 +36,13 @@
             background: transparent;
         }
         .mono {
-            fontFamily: 'JetBrains Mono', monospace;
             font-family: 'JetBrains Mono', monospace;
         }
         .wrap {
-            maxWidth: 1152px;
             max-width: 1152px;
-            marginLeft: auto;
             margin-left: auto;
-            marginRight: auto;
             margin-right: auto;
-            paddingLeft: 20px;
             padding-left: 20px;
-            paddingRight: 20px;
             padding-right: 20px;
         }
         .glassNav {
@@ -64,97 +50,75 @@
             top: 0;
             left: 0;
             width: 100%;
-            zIndex: 50;
             z-index: 50;
             background: rgba(11, 13, 18, 0.9);
-            backdropFilter: blur(12px);
             backdrop-filter: blur(12px);
-            borderBottom: 1px solid #242b38;
             border-bottom: 1px solid #242b38;
         }
         .navInner {
-            minHeight: 64px;
             min-height: 64px;
             display: flex;
-            alignItems: center;
             align-items: center;
-            justifyContent: spaceBetween;
             justify-content: space-between;
             gap: 12px;
-            flexWrap: wrap;
             flex-wrap: wrap;
         }
         .brandBtn {
             display: inline-flex;
-            alignItems: center;
             align-items: center;
             gap: 10px;
             color: #ffffff;
-            fontWeight: 600;
             font-weight: 600;
-            fontSize: 15px;
             font-size: 15px;
-            letterSpacing: 0.02em;
             letter-spacing: 0.02em;
         }
         .pulseDot {
             width: 10px;
             height: 10px;
-            borderRadius: 9999px;
             border-radius: 9999px;
-            backgroundColor: #38bdf8;
             background-color: #38bdf8;
             display: inline-block;
         }
         .desktopNav {
             display: flex;
-            alignItems: center;
             align-items: center;
             gap: 6px;
-            flexWrap: wrap;
             flex-wrap: wrap;
         }
         .navTab {
             padding: 8px 12px;
-            borderRadius: 8px;
             border-radius: 8px;
-            fontSize: 12px;
             font-size: 12px;
-            backgroundColor: #141821;
             background-color: #141821;
             border: 1px solid #242b38;
             transition: all 0.2s ease;
         }
         .tabPortfolio { color: #38bdf8; }
-        .tabPortfolio.activeTab { backgroundColor: #38bdf8; background-color: #38bdf8; color: #0b0d12; fontWeight: 600; font-weight: 600; borderColor: #38bdf8; border-color: #38bdf8; }
+        .tabPortfolio.activeTab { background-color: #38bdf8; color: #0b0d12; font-weight: 600; border-color: #38bdf8; }
         .tabMusic { color: #f59e0b; }
-        .tabMusic.activeTab { backgroundColor: #f59e0b; background-color: #f59e0b; color: #0b0d12; fontWeight: 600; font-weight: 600; borderColor: #f59e0b; border-color: #f59e0b; }
+        .tabMusic.activeTab { background-color: #f59e0b; color: #0b0d12; font-weight: 600; border-color: #f59e0b; }
         .tabBiomedik { color: #34d399; }
-        .tabBiomedik.activeTab { backgroundColor: #34d399; background-color: #34d399; color: #0b0d12; fontWeight: 600; font-weight: 600; borderColor: #34d399; border-color: #34d399; }
+        .tabBiomedik.activeTab { background-color: #34d399; color: #0b0d12; font-weight: 600; border-color: #34d399; }
         .tabAds { color: #38bdf8; }
-        .tabAds.activeTab { backgroundColor: #38bdf8; background-color: #38bdf8; color: #0b0d12; fontWeight: 600; font-weight: 600; borderColor: #38bdf8; border-color: #38bdf8; }
+        .tabAds.activeTab { background-color: #38bdf8; color: #0b0d12; font-weight: 600; border-color: #38bdf8; }
         .tabApparel { color: #f59e0b; }
-        .tabApparel.activeTab { backgroundColor: #f59e0b; background-color: #f59e0b; color: #0b0d12; fontWeight: 600; font-weight: 600; borderColor: #f59e0b; border-color: #f59e0b; }
+        .tabApparel.activeTab { background-color: #f59e0b; color: #0b0d12; font-weight: 600; border-color: #f59e0b; }
+        .tabPsychology { color: #c084fc; }
+        .tabPsychology.activeTab { background-color: #c084fc; color: #0b0d12; font-weight: 600; border-color: #c084fc; }
         .mobileToggle {
             display: none;
             padding: 8px 12px;
-            borderRadius: 8px;
             border-radius: 8px;
-            backgroundColor: #141821;
             background-color: #141821;
             border: 1px solid #242b38;
             color: #cbd5e1;
-            fontSize: 12px;
             font-size: 12px;
         }
         .mobileMenu {
-            backgroundColor: #0b0d12;
             background-color: #0b0d12;
-            borderBottom: 1px solid #242b38;
             border-bottom: 1px solid #242b38;
             padding: 14px 20px;
             display: flex;
-            flexDirection: column;
             flex-direction: column;
             gap: 8px;
         }
@@ -162,287 +126,245 @@
         .pageView { display: none; }
         .pageView.active { display: block; }
         .gridBg {
-            backgroundSize: 40px 40px;
             background-size: 40px 40px;
-            backgroundImage: linearGradient(to right, rgba(36, 43, 56, 0.25) 1px, transparent 1px), linearGradient(to bottom, rgba(36, 43, 56, 0.25) 1px, transparent 1px);
             background-image: linear-gradient(to right, rgba(36, 43, 56, 0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(36, 43, 56, 0.25) 1px, transparent 1px);
         }
         .heroHeader {
-            paddingTop: 120px;
             padding-top: 120px;
-            paddingBottom: 72px;
             padding-bottom: 72px;
-            borderBottom: 1px solid rgba(36, 43, 56, 0.65);
             border-bottom: 1px solid rgba(36, 43, 56, 0.65);
         }
         .subHeader {
-            paddingTop: 112px;
             padding-top: 112px;
-            paddingBottom: 52px;
             padding-bottom: 52px;
-            borderBottom: 1px solid rgba(36, 43, 56, 0.65);
             border-bottom: 1px solid rgba(36, 43, 56, 0.65);
         }
         .sectionPad {
-            paddingTop: 68px;
             padding-top: 68px;
-            paddingBottom: 68px;
             padding-bottom: 68px;
-            borderBottom: 1px solid rgba(36, 43, 56, 0.6);
             border-bottom: 1px solid rgba(36, 43, 56, 0.6);
         }
-        .surfaceAlt { backgroundColor: rgba(20, 24, 33, 0.35); background-color: rgba(20, 24, 33, 0.35); }
-        .surfaceBand { backgroundColor: rgba(20, 24, 33, 0.55); background-color: rgba(20, 24, 33, 0.55); }
+        .surfaceAlt { background-color: rgba(20, 24, 33, 0.35); }
+        .surfaceBand { background-color: rgba(20, 24, 33, 0.55); }
         .pillBadge {
             display: inline-flex;
-            flexWrap: wrap;
             flex-wrap: wrap;
-            alignItems: center;
             align-items: center;
             gap: 8px;
             padding: 6px 14px;
-            borderRadius: 9999px;
             border-radius: 9999px;
-            backgroundColor: #141821;
             background-color: #141821;
             border: 1px solid #242b38;
-            fontSize: 12px;
             font-size: 12px;
-            marginBottom: 20px;
             margin-bottom: 20px;
         }
         .heroTitle {
             margin: 0;
-            fontSize: 42px;
             font-size: 42px;
-            lineHeight: 1.12;
             line-height: 1.12;
-            fontWeight: 800;
             font-weight: 800;
             color: #ffffff;
-            letterSpacing: 0.02em;
             letter-spacing: 0.02em;
         }
         .pageTitle {
             margin: 0;
-            fontSize: 36px;
             font-size: 36px;
-            lineHeight: 1.15;
             line-height: 1.15;
-            fontWeight: 800;
             font-weight: 800;
             color: #ffffff;
         }
         .secTitle {
             margin: 8px 0 0 0;
-            fontSize: 28px;
             font-size: 28px;
-            lineHeight: 1.2;
             line-height: 1.2;
-            fontWeight: 700;
             font-weight: 700;
             color: #ffffff;
         }
         .leadCopy {
-            marginTop: 20px;
             margin-top: 20px;
-            fontSize: 17px;
             font-size: 17px;
-            lineHeight: 1.65;
             line-height: 1.65;
             color: #94a3b8;
-            maxWidth: 780px;
             max-width: 780px;
         }
         .btnRow {
-            marginTop: 32px;
             margin-top: 32px;
             display: flex;
-            flexWrap: wrap;
             flex-wrap: wrap;
             gap: 12px;
-            alignItems: center;
             align-items: center;
         }
         .btnPrimary {
             padding: 12px 18px;
-            borderRadius: 8px;
             border-radius: 8px;
-            fontWeight: 600;
             font-weight: 600;
-            fontSize: 13px;
             font-size: 13px;
             color: #0b0d12;
             display: inline-flex;
-            alignItems: center;
+            align-items: center;
             gap: 6px;
         }
-        .btnAmber { backgroundColor: #f59e0b; background-color: #f59e0b; }
-        .btnEmerald { backgroundColor: #34d399; background-color: #34d399; }
-        .btnCyan { backgroundColor: #38bdf8; background-color: #38bdf8; }
+        .btnAmber { background-color: #f59e0b; }
+        .btnEmerald { background-color: #34d399; }
+        .btnCyan { background-color: #38bdf8; }
+        .btnViolet { background-color: #c084fc; }
         .btnGhost {
             padding: 12px 18px;
-            borderRadius: 8px;
             border-radius: 8px;
-            fontWeight: 500;
             font-weight: 500;
-            fontSize: 13px;
             font-size: 13px;
-            backgroundColor: #141821;
             background-color: #141821;
             border: 1px solid #242b38;
             color: #ffffff;
             display: inline-flex;
-            alignItems: center;
+            align-items: center;
             gap: 6px;
         }
         .metricsGrid {
-            marginTop: 56px;
             margin-top: 56px;
-            paddingTop: 28px;
             padding-top: 28px;
-            borderTop: 1px solid rgba(36, 43, 56, 0.8);
             border-top: 1px solid rgba(36, 43, 56, 0.8);
             display: grid;
-            gridTemplateColumns: repeat(4, minmax(0, 1fr));
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 20px;
         }
         .grid2 {
             display: grid;
-            gridTemplateColumns: repeat(2, minmax(0, 1fr));
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 24px;
         }
         .grid3 {
             display: grid;
-            gridTemplateColumns: repeat(3, minmax(0, 1fr));
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 24px;
         }
         .grid5 {
             display: grid;
-            gridTemplateColumns: repeat(3, minmax(0, 1fr));
             grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 20px;
         }
         .aboutGrid {
             display: grid;
-            gridTemplateColumns: 5fr 7fr;
             grid-template-columns: 5fr 7fr;
             gap: 36px;
-            alignItems: start;
             align-items: start;
         }
         .cardBox {
-            backgroundColor: #141821;
             background-color: #141821;
             border: 1px solid #242b38;
-            borderRadius: 12px;
             border-radius: 12px;
             padding: 24px;
             transition: all 0.22s ease;
         }
-        .cardBox:hover { borderColor: #38bdf8; border-color: #38bdf8; transform: translateY(2px); transform: translateY(2px); }
-        .cardAmber:hover { borderColor: #f59e0b; border-color: #f59e0b; }
-        .cardEmerald:hover { borderColor: #34d399; border-color: #34d399; }
-        .cardTitle { margin: 8px 0 10px 0; fontSize: 19px; font-size: 19px; fontWeight: 700; font-weight: 700; color: #ffffff; }
-        .cardCopy { margin: 0; fontSize: 14px; font-size: 14px; lineHeight: 1.6; line-height: 1.6; color: #cbd5e1; }
+        .cardBox:hover { border-color: #38bdf8; transform: translateY(-2px); }
+        .cardAmber:hover { border-color: #f59e0b; }
+        .cardEmerald:hover { border-color: #34d399; }
+        .cardViolet:hover { border-color: #c084fc; }
+        .cardTitle { margin: 8px 0 10px 0; font-size: 19px; font-weight: 700; color: #ffffff; }
+        .cardCopy { margin: 0; font-size: 14px; line-height: 1.6; color: #cbd5e1; }
         .mutedCopy { color: #94a3b8; }
         .cyanText { color: #38bdf8; }
         .amberText { color: #f59e0b; }
         .emeraldText { color: #34d399; }
+        .violetText { color: #c084fc; }
         .slateText { color: #64748b; }
         .metaRow {
             display: flex;
-            justifyContent: spaceBetween;
             justify-content: space-between;
             gap: 10px;
-            paddingTop: 10px;
             padding-top: 10px;
-            borderTop: 1px solid rgba(36, 43, 56, 0.65);
             border-top: 1px solid rgba(36, 43, 56, 0.65);
-            fontSize: 12px;
             font-size: 12px;
         }
-        .metaRowFirst { paddingTop: 0; padding-top: 0; borderTop: 0; border-top: 0; }
+        .metaRowFirst { padding-top: 0; border-top: 0; }
         .tagChip {
             display: inline-block;
             padding: 6px 12px;
-            borderRadius: 8px;
             border-radius: 8px;
-            backgroundColor: #0b0d12;
             background-color: #0b0d12;
             border: 1px solid #242b38;
-            fontSize: 12px;
             font-size: 12px;
             color: #cbd5e1;
             margin: 0 6px 8px 0;
         }
         .listClean {
             margin: 0;
-            paddingLeft: 18px;
             padding-left: 18px;
             color: #cbd5e1;
-            fontSize: 14px;
             font-size: 14px;
-            lineHeight: 1.65;
             line-height: 1.65;
         }
-        .listClean li { marginBottom: 10px; margin-bottom: 10px; }
+        .listClean li { margin-bottom: 10px; }
         .formField {
             width: 100%;
             padding: 10px 14px;
-            borderRadius: 8px;
             border-radius: 8px;
-            backgroundColor: #0b0d12;
             background-color: #0b0d12;
             border: 1px solid #242b38;
             color: #ffffff;
-            fontSize: 14px;
             font-size: 14px;
+        }
+        .tableWrap {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 14px;
+            margin-bottom: 14px;
+            border: 1px solid #242b38;
+            border-radius: 10px;
+            background-color: #0b0d12;
+        }
+        .dataTable {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+        .dataTable th, .dataTable td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #242b38;
+            text-align: left;
+            vertical-align: top;
+            color: #cbd5e1;
+        }
+        .dataTable th {
+            background-color: rgba(20, 24, 33, 0.9);
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .dataTable tr:last-child td {
+            border-bottom: 0;
         }
         .modalBackdrop {
             position: fixed;
             inset: 0;
-            backgroundColor: rgba(0, 0, 0, 0.82);
             background-color: rgba(0, 0, 0, 0.82);
-            zIndex: 60;
             z-index: 60;
             display: none;
-            alignItems: center;
             align-items: center;
-            justifyContent: center;
             justify-content: center;
             padding: 16px;
         }
         .modalBackdrop.openModal { display: flex; }
         .modalCard {
-            backgroundColor: #141821;
             background-color: #141821;
             border: 1px solid #242b38;
-            borderRadius: 12px;
             border-radius: 12px;
-            maxWidth: 520px;
             max-width: 520px;
             width: 100%;
             padding: 28px;
             position: relative;
         }
         .footerBase {
-            paddingTop: 48px;
             padding-top: 48px;
-            paddingBottom: 48px;
             padding-bottom: 48px;
-            borderTop: 1px solid #242b38;
             border-top: 1px solid #242b38;
         }
         @media (max-width: 960px) {
             .desktopNav { display: none; }
             .mobileToggle { display: inline-flex; }
-            .metricsGrid { gridTemplateColumns: repeat(2, minmax(0, 1fr)); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .grid2, .grid3, .grid5, .aboutGrid { gridTemplateColumns: 1fr; grid-template-columns: 1fr; }
-            .heroTitle { fontSize: 32px; font-size: 32px; }
+            .metricsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .grid2, .grid3, .grid5, .aboutGrid { grid-template-columns: 1fr; }
+            .heroTitle { font-size: 32px; }
         }
     </style>
 </head>
@@ -460,17 +382,19 @@
                 <button type="button" onclick="switchView('biomedik')" id="navBiomedik" class="navTab tabBiomedik">03. Human Biomedicine (15 Systems)</button>
                 <button type="button" onclick="switchView('ads')" id="navAds" class="navTab tabAds">04. Ads and Video Editing</button>
                 <button type="button" onclick="switchView('apparel')" id="navApparel" class="navTab tabApparel">05. Apparel and Logos</button>
+                <button type="button" onclick="switchView('psychology')" id="navPsychology" class="navTab tabPsychology">06. Psychology Notes</button>
             </div>
 
             <button type="button" id="mobileMenuBtn" class="mobileToggle mono" aria-label="Toggle Menu">Menu</button>
         </div>
 
         <div id="mobileMenu" class="mobileMenu hiddenBox mono">
-            <button type="button" onclick="switchView('portfolio')" class="cyanText" style="textAlign:left;padding:6px 0;">01. Portfolio Home</button>
-            <button type="button" onclick="switchView('music')" class="amberText" style="textAlign:left;padding:6px 0;">02. Music Production (@franssalim122)</button>
-            <button type="button" onclick="switchView('biomedik')" class="emeraldText" style="textAlign:left;padding:6px 0;">03. Human Biomedicine (15 Systems)</button>
-            <button type="button" onclick="switchView('ads')" class="cyanText" style="textAlign:left;padding:6px 0;">04. Ads and Video Editing</button>
-            <button type="button" onclick="switchView('apparel')" class="amberText" style="textAlign:left;padding:6px 0;">05. Apparel and Logos</button>
+            <button type="button" onclick="switchView('portfolio')" class="cyanText" style="text-align:left;padding:6px 0;">01. Portfolio Home</button>
+            <button type="button" onclick="switchView('music')" class="amberText" style="text-align:left;padding:6px 0;">02. Music Production (@franssalim122)</button>
+            <button type="button" onclick="switchView('biomedik')" class="emeraldText" style="text-align:left;padding:6px 0;">03. Human Biomedicine (15 Systems)</button>
+            <button type="button" onclick="switchView('ads')" class="cyanText" style="text-align:left;padding:6px 0;">04. Ads and Video Editing</button>
+            <button type="button" onclick="switchView('apparel')" class="amberText" style="text-align:left;padding:6px 0;">05. Apparel and Logos</button>
+            <button type="button" onclick="switchView('psychology')" class="violetText" style="text-align:left;padding:6px 0;">06. Psychology Notes</button>
         </div>
     </nav>
 
@@ -496,27 +420,28 @@
                 <div class="btnRow">
                     <button type="button" onclick="switchView('music')" class="btnPrimary btnAmber">Music Notes →</button>
                     <button type="button" onclick="switchView('biomedik')" class="btnPrimary btnEmerald">Biomedicine →</button>
+                    <button type="button" onclick="switchView('psychology')" class="btnPrimary btnViolet">Psychology Notes →</button>
                     <button type="button" onclick="switchView('ads')" class="btnPrimary btnCyan">Ads and Video →</button>
-                    <button type="button" onclick="switchView('apparel')" class="btnGhost amberText" style="borderColor:rgba(245,158,11,0.5);">Apparel and Logos →</button>
+                    <button type="button" onclick="switchView('apparel')" class="btnGhost amberText" style="border-color:rgba(245,158,11,0.5);">Apparel and Logos →</button>
                     <a href="#projectsSection" class="btnGhost">Explore Projects</a>
                 </div>
 
                 <div class="metricsGrid">
                     <div>
-                        <div class="mono" style="fontSize:28px;fontWeight:700;color:#ffffff;">13 Clients</div>
-                        <div class="mutedCopy" style="fontSize:12px;marginTop:4px;">Eclipse_Studio.ID (Jun 2025)</div>
+                        <div class="mono" style="font-size:28px;font-weight:700;color:#ffffff;">13 Clients</div>
+                        <div class="mutedCopy" style="font-size:12px;margin-top:4px;">Eclipse_Studio.ID (Jun 2025)</div>
                     </div>
                     <div>
-                        <div class="mono" style="fontSize:28px;fontWeight:700;color:#ffffff;">franssalim122</div>
-                        <div class="mutedCopy" style="fontSize:12px;marginTop:4px;">Personal Music • IG, TikTok and Twitch</div>
+                        <div class="mono" style="font-size:28px;font-weight:700;color:#ffffff;">franssalim122</div>
+                        <div class="mutedCopy" style="font-size:12px;margin-top:4px;">Personal Music • IG, TikTok and Twitch</div>
                     </div>
                     <div>
-                        <div class="mono" style="fontSize:28px;fontWeight:700;color:#ffffff;">15 Systems</div>
-                        <div class="mutedCopy" style="fontSize:12px;marginTop:4px;">Basic Biomedicine Study Notes</div>
+                        <div class="mono" style="font-size:28px;font-weight:700;color:#ffffff;">15 Systems</div>
+                        <div class="mutedCopy" style="font-size:12px;margin-top:4px;">Basic Biomedicine Study Notes</div>
                     </div>
                     <div>
-                        <div class="mono" style="fontSize:28px;fontWeight:700;color:#ffffff;">Trilingual</div>
-                        <div class="mutedCopy" style="fontSize:12px;marginTop:4px;">Indonesian • English • Chinese</div>
+                        <div class="mono" style="font-size:28px;font-weight:700;color:#ffffff;">Trilingual</div>
+                        <div class="mutedCopy" style="font-size:12px;margin-top:4px;">Indonesian • English • Chinese</div>
                     </div>
                 </div>
             </div>
@@ -524,72 +449,88 @@
 
         <section class="sectionPad surfaceAlt">
             <div class="wrap">
-                <div style="marginBottom:28px;">
-                    <span class="mono cyanText" style="fontSize:12px;letterSpacing:0.12em;">SEPARATE VIEWS INSIDE THIS WEBSITE</span>
+                <div style="margin-bottom:28px;">
+                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">SEPARATE VIEWS INSIDE THIS WEBSITE</span>
                     <h2 class="secTitle">Notes, Workflows and Studio Guides</h2>
-                    <p class="leadCopy" style="marginTop:10px;fontSize:15px;">
+                    <p class="leadCopy" style="margin-top:10px;font-size:15px;">
                         Each topic has its own tab inside this page so the notes stay easy to read and can be downloaded as a PDF or plain text file whenever needed.
                     </p>
                 </div>
 
                 <div class="grid2">
                     <div class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;">
+                        <div class="mono amberText" style="font-size:12px;display:flex;justify-content:space-between;">
                             <span>DEDICATED VIEW 01</span>
                             <span>@FRANSSALIM122</span>
                         </div>
                         <h3 class="cardTitle">Music Production Notes and Studio Docs</h3>
-                        <p class="cardCopy" style="marginBottom:20px;">
+                        <p class="cardCopy" style="margin-bottom:20px;">
                             Notes from how I actually make tracks, mix, record XY stereo, mess with Foley, practice drums, and use AI tools without letting it take over my sound under franssalim122.
                         </p>
-                        <div class="btnRow" style="marginTop:0;">
-                            <button type="button" onclick="switchView('music')" class="btnPrimary btnAmber mono" style="fontSize:12px;padding:10px 16px;">Open Music Production View →</button>
-                            <button type="button" onclick="downloadMusicFile('pdf')" class="btnGhost mono" style="fontSize:12px;padding:10px 14px;">Download Notes (.pdf) ↓</button>
+                        <div class="btnRow" style="margin-top:0;">
+                            <button type="button" onclick="switchView('music')" class="btnPrimary btnAmber mono" style="font-size:12px;padding:10px 16px;">Open Music Production View →</button>
+                            <button type="button" onclick="downloadMusicFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Notes (.pdf) ↓</button>
                         </div>
                     </div>
 
                     <div class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;">
+                        <div class="mono emeraldText" style="font-size:12px;display:flex;justify-content:space-between;">
                             <span>DEDICATED VIEW 02</span>
                             <span>STIKES ELISABETH SEMARANG</span>
                         </div>
                         <h3 class="cardTitle">Human Biomedicine Notes (15 Systems)</h3>
-                        <p class="cardCopy" style="marginBottom:20px;">
+                        <p class="cardCopy" style="margin-bottom:20px;">
                             My own study notes from D3 Nursing at STIKES Elisabeth Semarang (NIM 202621009) covering cells, biochemistry, and all 15 body systems in plain study language.
                         </p>
-                        <div class="btnRow" style="marginTop:0;">
-                            <button type="button" onclick="switchView('biomedik')" class="btnPrimary btnEmerald mono" style="fontSize:12px;padding:10px 16px;">Open Biomedicine View →</button>
-                            <button type="button" onclick="downloadBiomedikFile('pdf')" class="btnGhost mono" style="fontSize:12px;padding:10px 14px;">Download Notes (.pdf) ↓</button>
+                        <div class="btnRow" style="margin-top:0;">
+                            <button type="button" onclick="switchView('biomedik')" class="btnPrimary btnEmerald mono" style="font-size:12px;padding:10px 16px;">Open Biomedicine View →</button>
+                            <button type="button" onclick="downloadBiomedikFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Notes (.pdf) ↓</button>
                         </div>
                     </div>
 
                     <div class="cardBox">
-                        <div class="mono cyanText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;">
+                        <div class="mono cyanText" style="font-size:12px;display:flex;justify-content:space-between;">
                             <span>DEDICATED VIEW 03</span>
                             <span>INSTAGRAM and BUSINESS MEDIA</span>
                         </div>
                         <h3 class="cardTitle">Ads and Daily Video Editing Notes</h3>
-                        <p class="cardCopy" style="marginBottom:20px;">
+                        <p class="cardCopy" style="margin-bottom:20px;">
                             Stuff I picked up editing company videos every day and running ads in high school, keeping timelines fast, hooking people in the first couple seconds, and getting Instagram posts out cleanly.
                         </p>
-                        <div class="btnRow" style="marginTop:0;">
-                            <button type="button" onclick="switchView('ads')" class="btnPrimary btnCyan mono" style="fontSize:12px;padding:10px 16px;">Open Ads and Video View →</button>
-                            <button type="button" onclick="downloadAdsFile('pdf')" class="btnGhost mono" style="fontSize:12px;padding:10px 14px;">Download Tips (.pdf) ↓</button>
+                        <div class="btnRow" style="margin-top:0;">
+                            <button type="button" onclick="switchView('ads')" class="btnPrimary btnCyan mono" style="font-size:12px;padding:10px 16px;">Open Ads and Video View →</button>
+                            <button type="button" onclick="downloadAdsFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Tips (.pdf) ↓</button>
                         </div>
                     </div>
 
                     <div class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;">
+                        <div class="mono amberText" style="font-size:12px;display:flex;justify-content:space-between;">
                             <span>DEDICATED VIEW 04</span>
                             <span>ECLIPSE_STUDIO.ID • 13 CLIENTS</span>
                         </div>
                         <h3 class="cardTitle">Apparel, Hats and Logos Studio Notes</h3>
-                        <p class="cardCopy" style="marginBottom:20px;">
+                        <p class="cardCopy" style="margin-bottom:20px;">
                             What actually matters when making custom shirts, hats, and logos at Eclipse_Studio.ID, keeping small marks readable, avoiding awkward seams, prepping 300 DPI transparent files, and handing off clean work without endless back and forth.
                         </p>
-                        <div class="btnRow" style="marginTop:0;">
-                            <button type="button" onclick="switchView('apparel')" class="btnPrimary btnAmber mono" style="fontSize:12px;padding:10px 16px;">Open Apparel and Logos View →</button>
-                            <button type="button" onclick="downloadApparelFile('pdf')" class="btnGhost mono" style="fontSize:12px;padding:10px 14px;">Download Tips (.pdf) ↓</button>
+                        <div class="btnRow" style="margin-top:0;">
+                            <button type="button" onclick="switchView('apparel')" class="btnPrimary btnAmber mono" style="font-size:12px;padding:10px 16px;">Open Apparel and Logos View →</button>
+                            <button type="button" onclick="downloadApparelFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Tips (.pdf) ↓</button>
+                        </div>
+                    </div>
+
+                    <div class="cardBox cardViolet" style="grid-column: 1 / -1;">
+                        <div class="mono violetText" style="font-size:12px;display:flex;justify-content:space-between;">
+                            <span>DEDICATED VIEW 05</span>
+                            <span>BIOLOGICAL • COGNITIVE • DEVELOPMENTAL • SOCIAL • CLINICAL</span>
+                        </div>
+                        <h3 class="cardTitle">Complete Summary of Psychology & Holistic Nursing Integration</h3>
+                        <p class="cardCopy" style="margin-bottom:20px;">
+                            Full 12-chapter summary plus glossary and references covering neurobiology, sensation and perception, learning, memory, motivation and emotion, lifespan development, personality and defense mechanisms, social psychology, psychopathology, clinical assessment and psychotherapy, and holistic nursing applications.
+                        </p>
+                        <div class="btnRow" style="margin-top:0;">
+                            <button type="button" onclick="switchView('psychology')" class="btnPrimary btnViolet mono" style="font-size:12px;padding:10px 16px;">Open Psychology Notes View →</button>
+                            <button type="button" onclick="downloadPsychologyFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Notes (.pdf) ↓</button>
+                            <button type="button" onclick="downloadPsychologyFile('txt')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Text (.txt) ↓</button>
                         </div>
                     </div>
                 </div>
@@ -599,9 +540,9 @@
         <section id="aboutSection" class="sectionPad">
             <div class="wrap aboutGrid">
                 <div>
-                    <span class="mono cyanText" style="fontSize:12px;letterSpacing:0.12em;">01 // PROFILE</span>
+                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">01 // PROFILE</span>
                     <h2 class="secTitle">Who I Am and How I Work</h2>
-                    <div class="cardBox mono" style="marginTop:20px;padding:18px;">
+                    <div class="cardBox mono" style="margin-top:20px;padding:18px;">
                         <div class="metaRow metaRowFirst"><span class="slateText">FIRST / MIDDLE:</span><span>Francesco / Ezekiel</span></div>
                         <div class="metaRow"><span class="slateText">LAST / NICKNAME:</span><span>Salim • Frans</span></div>
                         <div class="metaRow"><span class="slateText">SEX / PRONOUNS:</span><span class="cyanText">Male • He/Him</span></div>
@@ -609,7 +550,7 @@
                         <div class="metaRow"><span class="slateText">16 TYPE / ZODIAC:</span><span>INFJ • Aquarius</span></div>
                     </div>
                 </div>
-                <div style="display:flex;flexDirection:column;gap:18px;fontSize:15px;lineHeight:1.7;color:#cbd5e1;">
+                <div style="display:flex;flex-direction:column;gap:18px;font-size:15px;line-height:1.7;color:#cbd5e1;">
                     <p style="margin:0;">
                         I am <strong style="color:#ffffff;">Francesco Emanuel Ezekiel Benaiah Salim</strong> (people call me <strong style="color:#ffffff;">Francesco</strong> or <strong style="color:#ffffff;">Frans</strong>, <strong style="color:#ffffff;">He/Him</strong>). I study nursing at <strong style="color:#ffffff;">STIKES Elisabeth Semarang</strong> and earned a degree in <strong style="color:#ffffff;">Music Production at UIC College BSD</strong>. Most days I am pretty quiet, calm, and soft spoken, a good listener, loyal, affectionate through physical touch, and clingy with the people close to me, though I step up and make decisions when a group or project needs direction.
                     </p>
@@ -625,53 +566,53 @@
 
         <section id="educationSection" class="sectionPad surfaceAlt">
             <div class="wrap">
-                <div style="marginBottom:32px;">
-                    <span class="mono cyanText" style="fontSize:12px;letterSpacing:0.12em;">02 // ACADEMIC BACKGROUND</span>
+                <div style="margin-bottom:32px;">
+                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">02 // ACADEMIC BACKGROUND</span>
                     <h2 class="secTitle">Education and Research</h2>
                 </div>
 
                 <div class="grid3">
                     <div class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>COLLEGE • CURRENT</span><span>SEMARANG</span></div>
+                        <div class="mono emeraldText" style="font-size:12px;display:flex;justify-content:space-between;"><span>COLLEGE • CURRENT</span><span>SEMARANG</span></div>
                         <h3 class="cardTitle">STIKES Elisabeth Semarang</h3>
-                        <div class="mono mutedCopy" style="fontSize:12px;marginBottom:10px;">Diploma 3 Nursing (D3 Keperawatan)</div>
-                        <p class="cardCopy" style="marginBottom:14px;">Studying basic nursing care, biomedicine, anatomy, physiology, biochemistry, health anthropology, Pancasila, Indonesian, and nursing English with an eye toward elderly care in Taiwan.</p>
-                        <button type="button" onclick="switchView('biomedik')" class="mono emeraldText" style="fontSize:12px;">Open Biomedicine Section →</button>
+                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Diploma 3 Nursing (D3 Keperawatan)</div>
+                        <p class="cardCopy" style="margin-bottom:14px;">Studying basic nursing care, biomedicine, anatomy, physiology, biochemistry, psychology, health anthropology, Pancasila, Indonesian, and nursing English with an eye toward elderly care in Taiwan.</p>
+                        <button type="button" onclick="switchView('biomedik')" class="mono emeraldText" style="font-size:12px;">Open Biomedicine Section →</button>
                     </div>
 
                     <div class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>COLLEGE DEGREE</span><span>MUSIC PRODUCTION</span></div>
+                        <div class="mono amberText" style="font-size:12px;display:flex;justify-content:space-between;"><span>COLLEGE DEGREE</span><span>MUSIC PRODUCTION</span></div>
                         <h3 class="cardTitle">UIC College BSD</h3>
-                        <div class="mono mutedCopy" style="fontSize:12px;marginBottom:10px;">Music Production • Personal Account franssalim122</div>
-                        <p class="cardCopy" style="marginBottom:14px;">Earned my Music Production degree and publish musical work under my personal handle franssalim122, working on DAW arrangement, mixing, stereo recording, Foley, and AI tools in music workflows.</p>
-                        <button type="button" onclick="switchView('music')" class="mono amberText" style="fontSize:12px;">Open Music Production Section →</button>
+                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Music Production • Personal Account franssalim122</div>
+                        <p class="cardCopy" style="margin-bottom:14px;">Earned my Music Production degree and publish musical work under my personal handle franssalim122, working on DAW arrangement, mixing, stereo recording, Foley, and AI tools in music workflows.</p>
+                        <button type="button" onclick="switchView('music')" class="mono amberText" style="font-size:12px;">Open Music Production Section →</button>
                     </div>
 
                     <div class="cardBox">
-                        <div class="mono cyanText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>HIGH SCHOOL</span><span>BOGOR</span></div>
+                        <div class="mono cyanText" style="font-size:12px;display:flex;justify-content:space-between;"><span>HIGH SCHOOL</span><span>BOGOR</span></div>
                         <h3 class="cardTitle">Secondary Bogor Montessori School</h3>
-                        <div class="mono mutedCopy" style="fontSize:12px;marginBottom:10px;">Secondary Education</div>
+                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Secondary Education</div>
                         <p class="cardCopy">Finished high school while making ads, editing company videos daily, and posting on Instagram.</p>
                     </div>
 
                     <div class="cardBox">
-                        <div class="mono cyanText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>ELEMENTARY</span><span>INTERNATIONAL CURRICULUM</span></div>
+                        <div class="mono cyanText" style="font-size:12px;display:flex;justify-content:space-between;"><span>ELEMENTARY</span><span>INTERNATIONAL CURRICULUM</span></div>
                         <h3 class="cardTitle">Laurel Springs School and Abeka Academy</h3>
-                        <div class="mono mutedCopy" style="fontSize:12px;marginBottom:10px;">Elementary Education</div>
+                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Elementary Education</div>
                         <p class="cardCopy">Built my English reading and writing habits along with working at my own pace.</p>
                     </div>
 
                     <div class="cardBox">
-                        <div class="mono cyanText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>ELEMENTARY</span><span>FOUNDATION</span></div>
+                        <div class="mono cyanText" style="font-size:12px;display:flex;justify-content:space-between;"><span>ELEMENTARY</span><span>FOUNDATION</span></div>
                         <h3 class="cardTitle">Marsudirini</h3>
-                        <div class="mono mutedCopy" style="fontSize:12px;marginBottom:10px;">Elementary Education</div>
+                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Elementary Education</div>
                         <p class="cardCopy">Early school years in Indonesian and classroom basics.</p>
                     </div>
 
                     <div class="cardBox">
-                        <div class="mono mutedCopy" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>EARLY CHILDHOOD</span><span>KINDERGARTEN and PRESCHOOL</span></div>
+                        <div class="mono mutedCopy" style="font-size:12px;display:flex;justify-content:space-between;"><span>EARLY CHILDHOOD</span><span>KINDERGARTEN and PRESCHOOL</span></div>
                         <h3 class="cardTitle">Fli and Flo Kidz Club and Montessori School</h3>
-                        <div class="mono mutedCopy" style="fontSize:12px;marginBottom:10px;">Kindergarten • Preschool</div>
+                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Kindergarten • Preschool</div>
                         <p class="cardCopy">Kindergarten at Fli and Flo Kidz Club after starting out at Montessori School for preschool.</p>
                     </div>
                 </div>
@@ -679,22 +620,22 @@
         </section>
 
         <section id="experienceSection" class="sectionPad">
-            <div class="wrap" style="display:flex;flexDirection:column;gap:20px;">
-                <div style="marginBottom:12px;">
-                    <span class="mono cyanText" style="fontSize:12px;letterSpacing:0.12em;">03 // TRACK RECORD</span>
+            <div class="wrap" style="display:flex;flex-direction:column;gap:20px;">
+                <div style="margin-bottom:12px;">
+                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">03 // TRACK RECORD</span>
                     <h2 class="secTitle">Experience and Milestones</h2>
                 </div>
 
                 <div class="cardBox">
-                    <div style="display:flex;justifyContent:spaceBetween;gap:12px;flexWrap:wrap;marginBottom:12px;">
+                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
                         <div>
                             <h3 class="cardTitle" style="margin:0;">Advertising Team Member and Multimedia Content Editor</h3>
-                            <div class="cyanText" style="fontSize:13px;fontWeight:500;marginTop:4px;">Family Businesses (Housing Development and Psychology Context)</div>
+                            <div class="cyanText" style="font-size:13px;font-weight:500;margin-top:4px;">Family Businesses (Housing Development and Psychology Context)</div>
                         </div>
-                        <button type="button" onclick="switchView('ads')" class="btnGhost mono cyanText" style="padding:7px 12px;fontSize:12px;">Open Ads and Video Notes →</button>
+                        <button type="button" onclick="switchView('ads')" class="btnGhost mono cyanText" style="padding:7px 12px;font-size:12px;">Open Ads and Video Notes →</button>
                     </div>
-                    <p class="cardCopy" style="marginBottom:14px;">Helped with ads for family businesses during high school, putting together promotional graphics, editing company videos every day, and posting updates on Instagram.</p>
-                    <div class="grid2 mono mutedCopy" style="fontSize:12px;gap:8px;">
+                    <p class="cardCopy" style="margin-bottom:14px;">Helped with ads for family businesses during high school, putting together promotional graphics, editing company videos every day, and posting updates on Instagram.</p>
+                    <div class="grid2 mono mutedCopy" style="font-size:12px;gap:8px;">
                         <div>▸ Ad graphics and short copy</div>
                         <div>▸ Daily company video edits</div>
                         <div>▸ Instagram posts and reels</div>
@@ -703,15 +644,15 @@
                 </div>
 
                 <div class="cardBox cardAmber">
-                    <div style="display:flex;justifyContent:spaceBetween;gap:12px;flexWrap:wrap;marginBottom:12px;">
+                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
                         <div>
                             <h3 class="cardTitle" style="margin:0;">Founder and Designer at Eclipse_Studio.ID</h3>
-                            <div class="amberText" style="fontSize:13px;fontWeight:500;marginTop:4px;">Custom T-Shirts, Clothes, Hats, Logos and Discord Bots</div>
+                            <div class="amberText" style="font-size:13px;font-weight:500;margin-top:4px;">Custom T-Shirts, Clothes, Hats, Logos and Discord Bots</div>
                         </div>
-                        <button type="button" onclick="switchView('apparel')" class="btnGhost mono amberText" style="padding:7px 12px;fontSize:12px;">Open Apparel and Logos Notes →</button>
+                        <button type="button" onclick="switchView('apparel')" class="btnGhost mono amberText" style="padding:7px 12px;font-size:12px;">Open Apparel and Logos Notes →</button>
                     </div>
-                    <p class="cardCopy" style="marginBottom:14px;">Started Eclipse_Studio.ID on June 21, 2025 and have worked with 13 clients so far on custom clothes, hats, t-shirts, and logos, plus Discord bot builds when clients ask for them.</p>
-                    <div class="grid2 mono mutedCopy" style="fontSize:12px;gap:8px;">
+                    <p class="cardCopy" style="margin-bottom:14px;">Started Eclipse_Studio.ID on June 21, 2025 and have worked with 13 custom apparel clients so far on custom clothes, hats, t-shirts, and logos, plus Discord bot builds when clients ask for them.</p>
+                    <div class="grid2 mono mutedCopy" style="font-size:12px;gap:8px;">
                         <div>▸ 13 clients served on custom wear and hats</div>
                         <div>▸ Front and back shirt layouts and logos</div>
                         <div>▸ 300 DPI exports, transparent PNGs and Canva Pro</div>
@@ -720,15 +661,15 @@
                 </div>
 
                 <div class="cardBox cardAmber">
-                    <div style="display:flex;justifyContent:spaceBetween;gap:12px;flexWrap:wrap;marginBottom:12px;">
+                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
                         <div>
                             <h3 class="cardTitle" style="margin:0;">Music Producer, Drummer and Sound Designer</h3>
-                            <div class="amberText" style="fontSize:13px;fontWeight:500;marginTop:4px;">Personal Account franssalim122 • UIC College BSD</div>
+                            <div class="amberText" style="font-size:13px;font-weight:500;margin-top:4px;">Personal Account franssalim122 • UIC College BSD</div>
                         </div>
-                        <button type="button" onclick="switchView('music')" class="btnGhost mono amberText" style="padding:7px 12px;fontSize:12px;">Open Full Music Section →</button>
+                        <button type="button" onclick="switchView('music')" class="btnGhost mono amberText" style="padding:7px 12px;font-size:12px;">Open Full Music Section →</button>
                     </div>
-                    <p class="cardCopy" style="marginBottom:14px;">Publish music, drum clips, and sessions under my personal account franssalim122. Work spans DAW arrangement in Ableton Live and FL Studio, levels, EQ and compression, Foley sounds, XY stereo mic placement, and drum sticking/covers.</p>
-                    <div class="grid2 mono mutedCopy" style="fontSize:12px;gap:8px;">
+                    <p class="cardCopy" style="margin-bottom:14px;">Publish music, drum clips, and sessions under my personal account franssalim122. Work spans DAW arrangement in Ableton Live and FL Studio, levels, EQ and compression, Foley sounds, XY stereo mic placement, and drum sticking/covers.</p>
+                    <div class="grid2 mono mutedCopy" style="font-size:12px;gap:8px;">
                         <div>▸ Personal music account: franssalim122</div>
                         <div>▸ Ableton Live and FL Studio arrangement/mixing</div>
                         <div>▸ Coincident XY stereo mic and Foley sound work</div>
@@ -737,15 +678,15 @@
                 </div>
 
                 <div class="cardBox">
-                    <div style="display:flex;justifyContent:spaceBetween;gap:12px;flexWrap:wrap;marginBottom:12px;">
+                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
                         <div>
                             <h3 class="cardTitle" style="margin:0;">Server Builder, Bot Maker and Community Admin</h3>
-                            <div class="cyanText" style="fontSize:13px;fontWeight:500;marginTop:4px;">AEGIS Bot • Community Servers</div>
+                            <div class="cyanText" style="font-size:13px;font-weight:500;margin-top:4px;">AEGIS Bot • Community Servers</div>
                         </div>
-                        <span class="btnGhost mono mutedCopy" style="padding:7px 12px;fontSize:12px;">2024 to Present</span>
+                        <span class="btnGhost mono mutedCopy" style="padding:7px 12px;font-size:12px;">2024 to Present</span>
                     </div>
-                    <p class="cardCopy" style="marginBottom:14px;">Set up and ran Discord bots, anti raid and moderation tools, YAML and SQLite configs, and community servers.</p>
-                    <div class="grid2 mono mutedCopy" style="fontSize:12px;gap:8px;">
+                    <p class="cardCopy" style="margin-bottom:14px;">Set up and ran Discord bots, anti raid and moderation tools, YAML and SQLite configs, and community servers.</p>
+                    <div class="grid2 mono mutedCopy" style="font-size:12px;gap:8px;">
                         <div>▸ AEGIS Bot in Python, Discord.py and SQLite</div>
                         <div>▸ YAML configs, RPG/bounty/PvP and hosts</div>
                         <div>▸ Server layout and calm moderation</div>
@@ -754,102 +695,112 @@
                 </div>
 
                 <div class="cardBox cardEmerald">
-                    <div style="display:flex;justifyContent:spaceBetween;gap:12px;flexWrap:wrap;marginBottom:12px;">
+                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
                         <div>
                             <h3 class="cardTitle" style="margin:0;">Nursing Student (Diploma 3) and Evening Shift Worker</h3>
-                            <div class="emeraldText" style="fontSize:13px;fontWeight:500;marginTop:4px;">STIKES Elisabeth Semarang • Elderly Care Goal</div>
+                            <div class="emeraldText" style="font-size:13px;font-weight:500;margin-top:4px;">STIKES Elisabeth Semarang • Elderly Care Goal</div>
                         </div>
-                        <button type="button" onclick="switchView('biomedik')" class="btnGhost mono emeraldText" style="padding:7px 12px;fontSize:12px;">Open Biomedicine Section →</button>
+                        <button type="button" onclick="switchView('biomedik')" class="btnGhost mono emeraldText" style="padding:7px 12px;font-size:12px;">Open Biomedicine Section →</button>
                     </div>
-                    <p class="cardCopy">Working through nursing classes, biomedicine, biochemistry, health anthropology, Pancasila, Indonesian, and nursing English at STIKES Elisabeth Semarang while picking up evening shifts and practicing Indonesian, English, and Chinese for work in Taiwan later on.</p>
+                    <p class="cardCopy">Working through nursing classes, biomedicine, biochemistry, psychology, health anthropology, Pancasila, Indonesian, and nursing English at STIKES Elisabeth Semarang while picking up evening shifts and practicing Indonesian, English, and Chinese for work in Taiwan later on.</p>
                 </div>
             </div>
         </section>
 
         <section id="projectsSection" class="sectionPad surfaceAlt">
             <div class="wrap">
-                <div style="display:flex;justifyContent:spaceBetween;alignItems:flexEnd;flexWrap:wrap;gap:16px;marginBottom:32px;">
+                <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:32px;">
                     <div>
-                        <span class="mono cyanText" style="fontSize:12px;letterSpacing:0.12em;">04 // PORTFOLIO</span>
+                        <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">04 // PORTFOLIO</span>
                         <h2 class="secTitle">Selected Projects and Creations</h2>
                     </div>
-                    <div id="filterContainer" class="mono" style="display:flex;flexWrap:wrap;gap:8px;">
-                        <button type="button" dataFilter="all" class="filterBtn navTab tabPortfolio activeTab">All</button>
-                        <button type="button" dataFilter="music" class="filterBtn navTab tabPortfolio">Music Production</button>
-                        <button type="button" dataFilter="design" class="filterBtn navTab tabPortfolio">Design and Media</button>
-                        <button type="button" dataFilter="tech" class="filterBtn navTab tabPortfolio">Systems and Tech</button>
-                        <button type="button" dataFilter="academic" class="filterBtn navTab tabPortfolio">Biomedicine and Research</button>
+                    <div id="filterContainer" class="mono" style="display:flex;flex-wrap:wrap;gap:8px;">
+                        <button type="button" data-filter="all" class="filterBtn navTab tabPortfolio activeTab">All</button>
+                        <button type="button" data-filter="music" class="filterBtn navTab tabPortfolio">Music Production</button>
+                        <button type="button" data-filter="design" class="filterBtn navTab tabPortfolio">Design and Media</button>
+                        <button type="button" data-filter="tech" class="filterBtn navTab tabPortfolio">Systems and Tech</button>
+                        <button type="button" data-filter="academic" class="filterBtn navTab tabPortfolio">Biomedicine and Research</button>
                     </div>
                 </div>
 
                 <div class="grid3" id="projectsGrid">
-                    <article class="projectCard cardBox cardAmber" dataCategory="music">
-                        <div class="mono amberText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>MUSIC PRODUCTION</span><span>@FRANSSALIM122</span></div>
+                    <article class="projectCard cardBox cardAmber" data-category="music">
+                        <div class="mono amberText" style="font-size:12px;display:flex;justify-content:space-between;"><span>MUSIC PRODUCTION</span><span>@FRANSSALIM122</span></div>
                         <h3 class="cardTitle">DAW Arrangement, Mixing and Stereo XY</h3>
-                        <p class="cardCopy" style="marginBottom:18px;">Personal music projects under franssalim122 using Ableton Live and FL Studio, covering arrangement, gain staging, EQ and compression, mashups, remixes, and XY stereo mic placement.</p>
-                        <div class="metaRow" style="justifyContent:spaceBetween;">
-                            <button type="button" onclick="switchView('music')" class="mono amberText" style="fontSize:12px;">Open Full Section →</button>
-                            <button type="button" dataProject="musicprod" class="modalTrigger mono cyanText" style="fontSize:12px;">Quick Info</button>
+                        <p class="cardCopy" style="margin-bottom:18px;">Personal music projects under franssalim122 using Ableton Live and FL Studio, covering arrangement, gain staging, EQ and compression, mashups, remixes, and XY stereo mic placement.</p>
+                        <div class="metaRow" style="justify-content:space-between;">
+                            <button type="button" onclick="switchView('music')" class="mono amberText" style="font-size:12px;">Open Full Section →</button>
+                            <button type="button" data-project="musicprod" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
                         </div>
                     </article>
 
-                    <article class="projectCard cardBox cardAmber" dataCategory="music">
-                        <div class="mono amberText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>FOLEY and PERCUSSION</span><span>@FRANSSALIM122</span></div>
+                    <article class="projectCard cardBox cardAmber" data-category="music">
+                        <div class="mono amberText" style="font-size:12px;display:flex;justify-content:space-between;"><span>FOLEY and PERCUSSION</span><span>@FRANSSALIM122</span></div>
                         <h3 class="cardTitle">Foley Artistry and Drums</h3>
-                        <p class="cardCopy" style="marginBottom:18px;">Shared via personal account franssalim122: Foley sound effects, drum covers and sticking tutorials, and original song ideas.</p>
-                        <div class="metaRow" style="justifyContent:spaceBetween;">
-                            <button type="button" onclick="downloadMusicFile('pdf')" class="mono amberText" style="fontSize:12px;">Download PDF ↓</button>
-                            <button type="button" dataProject="audio" class="modalTrigger mono cyanText" style="fontSize:12px;">Quick Info</button>
+                        <p class="cardCopy" style="margin-bottom:18px;">Shared via personal account franssalim122: Foley sound effects, drum covers and sticking tutorials, and original song ideas.</p>
+                        <div class="metaRow" style="justify-content:space-between;">
+                            <button type="button" onclick="downloadMusicFile('pdf')" class="mono amberText" style="font-size:12px;">Download PDF ↓</button>
+                            <button type="button" data-project="audio" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
                         </div>
                     </article>
 
-                    <article class="projectCard cardBox cardAmber" dataCategory="design">
-                        <div class="mono amberText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>ECLIPSE_STUDIO.ID</span><span>13 CLIENTS</span></div>
+                    <article class="projectCard cardBox cardAmber" data-category="design">
+                        <div class="mono amberText" style="font-size:12px;display:flex;justify-content:space-between;"><span>ECLIPSE_STUDIO.ID</span><span>13 CLIENTS</span></div>
                         <h3 class="cardTitle">Custom T-Shirts, Clothes, Hats and Logos</h3>
-                        <p class="cardCopy" style="marginBottom:18px;">Apparel and branding shop started June 21, 2025 with 13 clients so far, making custom clothes, hats, front and back t-shirts, and logos.</p>
-                        <div class="metaRow" style="justifyContent:spaceBetween;">
-                            <button type="button" onclick="switchView('apparel')" class="mono amberText" style="fontSize:12px;">Open Full Section →</button>
-                            <button type="button" dataProject="tshirt" class="modalTrigger mono cyanText" style="fontSize:12px;">Quick Info</button>
+                        <p class="cardCopy" style="margin-bottom:18px;">Apparel and branding shop started June 21, 2025 with 13 clients so far, making custom clothes, hats, front and back t-shirts, and logos.</p>
+                        <div class="metaRow" style="justify-content:space-between;">
+                            <button type="button" onclick="switchView('apparel')" class="mono amberText" style="font-size:12px;">Open Full Section →</button>
+                            <button type="button" data-project="tshirt" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
                         </div>
                     </article>
 
-                    <article class="projectCard cardBox" dataCategory="tech">
-                        <div class="mono cyanText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>AEGIS BOT and SERVERS</span><span>SECURITY and SMP</span></div>
+                    <article class="projectCard cardBox" data-category="tech">
+                        <div class="mono cyanText" style="font-size:12px;display:flex;justify-content:space-between;"><span>AEGIS BOT and SERVERS</span><span>SECURITY and SMP</span></div>
                         <h3 class="cardTitle">AEGIS Bot and Community Servers</h3>
-                        <p class="cardCopy" style="marginBottom:18px;">Moderation, anti raid, anti nuke, and ticket bot work on AEGIS Bot alongside community servers and server infrastructure.</p>
-                        <div class="metaRow" style="justifyContent:spaceBetween;">
-                            <span class="mono slateText" style="fontSize:12px;">Python • Discord.py • SQLite</span>
-                            <button type="button" dataProject="servers" class="modalTrigger mono cyanText" style="fontSize:12px;">Details →</button>
+                        <p class="cardCopy" style="margin-bottom:18px;">Moderation, anti raid, anti nuke, and ticket bot work on AEGIS Bot alongside community servers and server infrastructure.</p>
+                        <div class="metaRow" style="justify-content:space-between;">
+                            <span class="mono slateText" style="font-size:12px;">Python • Discord.py • SQLite</span>
+                            <button type="button" data-project="servers" class="modalTrigger mono cyanText" style="font-size:12px;">Details →</button>
                         </div>
                     </article>
 
-                    <article class="projectCard cardBox" dataCategory="tech">
-                        <div class="mono cyanText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>PROGRAMMING and ML</span><span>ANALYTICS and AI</span></div>
+                    <article class="projectCard cardBox" data-category="tech">
+                        <div class="mono cyanText" style="font-size:12px;display:flex;justify-content:space-between;"><span>PROGRAMMING and ML</span><span>ANALYTICS and AI</span></div>
                         <h3 class="cardTitle">Student Analytics, ML Experiments and AI Chat</h3>
-                        <p class="cardCopy" style="marginBottom:18px;">Python, Pandas, and Matplotlib student data work, p5.js and ml5.js sketches like sentiment picks, SketchRNN, and object detection, plus an AI character chat web app.</p>
-                        <div class="metaRow" style="justifyContent:spaceBetween;">
-                            <span class="mono slateText" style="fontSize:12px;">Python • JS • p5.js/ml5.js</span>
-                            <button type="button" dataProject="aiweb" class="modalTrigger mono cyanText" style="fontSize:12px;">Details →</button>
+                        <p class="cardCopy" style="margin-bottom:18px;">Python, Pandas, and Matplotlib student data work, p5.js and ml5.js sketches like sentiment picks, SketchRNN, and object detection, plus an AI character chat web app.</p>
+                        <div class="metaRow" style="justify-content:space-between;">
+                            <span class="mono slateText" style="font-size:12px;">Python • JS • p5.js/ml5.js</span>
+                            <button type="button" data-project="aiweb" class="modalTrigger mono cyanText" style="font-size:12px;">Details →</button>
                         </div>
                     </article>
 
-                    <article class="projectCard cardBox cardAmber" dataCategory="design">
-                        <div class="mono amberText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>ADVERTISING and VIDEO</span><span>INSTAGRAM MEDIA</span></div>
+                    <article class="projectCard cardBox cardAmber" data-category="design">
+                        <div class="mono amberText" style="font-size:12px;display:flex;justify-content:space-between;"><span>ADVERTISING and VIDEO</span><span>INSTAGRAM MEDIA</span></div>
                         <h3 class="cardTitle">Business Ads and Daily Video Editing</h3>
-                        <p class="cardCopy" style="marginBottom:18px;">Made ads, edited company videos daily, and posted promotional clips on Instagram for family businesses.</p>
-                        <div class="metaRow" style="justifyContent:spaceBetween;">
-                            <button type="button" onclick="switchView('ads')" class="mono cyanText" style="fontSize:12px;">Open Full Section →</button>
-                            <button type="button" dataProject="ads" class="modalTrigger mono cyanText" style="fontSize:12px;">Quick Info</button>
+                        <p class="cardCopy" style="margin-bottom:18px;">Made ads, edited company videos daily, and posted promotional clips on Instagram for family businesses.</p>
+                        <div class="metaRow" style="justify-content:space-between;">
+                            <button type="button" onclick="switchView('ads')" class="mono cyanText" style="font-size:12px;">Open Full Section →</button>
+                            <button type="button" data-project="ads" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
                         </div>
                     </article>
 
-                    <article class="projectCard cardBox cardEmerald" dataCategory="academic">
-                        <div class="mono emeraldText" style="fontSize:12px;display:flex;justifyContent:spaceBetween;"><span>BIOMEDICINE and RESEARCH</span><span>STIKES ELISABETH</span></div>
+                    <article class="projectCard cardBox cardEmerald" data-category="academic">
+                        <div class="mono emeraldText" style="font-size:12px;display:flex;justify-content:space-between;"><span>BIOMEDICINE and RESEARCH</span><span>STIKES ELISABETH</span></div>
                         <h3 class="cardTitle">Human Biomedicine Notes (15 Systems)</h3>
-                        <p class="cardCopy" style="marginBottom:18px;">Study notes from D3 Nursing at STIKES Elisabeth Semarang covering cells, biochemistry, and all 15 body systems in its own downloadable tab.</p>
-                        <div class="metaRow" style="justifyContent:spaceBetween;">
-                            <button type="button" onclick="switchView('biomedik')" class="mono emeraldText" style="fontSize:12px;">Open and Download →</button>
-                            <button type="button" dataProject="academic" class="modalTrigger mono cyanText" style="fontSize:12px;">Quick Info</button>
+                        <p class="cardCopy" style="margin-bottom:18px;">Study notes from D3 Nursing at STIKES Elisabeth Semarang covering cells, biochemistry, and all 15 body systems in its own downloadable tab.</p>
+                        <div class="metaRow" style="justify-content:space-between;">
+                            <button type="button" onclick="switchView('biomedik')" class="mono emeraldText" style="font-size:12px;">Open and Download →</button>
+                            <button type="button" data-project="academic" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
+                        </div>
+                    </article>
+
+                    <article class="projectCard cardBox cardViolet" data-category="academic">
+                        <div class="mono violetText" style="font-size:12px;display:flex;justify-content:space-between;"><span>PSYCHOLOGY and NURSING</span><span>STIKES ELISABETH</span></div>
+                        <h3 class="cardTitle">Complete Summary of Psychology</h3>
+                        <p class="cardCopy" style="margin-bottom:18px;">Comprehensive 12-chapter psychology summary integrated with holistic nursing care, complete with glossary and references.</p>
+                        <div class="metaRow" style="justify-content:space-between;">
+                            <button type="button" onclick="switchView('psychology')" class="mono violetText" style="font-size:12px;">Open and Download →</button>
+                            <button type="button" data-project="psychology" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
                         </div>
                     </article>
                 </div>
@@ -858,14 +809,14 @@
 
         <section id="skillsSection" class="sectionPad">
             <div class="wrap">
-                <div style="marginBottom:32px;">
-                    <span class="mono cyanText" style="fontSize:12px;letterSpacing:0.12em;">05 // CAPABILITIES</span>
+                <div style="margin-bottom:32px;">
+                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">05 // CAPABILITIES</span>
                     <h2 class="secTitle">Skills, Hobbies, Interests and Traits</h2>
                 </div>
 
                 <div class="grid3">
                     <div class="cardBox">
-                        <h3 class="mono amberText" style="fontSize:13px;margin:0 0 14px 0;">MUSIC (@FRANSSALIM122), ART and DESIGN</h3>
+                        <h3 class="mono amberText" style="font-size:13px;margin:0 0 14px 0;">MUSIC (@FRANSSALIM122), ART and DESIGN</h3>
                         <span class="tagChip">Ableton Live and FL Studio</span>
                         <span class="tagChip">Gain Staging, EQ and Compression</span>
                         <span class="tagChip">Coincident XY Stereo Imaging</span>
@@ -877,7 +828,7 @@
                     </div>
 
                     <div class="cardBox">
-                        <h3 class="mono cyanText" style="fontSize:13px;margin:0 0 14px 0;">TECH, MEDIA, SPORTS and LIFESTYLE</h3>
+                        <h3 class="mono cyanText" style="font-size:13px;margin:0 0 14px 0;">TECH, MEDIA, SPORTS and LIFESTYLE</h3>
                         <span class="tagChip">Python, Java, HTML/CSS and JS</span>
                         <span class="tagChip">Technology, Gadgets and Discord Bots (AEGIS)</span>
                         <span class="tagChip">Gaming, Minecraft and Server Ops</span>
@@ -889,7 +840,7 @@
                     </div>
 
                     <div class="cardBox">
-                        <h3 class="mono emeraldText" style="fontSize:13px;margin:0 0 14px 0;">16 TYPE, ZODIAC, IDEAS and BIOMEDICINE</h3>
+                        <h3 class="mono emeraldText" style="font-size:13px;margin:0 0 14px 0;">16 TYPE, ZODIAC, IDEAS and BIOMEDICINE</h3>
                         <span class="tagChip emeraldText">16 Type: INFJ</span>
                         <span class="tagChip emeraldText">Zodiac: Aquarius</span>
                         <span class="tagChip">Cognitive Functions and Psychology</span>
@@ -904,33 +855,33 @@
         </section>
 
         <footer id="contactSection" class="footerBase">
-            <div class="wrap grid2" style="gap:40px;alignItems:start;">
+            <div class="wrap grid2" style="gap:40px;align-items:start;">
                 <div>
-                    <span class="mono cyanText" style="fontSize:12px;letterSpacing:0.12em;">06 // SOCIAL MEDIA and CONTACT</span>
-                    <h2 class="secTitle" style="fontSize:30px;">Let's Make Something Cool</h2>
-                    <p class="cardCopy mutedCopy" style="marginTop:14px;maxWidth:440px;">
+                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">06 // SOCIAL MEDIA and CONTACT</span>
+                    <h2 class="secTitle" style="font-size:30px;">Let's Make Something Cool</h2>
+                    <p class="cardCopy mutedCopy" style="margin-top:14px;max-width:440px;">
                         Follow my personal music and drum account franssalim122 across Instagram, TikTok, and Twitch, or reach out for Eclipse_Studio.ID custom clothes, hats, t-shirts, and logos, ads and daily video edits, coding, and servers.
                     </p>
-                    <div class="grid2" style="gap:10px;marginTop:20px;maxWidth:460px;">
-                        <a href="https://www.instagram.com/franssalim122/" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="justifyContent:spaceBetween;fontSize:12px;"><span>IG: franssalim122</span><span class="cyanText">↗</span></a>
-                        <a href="https://www.instagram.com/eclipse_studio.id/" target="_blank" rel="noopener noreferrer" class="btnGhost mono amberText" style="justifyContent:spaceBetween;fontSize:12px;"><span>IG: Eclipse Studio</span><span class="amberText">↗</span></a>
-                        <a href="https://www.tiktok.com/@franssalim122?lang=en" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="justifyContent:spaceBetween;fontSize:12px;"><span>TikTok: @franssalim122</span><span class="cyanText">↗</span></a>
-                        <a href="https://www.twitch.tv/franssalim122" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="justifyContent:spaceBetween;fontSize:12px;"><span>Twitch: franssalim122</span><span class="cyanText">↗</span></a>
+                    <div class="grid2" style="gap:10px;margin-top:20px;max-width:460px;">
+                        <a href="https://www.instagram.com/franssalim122/" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="justify-content:space-between;font-size:12px;"><span>IG: franssalim122</span><span class="cyanText">↗</span></a>
+                        <a href="https://www.instagram.com/eclipse_studio.id/" target="_blank" rel="noopener noreferrer" class="btnGhost mono amberText" style="justify-content:space-between;font-size:12px;"><span>IG: Eclipse Studio</span><span class="amberText">↗</span></a>
+                        <a href="https://www.tiktok.com/@franssalim122?lang=en" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="justify-content:space-between;font-size:12px;"><span>TikTok: @franssalim122</span><span class="cyanText">↗</span></a>
+                        <a href="https://www.twitch.tv/franssalim122" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="justify-content:space-between;font-size:12px;"><span>Twitch: franssalim122</span><span class="cyanText">↗</span></a>
                     </div>
-                    <div class="cardBox mono" style="marginTop:24px;padding:18px;maxWidth:460px;">
+                    <div class="cardBox mono" style="margin-top:24px;padding:18px;max-width:460px;">
                         <div class="metaRow metaRowFirst"><span class="slateText">LOCATION:</span><span>Semarang, Central Java, Indonesia</span></div>
                         <div class="metaRow"><span class="slateText">MUSIC HANDLE:</span><span class="amberText">franssalim122</span></div>
-                        <div class="metaRow"><span class="slateText">DISCORD:</span><button type="button" onclick="copyDiscord()" id="discordBtn" class="cyanText" style="fontWeight:600;fontSize:12px;">unknown.exe (Click to copy)</button></div>
+                        <div class="metaRow"><span class="slateText">DISCORD:</span><button type="button" onclick="copyDiscord()" id="discordBtn" class="cyanText" style="font-weight:600;font-size:12px;">unknown.exe (Click to copy)</button></div>
                     </div>
                 </div>
 
-                <form onsubmit="handleContact(event)" class="cardBox" style="display:flex;flexDirection:column;gap:14px;">
+                <form onsubmit="handleContact(event)" class="cardBox" style="display:flex;flex-direction:column;gap:14px;">
                     <div>
-                        <label for="senderName" class="mono mutedCopy" style="display:block;fontSize:12px;marginBottom:6px;">NAME / ORGANIZATION</label>
+                        <label for="senderName" class="mono mutedCopy" style="display:block;font-size:12px;margin-bottom:6px;">NAME / ORGANIZATION</label>
                         <input id="senderName" type="text" required placeholder="Your name or brand" class="formField">
                     </div>
                     <div>
-                        <label for="inquiryType" class="mono mutedCopy" style="display:block;fontSize:12px;marginBottom:6px;">INQUIRY TYPE</label>
+                        <label for="inquiryType" class="mono mutedCopy" style="display:block;font-size:12px;margin-bottom:6px;">INQUIRY TYPE</label>
                         <select id="inquiryType" class="formField">
                             <option>Music and Drums (franssalim122): Production, Foley and Collabs</option>
                             <option>Eclipse_Studio.ID: Custom Clothes, Hats, T-Shirts and Logos</option>
@@ -941,14 +892,14 @@
                         </select>
                     </div>
                     <div>
-                        <label for="inquiryMsg" class="mono mutedCopy" style="display:block;fontSize:12px;marginBottom:6px;">MESSAGE</label>
+                        <label for="inquiryMsg" class="mono mutedCopy" style="display:block;font-size:12px;margin-bottom:6px;">MESSAGE</label>
                         <textarea id="inquiryMsg" rows="3" required placeholder="Tell me what you have in mind..." class="formField"></textarea>
                     </div>
-                    <button type="submit" id="submitBtn" class="btnPrimary btnCyan" style="justifyContent:center;width:100%;">Send Inquiry</button>
+                    <button type="submit" id="submitBtn" class="btnPrimary btnCyan" style="justify-content:center;width:100%;">Send Inquiry</button>
                 </form>
             </div>
 
-            <div class="wrap mono slateText" style="marginTop:48px;paddingTop:24px;borderTop:1px solid rgba(36,43,56,0.6);fontSize:12px;display:flex;justifyContent:spaceBetween;flexWrap:wrap;gap:12px;">
+            <div class="wrap mono slateText" style="margin-top:48px;padding-top:24px;border-top:1px solid rgba(36,43,56,0.6);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
                 <span>© <span id="yearSpan"></span> FRANCESCO EMANUEL EZEKIEL BENAIAH SALIM • FRANSSALIM122 • ECLIPSE_STUDIO.ID</span>
                 <span>SEMARANG, ID • HE/HIM</span>
             </div>
@@ -958,9 +909,9 @@
     <div id="viewMusic" class="pageView">
         <header class="subHeader gridBg">
             <div class="wrap">
-                <div class="btnRow" style="marginTop:0;marginBottom:20px;justifyContent:spaceBetween;">
-                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="fontSize:12px;padding:8px 14px;">← Back to Main Portfolio</button>
-                    <button type="button" onclick="switchView('biomedik')" class="btnGhost mono emeraldText" style="fontSize:12px;padding:8px 14px;">Switch to Human Biomedicine →</button>
+                <div class="btnRow" style="margin-top:0;margin-bottom:20px;justify-content:space-between;">
+                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="font-size:12px;padding:8px 14px;">← Back to Main Portfolio</button>
+                    <button type="button" onclick="switchView('biomedik')" class="btnGhost mono emeraldText" style="font-size:12px;padding:8px 14px;">Switch to Human Biomedicine →</button>
                 </div>
 
                 <div class="pillBadge mono amberText">
@@ -976,43 +927,43 @@
                 </p>
 
                 <div class="btnRow">
-                    <a href="https://www.instagram.com/franssalim122/" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="fontSize:12px;padding:9px 14px;">Instagram @franssalim122 ↗</a>
-                    <a href="https://www.tiktok.com/@franssalim122?lang=en" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="fontSize:12px;padding:9px 14px;">TikTok @franssalim122 ↗</a>
-                    <a href="https://www.twitch.tv/franssalim122" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="fontSize:12px;padding:9px 14px;">Twitch @franssalim122 ↗</a>
+                    <a href="https://www.instagram.com/franssalim122/" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="font-size:12px;padding:9px 14px;">Instagram @franssalim122 ↗</a>
+                    <a href="https://www.tiktok.com/@franssalim122?lang=en" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="font-size:12px;padding:9px 14px;">TikTok @franssalim122 ↗</a>
+                    <a href="https://www.twitch.tv/franssalim122" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="font-size:12px;padding:9px 14px;">Twitch @franssalim122 ↗</a>
                 </div>
             </div>
         </header>
 
-        <section class="sectionPad surfaceBand" style="paddingTop:36px;paddingBottom:36px;">
-            <div class="wrap" style="display:flex;justifyContent:spaceBetween;alignItems:center;flexWrap:wrap;gap:16px;">
+        <section class="sectionPad surfaceBand" style="padding-top:36px;padding-bottom:36px;">
+            <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
                 <div>
-                    <span class="mono amberText" style="fontSize:12px;letterSpacing:0.12em;">DIRECT FILE DOWNLOAD</span>
-                    <h2 class="secTitle" style="fontSize:22px;">Download Music and Drum Notes (@franssalim122)</h2>
-                    <p class="cardCopy mutedCopy" style="marginTop:4px;">Grab my rough notes on DAWs, levels, EQ/compression, XY mics, Foley, drums, and links.</p>
+                    <span class="mono amberText" style="font-size:12px;letter-spacing:0.12em;">DIRECT FILE DOWNLOAD</span>
+                    <h2 class="secTitle" style="font-size:22px;">Download Music and Drum Notes (@franssalim122)</h2>
+                    <p class="cardCopy mutedCopy" style="margin-top:4px;">Grab my rough notes on DAWs, levels, EQ/compression, XY mics, Foley, drums, and links.</p>
                 </div>
-                <div class="btnRow" style="marginTop:0;">
-                    <button type="button" onclick="downloadMusicFile('pdf')" class="btnPrimary btnAmber mono" style="fontSize:12px;">Download PDF (.pdf) ↓</button>
-                    <button type="button" onclick="downloadMusicFile('txt')" class="btnGhost mono" style="fontSize:12px;">Download Plain Text (.txt) ↓</button>
+                <div class="btnRow" style="margin-top:0;">
+                    <button type="button" onclick="downloadMusicFile('pdf')" class="btnPrimary btnAmber mono" style="font-size:12px;">Download PDF (.pdf) ↓</button>
+                    <button type="button" onclick="downloadMusicFile('txt')" class="btnGhost mono" style="font-size:12px;">Download Plain Text (.txt) ↓</button>
                 </div>
             </div>
         </section>
 
         <section class="sectionPad">
-            <div class="wrap" style="display:flex;flexDirection:column;gap:28px;">
+            <div class="wrap" style="display:flex;flex-direction:column;gap:28px;">
                 <div class="grid2">
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">01 • DAWS and ARRANGING</div>
+                        <div class="mono amberText" style="font-size:12px;">01 • DAWS and ARRANGING</div>
                         <h2 class="cardTitle">Ableton, FL Studio and Rough Ideas</h2>
                         <ul class="listClean">
                             <li>I switch between Ableton Live and FL Studio depending on what I'm doing. FL feels fast for drums and piano roll ideas. Ableton is handy when warping audio or moving clips around.</li>
                             <li>Usually I start with a messy drum loop or a short idea, let it loop way too long, then chop and arrange it into actual sections so it doesn't get stale.</li>
-                            <li>Warping and time stretching can get weird fast on vocals or timing, so I check transients early instead of fighting a whole take later.</li>
+                            <li>Warping and time stretching can get annoying fast on vocals or timing, so I check transients early instead of fixing a whole take later.</li>
                             <li>Sometimes I chase Janji or Major Lazer energy, and sometimes I just go wherever the loop leads.</li>
                         </ul>
                     </article>
 
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">02 • LEVELS, EQ and COMPRESSION</div>
+                        <div class="mono amberText" style="font-size:12px;">02 • LEVELS, EQ and COMPRESSION</div>
                         <h2 class="cardTitle">Keeping Room and Not Over Squashing</h2>
                         <ul class="listClean">
                             <li>I try not to slam channels into the red before the master, peaking roughly around 12 to 6 dBFS gives enough breathing room before hitting plugins.</li>
@@ -1022,7 +973,7 @@
                     </article>
 
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">03 • MICS, XY and DRUMS</div>
+                        <div class="mono amberText" style="font-size:12px;">03 • MICS, XY and DRUMS</div>
                         <h2 class="cardTitle">Coincident XY Pair and Playing Drums</h2>
                         <ul class="listClean">
                             <li>XY stereo: two matched cardioid mics with capsules right next to each other angled around 90° to 135°. Because the distance to both capsules is almost the same, timing stays tight and mono folds down cleanly without hollow phasing.</li>
@@ -1032,7 +983,7 @@
                     </article>
 
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">04 • FOLEY, LOUDNESS and AI</div>
+                        <div class="mono amberText" style="font-size:12px;">04 • FOLEY, LOUDNESS and AI</div>
                         <h2 class="cardTitle">Real Sounds, Mastering and AI Tools</h2>
                         <ul class="listClean">
                             <li>Foley is fun when you record real everyday things, footsteps, cloth, tapping, objects, and line them up to visuals, layering and pitching until it fits.</li>
@@ -1042,7 +993,7 @@
                     </article>
 
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">05 • BUSSES, SENDS and SIDECHAIN</div>
+                        <div class="mono amberText" style="font-size:12px;">05 • BUSSES, SENDS and SIDECHAIN</div>
                         <h2 class="cardTitle">Routing and Space</h2>
                         <ul class="listClean">
                             <li>Grouping drums or synths onto a bus makes it easier to balance them together and add subtle glue.</li>
@@ -1052,7 +1003,7 @@
                     </article>
 
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">06 • ROOM and CHECKING MIXES</div>
+                        <div class="mono amberText" style="font-size:12px;">06 • ROOM and CHECKING MIXES</div>
                         <h2 class="cardTitle">Space and Translation</h2>
                         <ul class="listClean">
                             <li>Not every room is a pro control room, so cutting early reflections and keeping speakers/ears roughly in a triangle helps.</li>
@@ -1062,8 +1013,8 @@
                 </div>
 
                 <div class="cardBox">
-                    <span class="mono amberText" style="fontSize:12px;letterSpacing:0.12em;">REFERENCE LINKS</span>
-                    <h2 class="cardTitle" style="marginBottom:14px;">Manuals and Technical Pages</h2>
+                    <span class="mono amberText" style="font-size:12px;letter-spacing:0.12em;">REFERENCE LINKS</span>
+                    <h2 class="cardTitle" style="margin-bottom:14px;">Manuals and Technical Pages</h2>
                     <ul class="listClean">
                         <li><strong style="color:#ffffff;">Ableton Live Manual:</strong> <a href="https://www.ableton.com/en/live-manual/" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://www.ableton.com/en/live-manual/ ↗</a></li>
                         <li><strong style="color:#ffffff;">FL Studio Manual:</strong> <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/ ↗</a></li>
@@ -1075,7 +1026,7 @@
             </div>
         </section>
 
-        <footer class="footerBase mono slateText" style="textAlign:center;fontSize:12px;">
+        <footer class="footerBase mono slateText" style="text-align:center;font-size:12px;">
             FRANCESCO SALIM • PERSONAL MUSIC ACCOUNT: FRANSSALIM122 • <button type="button" onclick="switchView('portfolio')" class="cyanText">RETURN TO MAIN PORTFOLIO</button>
         </footer>
     </div>
@@ -1083,9 +1034,9 @@
     <div id="viewBiomedik" class="pageView">
         <header class="subHeader gridBg">
             <div class="wrap">
-                <div class="btnRow" style="marginTop:0;marginBottom:20px;justifyContent:spaceBetween;">
-                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="fontSize:12px;padding:8px 14px;">← Back to Main Portfolio</button>
-                    <button type="button" onclick="switchView('music')" class="btnGhost mono amberText" style="fontSize:12px;padding:8px 14px;">Switch to Music Production →</button>
+                <div class="btnRow" style="margin-top:0;margin-bottom:20px;justify-content:space-between;">
+                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="font-size:12px;padding:8px 14px;">← Back to Main Portfolio</button>
+                    <button type="button" onclick="switchView('psychology')" class="btnGhost mono violetText" style="font-size:12px;padding:8px 14px;">Switch to Psychology Notes →</button>
                 </div>
 
                 <div class="pillBadge mono emeraldText">
@@ -1102,117 +1053,117 @@
             </div>
         </header>
 
-        <section class="sectionPad surfaceBand" style="paddingTop:36px;paddingBottom:36px;">
-            <div class="wrap" style="display:flex;justifyContent:spaceBetween;alignItems:center;flexWrap:wrap;gap:16px;">
+        <section class="sectionPad surfaceBand" style="padding-top:36px;padding-bottom:36px;">
+            <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
                 <div>
-                    <span class="mono emeraldText" style="fontSize:12px;letterSpacing:0.12em;">DIRECT FILE DOWNLOAD</span>
-                    <h2 class="secTitle" style="fontSize:22px;">Download Biomedicine Study Notes</h2>
-                    <p class="cardCopy mutedCopy" style="marginTop:4px;">Download the study notes for quick review across cells, biochemistry, and all 15 systems.</p>
+                    <span class="mono emeraldText" style="font-size:12px;letter-spacing:0.12em;">DIRECT FILE DOWNLOAD</span>
+                    <h2 class="secTitle" style="font-size:22px;">Download Biomedicine Study Notes</h2>
+                    <p class="cardCopy mutedCopy" style="margin-top:4px;">Download the study notes for quick review across cells, biochemistry, and all 15 systems.</p>
                 </div>
-                <div class="btnRow" style="marginTop:0;">
-                    <button type="button" onclick="downloadBiomedikFile('pdf')" class="btnPrimary btnEmerald mono" style="fontSize:12px;">Download PDF (.pdf) ↓</button>
-                    <button type="button" onclick="downloadBiomedikFile('txt')" class="btnGhost mono" style="fontSize:12px;">Download Plain Text (.txt) ↓</button>
+                <div class="btnRow" style="margin-top:0;">
+                    <button type="button" onclick="downloadBiomedikFile('pdf')" class="btnPrimary btnEmerald mono" style="font-size:12px;">Download PDF (.pdf) ↓</button>
+                    <button type="button" onclick="downloadBiomedikFile('txt')" class="btnGhost mono" style="font-size:12px;">Download Plain Text (.txt) ↓</button>
                 </div>
             </div>
         </section>
 
         <section class="sectionPad">
-            <div class="wrap" style="display:flex;flexDirection:column;gap:28px;">
+            <div class="wrap" style="display:flex;flex-direction:column;gap:28px;">
                 <div class="grid5">
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">01 • CELLS and BIOCHEMISTRY</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Homeostasis, Organelles and ATP</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">01 • CELLS and BIOCHEMISTRY</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Homeostasis, Organelles and ATP</h2>
                         <p class="cardCopy">Homeostasis (blood pH around 7.35 to 7.45), planes/directions, cell parts (nucleus, mitochondria making ~30 to 32 ATP, ribosomes, ER, Golgi, lysosomes), membrane transport, four basic tissues, enzymes, glycolysis/Krebs/ETC, and fluids/electrolytes (Na+, K+, Ca2+, Cl).</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">02 • INTEGUMENTARY</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Skin, Hair, Nails and Glands</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">02 • INTEGUMENTARY</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Skin, Hair, Nails and Glands</h2>
                         <p class="cardCopy">Epidermis layers (corneum, lucidum in thick skin, granulosum, spinosum, basale) with keratinocytes, melanocytes, Langerhans, and Merkel cells, dermis (papillary and reticular), hypodermis, sweat and sebaceous glands, temperature control and vitamin D.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">03 • SKELETAL</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">206 Bones and Bone Cells</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">03 • SKELETAL</div>
+                        <h2 class="cardTitle" style="font-size:16px;">206 Bones and Bone Cells</h2>
                         <p class="cardCopy">Long, short, flat, irregular, and sesamoid bones, osteoblasts, osteocytes, and osteoclasts, calcium balance via PTH, calcitonin, and vitamin D, axial (80 bones) vs. appendicular (126 bones).</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">04 • MUSCULAR</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Muscle Types and Contraction</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">04 • MUSCULAR</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Muscle Types and Contraction</h2>
                         <p class="cardCopy">Skeletal (voluntary, striated), smooth (involuntary, non striated), and cardiac (intercalated discs), sarcomeres, actin/myosin, Ca2+ release from SR, ATP cross bridge cycle, muscle fatigue, and DOMS.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">05 • JOINTS</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Fibrous, Cartilaginous and Synovial</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">05 • JOINTS</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Fibrous, Cartilaginous and Synovial</h2>
                         <p class="cardCopy">Fibrous/synarthroses (sutures, gomphoses), cartilaginous/amphiarthroses (pubic symphysis, discs), and synovial/diarthroses (hinge, ball and socket, pivot, saddle, condyloid, plane) with joint capsule and synovial fluid.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">06 • NERVOUS</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">CNS, PNS and Autonomic</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">06 • NERVOUS</div>
+                        <h2 class="cardTitle" style="font-size:16px;">CNS, PNS and Autonomic</h2>
                         <p class="cardCopy">Neurons, myelin (Schwann cells in PNS, oligodendrocytes in CNS), glia (astrocytes/BBB, microglia, ependymal), brain areas, meninges and CSF, spinal cord reflexes, 12 cranial + 31 spinal nerves, sympathetic vs. parasympathetic.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">07 • SPECIAL SENSES</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Eye, Ear, Smell, Taste and Touch</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">07 • SPECIAL SENSES</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Eye, Ear, Smell, Taste and Touch</h2>
                         <p class="cardCopy">Eye (cornea, iris/pupil, retina rods and cones, fovea), ear (pinna, eardrum, ossicles, cochlea/organ of Corti, semicircular canals and vestibule), smell, taste buds, and skin receptors (touch, pressure, temperature, pain).</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">08 • ENDOCRINE</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Glands, Hormones and Feedback</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">08 • ENDOCRINE</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Glands, Hormones and Feedback</h2>
                         <p class="cardCopy">Negative/positive feedback, hypothalamus and pituitary (GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin), thyroid/parathyroid (T3/T4, calcitonin, PTH), adrenals (aldosterone, cortisol, epi/norepinephrine), pancreas (insulin, glucagon), pineal, thymus, gonads.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">09 • CARDIOVASCULAR</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Heart, Conduction and Vessels</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">09 • CARDIOVASCULAR</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Heart, Conduction and Vessels</h2>
                         <p class="cardCopy">Pericardium, 4 chambers, AV and semilunar valves, SA node to AV node to bundle of His to branches to Purkinje fibers, S1/S2 sounds, CO = HR × SV, arteries, capillaries/veins, and pulmonary vs. systemic flow.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">10 • HEMATOLOGIC</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Blood, Clotting and Blood Types</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">10 • HEMATOLOGIC</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Blood, Clotting and Blood Types</h2>
                         <p class="cardCopy">Plasma (~55%: water, albumin, globulins, fibrinogen) and cells (~45%: RBCs with hemoglobin, WBCs, platelets), clotting steps (vessel spasm, platelet plug, fibrin clot) and ABO / Rh matching.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">11 • LYMPHATIC and IMMUNE</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Lymph, Innate and Adaptive</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">11 • LYMPHATIC and IMMUNE</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Lymph, Innate and Adaptive</h2>
                         <p class="cardCopy">Lymph ducts, marrow/thymus, lymph nodes/spleen/tonsils, innate defenses (barriers, phagocytes, NK cells, complement, inflammation, fever) and adaptive immunity (B cells/antibodies, CD4+ and CD8+ T cells).</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">12 • RESPIRATORY</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Airways, Breathing and Gas Exchange</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">12 • RESPIRATORY</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Airways, Breathing and Gas Exchange</h2>
                         <p class="cardCopy">Upper/lower airways, alveoli, right (3 lobes) vs. left (2 lobes) lung, pleura, breathing pressure changes and surfactant (type II cells), lung volumes, O2 on hemoglobin and CO2 mostly as HCO3, brainstem control.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">13 • DIGESTIVE</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">GI Tract, Organs and Absorption</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">13 • DIGESTIVE</div>
+                        <h2 class="cardTitle" style="font-size:16px;">GI Tract, Organs and Absorption</h2>
                         <p class="cardCopy">Mouth, esophagus, stomach, small intestine (duodenum, jejunum, ileum with villi/microvilli), large intestine, rectum/anus, salivary glands, liver/bile, gallbladder, pancreas, carbs/proteins to portal blood, fats via chylomicrons to lacteals.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">14 • URINARY</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Kidneys, Nephrons and RAAS</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">14 • URINARY</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Kidneys, Nephrons and RAAS</h2>
                         <p class="cardCopy">Kidneys, ureters, bladder, urethra, filtration (GFR ~125 mL/min), reabsorption (PCT, loop of Henle, DCT/collecting duct with ADH and aldosterone), secretion, RAAS blood pressure control, EPO, and active vitamin D.</p>
                     </article>
 
                     <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="fontSize:12px;">15 • REPRODUCTIVE</div>
-                        <h2 class="cardTitle" style="fontSize:16px;">Male and Female Systems</h2>
+                        <div class="mono emeraldText" style="font-size:12px;">15 • REPRODUCTIVE</div>
+                        <h2 class="cardTitle" style="font-size:16px;">Male and Female Systems</h2>
                         <p class="cardCopy">Male: testes (sperm and testosterone, ~32 to 34 °C in scrotum), epididymis, vas deferens, seminal vesicles, prostate, bulbourethral glands. Female: ovaries, tubes, uterus, vagina, FSH/LH ovarian and menstrual cycles, mammary glands.</p>
                     </article>
                 </div>
 
                 <div class="cardBox">
-                    <span class="mono emeraldText" style="fontSize:12px;letterSpacing:0.12em;">STUDY SOURCE</span>
-                    <h2 class="cardTitle" style="marginBottom:14px;">Where These Notes Come From</h2>
+                    <span class="mono emeraldText" style="font-size:12px;letter-spacing:0.12em;">STUDY SOURCE</span>
+                    <h2 class="cardTitle" style="margin-bottom:14px;">Where These Notes Come From</h2>
                     <ul class="listClean">
                         <li><strong style="color:#ffffff;">Personal Study Doc:</strong> <em>Rangkuman Ilmu Biomedik Dasar: Anatomi, Fisiologi, dan Biokimia Tubuh Manusia</em>, Francesco Emanuel Ezekiel Benaiah Salim (NIM 202621009, D3 Keperawatan, STIKES Elisabeth Semarang, Nov 2026).</li>
                         <li><strong style="color:#ffffff;">Class and Standard Textbooks:</strong> Semester 1 Basic Biomedicine lectures at STIKES Elisabeth Semarang alongside standard references like Guyton and Hall, Tortora, and Ethel Sloane.</li>
@@ -1221,7 +1172,7 @@
             </div>
         </section>
 
-        <footer class="footerBase mono slateText" style="textAlign:center;fontSize:12px;">
+        <footer class="footerBase mono slateText" style="text-align:center;font-size:12px;">
             FRANCESCO SALIM • STIKES ELISABETH SEMARANG (DIPLOMA 3 NURSING) • <button type="button" onclick="switchView('portfolio')" class="cyanText">RETURN TO MAIN PORTFOLIO</button>
         </footer>
     </div>
@@ -1229,9 +1180,9 @@
     <div id="viewAds" class="pageView">
         <header class="subHeader gridBg">
             <div class="wrap">
-                <div class="btnRow" style="marginTop:0;marginBottom:20px;justifyContent:spaceBetween;">
-                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="fontSize:12px;padding:8px 14px;">← Back to Main Portfolio</button>
-                    <button type="button" onclick="switchView('apparel')" class="btnGhost mono amberText" style="fontSize:12px;padding:8px 14px;">Switch to Custom Apparel and Logos →</button>
+                <div class="btnRow" style="margin-top:0;margin-bottom:20px;justify-content:space-between;">
+                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="font-size:12px;padding:8px 14px;">← Back to Main Portfolio</button>
+                    <button type="button" onclick="switchView('apparel')" class="btnGhost mono amberText" style="font-size:12px;padding:8px 14px;">Switch to Custom Apparel and Logos →</button>
                 </div>
 
                 <div class="pillBadge mono cyanText">
@@ -1248,25 +1199,25 @@
             </div>
         </header>
 
-        <section class="sectionPad surfaceBand" style="paddingTop:36px;paddingBottom:36px;">
-            <div class="wrap" style="display:flex;justifyContent:spaceBetween;alignItems:center;flexWrap:wrap;gap:16px;">
+        <section class="sectionPad surfaceBand" style="padding-top:36px;padding-bottom:36px;">
+            <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
                 <div>
-                    <span class="mono cyanText" style="fontSize:12px;letterSpacing:0.12em;">DIRECT FILE DOWNLOAD</span>
-                    <h2 class="secTitle" style="fontSize:22px;">Download Ads and Video Editing Notes</h2>
-                    <p class="cardCopy mutedCopy" style="marginTop:4px;">Grab the short notes on templates, rough cuts, hooks, captions, safe zones, and Instagram checks.</p>
+                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">DIRECT FILE DOWNLOAD</span>
+                    <h2 class="secTitle" style="font-size:22px;">Download Ads and Video Editing Notes</h2>
+                    <p class="cardCopy mutedCopy" style="margin-top:4px;">Grab the short notes on templates, rough cuts, hooks, captions, safe zones, and Instagram checks.</p>
                 </div>
-                <div class="btnRow" style="marginTop:0;">
-                    <button type="button" onclick="downloadAdsFile('pdf')" class="btnPrimary btnCyan mono" style="fontSize:12px;">Download PDF (.pdf) ↓</button>
-                    <button type="button" onclick="downloadAdsFile('txt')" class="btnGhost mono" style="fontSize:12px;">Download Plain Text (.txt) ↓</button>
+                <div class="btnRow" style="margin-top:0;">
+                    <button type="button" onclick="downloadAdsFile('pdf')" class="btnPrimary btnCyan mono" style="font-size:12px;">Download PDF (.pdf) ↓</button>
+                    <button type="button" onclick="downloadAdsFile('txt')" class="btnGhost mono" style="font-size:12px;">Download Plain Text (.txt) ↓</button>
                 </div>
             </div>
         </section>
 
         <section class="sectionPad">
-            <div class="wrap" style="display:flex;flexDirection:column;gap:28px;">
+            <div class="wrap" style="display:flex;flex-direction:column;gap:28px;">
                 <div class="grid2">
                     <article class="cardBox">
-                        <div class="mono cyanText" style="fontSize:12px;">01 • DAILY EDITS and TEMPLATES</div>
+                        <div class="mono cyanText" style="font-size:12px;">01 • DAILY EDITS and TEMPLATES</div>
                         <h2 class="cardTitle">Not Starting From Zero Every Day</h2>
                         <ul class="listClean">
                             <li>When you have to put out company videos daily, rebuilding fonts, colors, and audio tracks from scratch eats way too much time. Keep one clean base project ready to duplicate.</li>
@@ -1276,7 +1227,7 @@
                     </article>
 
                     <article class="cardBox">
-                        <div class="mono cyanText" style="fontSize:12px;">02 • HOOKS and KEEPING IT SIMPLE</div>
+                        <div class="mono cyanText" style="font-size:12px;">02 • HOOKS and KEEPING IT SIMPLE</div>
                         <h2 class="cardTitle">First Few Seconds and One Main Point</h2>
                         <ul class="listClean">
                             <li>People scroll fast on Instagram, open right away with the actual subject, problem, or strongest visual in the first 2 to 3 seconds instead of a slow logo fade in.</li>
@@ -1286,7 +1237,7 @@
                     </article>
 
                     <article class="cardBox">
-                        <div class="mono cyanText" style="fontSize:12px;">03 • CUTS, B ROLL and ON SCREEN TEXT</div>
+                        <div class="mono cyanText" style="font-size:12px;">03 • CUTS, B ROLL and ON SCREEN TEXT</div>
                         <h2 class="cardTitle">Pacing and Keeping Text Readable</h2>
                         <ul class="listClean">
                             <li>Cut on movement, beat changes, or natural pauses in speech instead of throwing random flashy transitions everywhere.</li>
@@ -1296,7 +1247,7 @@
                     </article>
 
                     <article class="cardBox">
-                        <div class="mono cyanText" style="fontSize:12px;">04 • AUDIO, CAPTIONS and FINAL CHECK</div>
+                        <div class="mono cyanText" style="font-size:12px;">04 • AUDIO, CAPTIONS and FINAL CHECK</div>
                         <h2 class="cardTitle">Sound Balance and Before Posting</h2>
                         <ul class="listClean">
                             <li>Keep voices clear and front and center, with background music tucked low enough that you never have to strain to hear what's being said.</li>
@@ -1307,8 +1258,8 @@
                 </div>
 
                 <div class="cardBox">
-                    <span class="mono cyanText" style="fontSize:12px;letterSpacing:0.12em;">REFERENCE LINKS</span>
-                    <h2 class="cardTitle" style="marginBottom:14px;">Platform Specs and Guidelines</h2>
+                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">REFERENCE LINKS</span>
+                    <h2 class="cardTitle" style="margin-bottom:14px;">Platform Specs and Guidelines</h2>
                     <ul class="listClean">
                         <li><strong style="color:#ffffff;">Instagram Business:</strong> <a href="https://business.instagram.com/" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://business.instagram.com/ ↗</a></li>
                         <li><strong style="color:#ffffff;">Meta Business Help Center:</strong> <a href="https://www.facebook.com/business/help" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://www.facebook.com/business/help ↗</a></li>
@@ -1317,7 +1268,7 @@
             </div>
         </section>
 
-        <footer class="footerBase mono slateText" style="textAlign:center;fontSize:12px;">
+        <footer class="footerBase mono slateText" style="text-align:center;font-size:12px;">
             FRANCESCO SALIM • BUSINESS ADS and DAILY VIDEO EDITING • <button type="button" onclick="switchView('portfolio')" class="cyanText">RETURN TO MAIN PORTFOLIO</button>
         </footer>
     </div>
@@ -1325,9 +1276,9 @@
     <div id="viewApparel" class="pageView">
         <header class="subHeader gridBg">
             <div class="wrap">
-                <div class="btnRow" style="marginTop:0;marginBottom:20px;justifyContent:spaceBetween;">
-                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="fontSize:12px;padding:8px 14px;">← Back to Main Portfolio</button>
-                    <button type="button" onclick="switchView('ads')" class="btnGhost mono cyanText" style="fontSize:12px;padding:8px 14px;">Switch to Ads and Video Editing →</button>
+                <div class="btnRow" style="margin-top:0;margin-bottom:20px;justify-content:space-between;">
+                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="font-size:12px;padding:8px 14px;">← Back to Main Portfolio</button>
+                    <button type="button" onclick="switchView('psychology')" class="btnGhost mono violetText" style="font-size:12px;padding:8px 14px;">Switch to Psychology Notes →</button>
                 </div>
 
                 <div class="pillBadge mono amberText">
@@ -1343,30 +1294,30 @@
                 </p>
 
                 <div class="btnRow">
-                    <a href="https://www.instagram.com/eclipse_studio.id/" target="_blank" rel="noopener noreferrer" class="btnGhost mono amberText" style="fontSize:12px;padding:9px 14px;">Instagram @eclipse_studio.id ↗</a>
+                    <a href="https://www.instagram.com/eclipse_studio.id/" target="_blank" rel="noopener noreferrer" class="btnGhost mono amberText" style="font-size:12px;padding:9px 14px;">Instagram @eclipse_studio.id ↗</a>
                 </div>
             </div>
         </header>
 
-        <section class="sectionPad surfaceBand" style="paddingTop:36px;paddingBottom:36px;">
-            <div class="wrap" style="display:flex;justifyContent:spaceBetween;alignItems:center;flexWrap:wrap;gap:16px;">
+        <section class="sectionPad surfaceBand" style="padding-top:36px;padding-bottom:36px;">
+            <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
                 <div>
-                    <span class="mono amberText" style="fontSize:12px;letterSpacing:0.12em;">DIRECT FILE DOWNLOAD</span>
-                    <h2 class="secTitle" style="fontSize:22px;">Download Apparel and Logos Studio Notes</h2>
-                    <p class="cardCopy mutedCopy" style="marginTop:4px;">Grab the notes on logo scaling, front/back shirt placement, hat textures, 300 DPI transparent PNGs, and client file prep.</p>
+                    <span class="mono amberText" style="font-size:12px;letter-spacing:0.12em;">DIRECT FILE DOWNLOAD</span>
+                    <h2 class="secTitle" style="font-size:22px;">Download Apparel and Logos Studio Notes</h2>
+                    <p class="cardCopy mutedCopy" style="margin-top:4px;">Grab the notes on logo scaling, front/back shirt placement, hat textures, 300 DPI transparent PNGs, and client file prep.</p>
                 </div>
-                <div class="btnRow" style="marginTop:0;">
-                    <button type="button" onclick="downloadApparelFile('pdf')" class="btnPrimary btnAmber mono" style="fontSize:12px;">Download PDF (.pdf) ↓</button>
-                    <button type="button" onclick="downloadApparelFile('txt')" class="btnGhost mono" style="fontSize:12px;">Download Plain Text (.txt) ↓</button>
+                <div class="btnRow" style="margin-top:0;">
+                    <button type="button" onclick="downloadApparelFile('pdf')" class="btnPrimary btnAmber mono" style="font-size:12px;">Download PDF (.pdf) ↓</button>
+                    <button type="button" onclick="downloadApparelFile('txt')" class="btnGhost mono" style="font-size:12px;">Download Plain Text (.txt) ↓</button>
                 </div>
             </div>
         </section>
 
         <section class="sectionPad">
-            <div class="wrap" style="display:flex;flexDirection:column;gap:28px;">
+            <div class="wrap" style="display:flex;flex-direction:column;gap:28px;">
                 <div class="grid2">
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">01 • LOGOS THAT ACTUALLY SCALE</div>
+                        <div class="mono amberText" style="font-size:12px;">01 • LOGOS THAT ACTUALLY SCALE</div>
                         <h2 class="cardTitle">Keep Marks Clean Small and Large</h2>
                         <ul class="listClean">
                             <li>Zoom out until the logo is tiny, if the main shape and text still read like a chest badge, cap front, or profile icon, it's solid.</li>
@@ -1376,7 +1327,7 @@
                     </article>
 
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">02 • FRONT and BACK SHIRT LAYOUTS</div>
+                        <div class="mono amberText" style="font-size:12px;">02 • FRONT and BACK SHIRT LAYOUTS</div>
                         <h2 class="cardTitle">Placement, Seams and Breathing Room</h2>
                         <ul class="listClean">
                             <li>Decide the balance upfront: either a clean left chest mark up front with the big artwork on the back, or one strong front centerpiece without both sides fighting for attention.</li>
@@ -1386,7 +1337,7 @@
                     </article>
 
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">03 • HATS and FABRIC TEXTURE</div>
+                        <div class="mono amberText" style="font-size:12px;">03 • HATS and FABRIC TEXTURE</div>
                         <h2 class="cardTitle">Designing for Caps and Rougher Weaves</h2>
                         <ul class="listClean">
                             <li>Hat crowns curve and have limited vertical room, keep cap graphics compact, centered, and bold so the edges don't warp awkwardly.</li>
@@ -1396,7 +1347,7 @@
                     </article>
 
                     <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="fontSize:12px;">04 • CLIENT REVISIONS and EXPORT FILES</div>
+                        <div class="mono amberText" style="font-size:12px;">04 • CLIENT REVISIONS and EXPORT FILES</div>
                         <h2 class="cardTitle">Smooth Commissions From Brief to Print</h2>
                         <ul class="listClean">
                             <li>Lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts so you don't redo the whole layout later.</li>
@@ -1407,8 +1358,8 @@
                 </div>
 
                 <div class="cardBox">
-                    <span class="mono amberText" style="fontSize:12px;letterSpacing:0.12em;">REFERENCE LINKS</span>
-                    <h2 class="cardTitle" style="marginBottom:14px;">Studio and Layout Resources</h2>
+                    <span class="mono amberText" style="font-size:12px;letter-spacing:0.12em;">REFERENCE LINKS</span>
+                    <h2 class="cardTitle" style="margin-bottom:14px;">Studio and Layout Resources</h2>
                     <ul class="listClean">
                         <li><strong style="color:#ffffff;">Eclipse_Studio.ID (Instagram):</strong> <a href="https://www.instagram.com/eclipse_studio.id/" target="_blank" rel="noopener noreferrer" class="mono amberText">https://www.instagram.com/eclipse_studio.id/ ↗</a></li>
                         <li><strong style="color:#ffffff;">Canva Design School:</strong> <a href="https://www.canva.com/designschool/" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://www.canva.com/designschool/ ↗</a></li>
@@ -1417,19 +1368,285 @@
             </div>
         </section>
 
-        <footer class="footerBase mono slateText" style="textAlign:center;fontSize:12px;">
+        <footer class="footerBase mono slateText" style="text-align:center;font-size:12px;">
             FRANCESCO SALIM • ECLIPSE_STUDIO.ID (CUSTOM CLOTHES, HATS, T-SHIRTS and LOGOS) • <button type="button" onclick="switchView('portfolio')" class="cyanText">RETURN TO MAIN PORTFOLIO</button>
+        </footer>
+    </div>
+
+    <div id="viewPsychology" class="pageView">
+        <header class="subHeader gridBg">
+            <div class="wrap">
+                <div class="btnRow" style="margin-top:0;margin-bottom:20px;justify-content:space-between;">
+                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="font-size:12px;padding:8px 14px;">← Back to Main Portfolio</button>
+                    <button type="button" onclick="switchView('biomedik')" class="btnGhost mono emeraldText" style="font-size:12px;padding:8px 14px;">Switch to Human Biomedicine →</button>
+                </div>
+
+                <div class="pillBadge mono violetText">
+                    <span>STIKES ELISABETH SEMARANG</span>
+                    <span class="slateText">/</span>
+                    <span>D3 KEPERAWATAN • NIM 202621009</span>
+                    <span class="slateText">/</span>
+                    <span>HOLISTIC NURSING INTEGRATION</span>
+                </div>
+                <h1 class="pageTitle">Complete Summary of Psychology</h1>
+                <p class="leadCopy">
+                    Biological, cognitive, developmental, social, and clinical foundations of psychology—refined and integrated with holistic nursing care by <strong style="color:#ffffff;">Francesco Emanuel Ezekiel Benaiah Salim</strong> (NIM 202621009, D3 Keperawatan, Sekolah Tinggi Ilmu Kesehatan Elisabeth Semarang, December 2026).
+                </p>
+            </div>
+        </header>
+
+        <section class="sectionPad surfaceBand" style="padding-top:36px;padding-bottom:36px;">
+            <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+                <div>
+                    <span class="mono violetText" style="font-size:12px;letter-spacing:0.12em;">DIRECT FILE DOWNLOAD</span>
+                    <h2 class="secTitle" style="font-size:22px;">Download Complete Psychology Notes</h2>
+                    <p class="cardCopy mutedCopy" style="margin-top:4px;">Download the full English edition covering Chapters I–XII, glossary, and references.</p>
+                </div>
+                <div class="btnRow" style="margin-top:0;">
+                    <button type="button" onclick="downloadPsychologyFile('pdf')" class="btnPrimary btnViolet mono" style="font-size:12px;">Download PDF (.pdf) ↓</button>
+                    <button type="button" onclick="downloadPsychologyFile('txt')" class="btnGhost mono" style="font-size:12px;">Download Plain Text (.txt) ↓</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="sectionPad">
+            <div class="wrap" style="display:flex;flex-direction:column;gap:28px;">
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">PREFACE • SEMARANG, DECEMBER 2026</div>
+                    <h2 class="cardTitle">Author's Note & Holistic Nursing Vision</h2>
+                    <p class="cardCopy" style="margin-bottom:12px;">
+                        Praise and gratitude are offered to God Almighty for His grace and blessings, enabling this academic manuscript titled <em>"Complete Summary of Psychology: Biological, Cognitive, Developmental, Social, and Clinical Foundations (Comprehensive Refinement Edition)"</em> to be compiled and refined. It bridges core psychological theories from start to finish with real-world holistic nursing care for Diploma III in Nursing (D3 Keperawatan) students and health learners across disciplines.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:12px;">
+                        Understanding the reciprocal interplay among biological, psychological, social, and spiritual factors (the biopsychosocial-spiritual model) equips nursing students and practitioners to perform systematic psychosocial assessments, build effective therapeutic communication, spot early mental health warning signs, and formulate evidence-based nursing interventions.
+                    </p>
+                    <p class="cardCopy mutedCopy" style="font-size:13px;">
+                        Prepared by: Francesco Emanuel Ezekiel Benaiah Salim • NIM: 202621009 • Study Program: D3 Keperawatan • Institution: Sekolah Tinggi Ilmu Kesehatan Elisabeth Semarang.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER I</div>
+                    <h2 class="cardTitle">Foundational Concepts, Historical Schools, Research Methods, and Educational Levels</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A. Introduction & Holistic Model:</strong> Etymologically from Greek <em>psyche</em> (soul, breath of life, mind) and <em>logos</em> (knowledge, systematic study), psychology empirically examines observable behavior (<em>overt behavior</em>) and internal mental processes (<em>covert mental processes</em>: perception, attention, thought, memory, emotion, motivation) shaped by neurobiology and sociocultural context. Grounded in George Engel's Biopsychosocial Model and holistic nursing (<em>bio-psycho-socio-spiritual</em>), psychological insight reduces stress-driven immune/healing drag, pain amplification, and treatment non-adherence.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">B. Seven Major Paradigms:</strong> Emerging as an independent experimental science in 1879 when Wilhelm Wundt founded the first psychology lab at the University of Leipzig, psychology evolved across seven complementary paradigms:
+                    </p>
+                    <div class="tableWrap">
+                        <table class="dataTable">
+                            <thead>
+                                <tr><th>Paradigm / School</th><th>Key Pioneers</th><th>Core Focus & Assumptions</th><th>Methods & Clinical Contributions</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1. Structuralism</td><td>Wilhelm Wundt, Edward Titchener</td><td>Breaks conscious experience (sensations, images, feelings) into smallest elements.</td><td>Trained introspection; established experimental laboratory psychology.</td></tr>
+                                <tr><td>2. Functionalism</td><td>William James, John Dewey</td><td>Emphasizes adaptive functions of thought and behavior for survival and adjustment.</td><td>Applied psychology, educational psychology, and individual differences.</td></tr>
+                                <tr><td>3. Psychoanalysis / Psychodynamics</td><td>Sigmund Freud, Carl Jung, Alfred Adler</td><td>Behavior driven by unconscious urges, childhood conflicts, and defense mechanisms.</td><td>Dream analysis, free association, transference, and illness defenses.</td></tr>
+                                <tr><td>4. Behaviorism</td><td>John B. Watson, Ivan Pavlov, B.F. Skinner</td><td>Studies observable behavior via stimulus-response links and consequences.</td><td>Behavior therapy, habit change, medical phobias, and adherence reinforcement.</td></tr>
+                                <tr><td>5. Humanistic</td><td>Abraham Maslow, Carl Rogers</td><td>Views humans positively with free will, dignity, and self-actualization drive.</td><td>Patient-centered care, unconditional positive regard, and basic need priority.</td></tr>
+                                <tr><td>6. Cognitive</td><td>Jean Piaget, Ulric Neisser, Aaron Beck</td><td>Treats the brain as an active processor perceiving, remembering, and interpreting events.</td><td>Cognitive Behavioral Therapy (CBT), comprehension education, and reframing distortions.</td></tr>
+                                <tr><td>7. Biopsychology & Sociocultural</td><td>Roger Sperry, Eric Kandel, Lev Vygotsky</td><td>Examines neurobiological systems and cultural/social influences on behavior.</td><td>Psychopharmacology, neurorehabilitation, and culturally sensitive care.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C. Branches of Psychology:</strong> Clinical & Counseling Psychology; Health Psychology; Developmental Psychology; Biopsychology / Neuropsychology; Cognitive Psychology; Social Psychology; and Industrial & Organizational (I-O) Psychology.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">D. Research Methods & Ethics:</strong> Naturalistic observation, case studies, surveys/questionnaires, correlational research (correlation does not prove causation), and experimental research (independent vs. dependent variables, random assignment). Human research requires informed consent, confidentiality, protection from harm, right to withdraw without penalty, and debriefing.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">E. Educational Levels & Authority (KKNI Perpres 8/2012 & UU 23/2022):</strong> D3 (KKNI Level 5) applies basic psychosocial assessment, stress basics, and therapeutic communication within nursing care without diagnosing mental disorders or interpreting psychological tests; S1 (Level 6, <em>S.Psi</em>) covers foundational theory, research, and supervised basic non-clinical testing; S2 (Levels 7–8, <em>M.Psi</em>/<em>M.Si</em> & Profession) covers clinical assessment, psychological diagnosis, and structured psychotherapy; S3 (Level 9, <em>Dr.</em>) focuses on advanced original research, psychometrics, and policy.
+                    </p>
+                    <p class="cardCopy">
+                        <strong style="color:#ffffff;">F. Clinical Application:</strong> Initial nursing admission assessments should pair vital signs with observation of facial expression, vocal tone, procedural anxiety, and family support to reduce resistance and sharpen early nursing diagnoses.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER II</div>
+                    <h2 class="cardTitle">Biopsychology, Neuropsychology, and the Behavioral Endocrine System</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A. Neurobiology, Action Potential & Synapses:</strong> Neurons (soma, dendrites, axon) and glia (astrocytes, oligodendrocytes, microglia) communicate electrically within a neuron and chemically across synapses. <em>Resting potential</em> (~ -70 mV) relies on the Na+/K+ pump; <em>action potentials</em> follow an all-or-none depolarization wave with <em>saltatory conduction</em> across Nodes of Ranvier in myelinated axons; <em>synaptic transmission</em> uses Ca2+-triggered neurotransmitter release, receptor binding, and reuptake or enzymatic breakdown.
+                    </p>
+                    <div class="tableWrap">
+                        <table class="dataTable">
+                            <thead>
+                                <tr><th>Brain Structure</th><th>Location</th><th>Key Functions</th><th>Clinical Lesion Impact</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Frontal Lobe & Prefrontal Cortex</td><td>Anterior cerebral cortex</td><td>Executive functions, moral judgment, impulse/emotion control, motor cortex, Broca's area.</td><td>Personality/impulse shifts, poor decisions, contralateral paralysis, Broca's aphasia.</td></tr>
+                                <tr><td>Parietal Lobe</td><td>Superior-middle cortex</td><td>Somatosensation (touch, temp, pressure, pain) and spatial body awareness.</td><td>Contralateral sensory loss or hemispatial neglect.</td></tr>
+                                <tr><td>Temporal Lobe</td><td>Lateral cerebral cortex</td><td>Audition, Wernicke's comprehension, auditory memory, face/object recognition.</td><td>Wernicke's aphasia, auditory memory loss, prosopagnosia.</td></tr>
+                                <tr><td>Occipital Lobe</td><td>Posterior cerebral cortex</td><td>Primary visual processing (color, form, motion, depth).</td><td>Cortical blindness or visual object recognition deficits.</td></tr>
+                                <tr><td>Amygdala</td><td>Limbic system (medial temporal)</td><td>Threat detection, fear/aggression processing, emotional memory tagging.</td><td>Blunted fear cues or excessive anxiety/hypervigilance.</td></tr>
+                                <tr><td>Hippocampus</td><td>Limbic system</td><td>Consolidating short-term into long-term declarative memory; spatial navigation.</td><td>Anterograde amnesia (e.g., Alzheimer's dementia).</td></tr>
+                                <tr><td>Thalamus & Hypothalamus</td><td>Diencephalon</td><td>Thalamus relays sensory input; hypothalamus regulates homeostasis & pituitary.</td><td>Sensory/arousal issues (thalamus); temp, sleep, appetite, hormone shifts.</td></tr>
+                                <tr><td>Brainstem & Cerebellum</td><td>Base & posterior lower brain</td><td>Brainstem (medulla, pons, midbrain): breathing, heart rate, ARAS; cerebellum: balance/coordination.</td><td>Life-threatening brainstem injury; cerebellar ataxia and tremor.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C. Neurotransmitters:</strong> <em>Dopamine</em> (reward, motivation, movement; low in Parkinson's, mesolimbic overactivity in psychosis/addiction); <em>Serotonin / 5-HT</em> (mood, sleep, appetite, pain, impulse control; SSRIs block reuptake); <em>Norepinephrine</em> (alertness, sympathetic stress, panic/PTSD/bipolar shifts); <em>GABA</em> (primary inhibitory calming neurotransmitter; benzodiazepines enhance GABA); <em>Glutamate</em> (primary excitatory neurotransmitter & LTP; excitotoxicity risk post-stroke/TBI); <em>Acetylcholine</em> (muscle contraction, attention, memory; linked to Alzheimer's); <em>Endorphins</em> (natural pain relief and mild euphoria).
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">D. Autonomic, Endocrine & HPA Axis:</strong> Fast <em>SAM pathway</em> (sympathetic -> adrenal medulla -> epinephrine/norepinephrine for fight-or-flight; parasympathetic restores rest-and-digest). Slow <em>HPA axis</em> (hypothalamus CRH -> anterior pituitary ACTH -> adrenal cortex cortisol). Chronic cortisol suppresses lymphocytes, increases hypertension/diabetes risk, and harms hippocampal dendrites.
+                    </p>
+                    <p class="cardCopy">
+                        <strong style="color:#ffffff;">E. Clinical Application:</strong> Screen acute postoperative confusion or geriatric UTI confusion for delirium/perfusion causes before assuming psychiatric illness; teach preoperative deep breathing to stimulate the vagus nerve and calm sympathetic/HPA arousal.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER III</div>
+                    <h2 class="cardTitle">Sensation, Perception, Attention, and Human Consciousness</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A. Sensation:</strong> Sensory receptors transduce physical energy into neural impulses. Key concepts: <em>absolute threshold</em> (detected >=50% of the time), <em>just noticeable difference (JND)</em> and <em>Weber's Law</em>, and <em>sensory adaptation</em> to steady non-harmful stimuli.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">B. Perception & Gestalt Laws:</strong> <em>Bottom-up</em> (stimulus-driven) and <em>top-down</em> (expectation/anxiety/memory-driven) processing organize raw signals via Gestalt principles: <em>Figure-Ground</em> (high-alert med labels), <em>Proximity</em> (grouped dose schedules), <em>Similarity</em> (color-coded wristbands), <em>Continuity</em> (clear signage/evacuation flow), and <em>Closure</em> (complete structured summaries).
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C. Attention:</strong> <em>Selective attention</em> (e.g., cocktail party effect) filters input, while <em>inattentional blindness</em> and <em>change blindness</em> can occur during task focus—making medication-prep interruptions a key medication-error hazard.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">D. Consciousness & Sleep Cycles:</strong> The hypothalamic suprachiasmatic nucleus (SCN) regulates ~24-hour <em>circadian rhythm</em> and nighttime pineal <em>melatonin</em> release across 4–6 ~90-minute NREM/REM cycles: <em>NREM N1</em> (1–7 min, ~5%, theta transition, hypnic jerks), <em>NREM N2</em> (10–25 min/cycle, ~45–50%, sleep spindles & K-complexes, procedural memory), <em>NREM N3 / Slow-Wave</em> (20–40 min early night, ~20%, delta waves, growth hormone, wound repair, immunity), and <em>REM / Paradoxical</em> (20–25%, increases toward morning, active brain waves, muscle atonia, vivid dreams, emotional memory & mood regulation).
+                    </p>
+                    <p class="cardCopy">
+                        <strong style="color:#ffffff;">E. Clinical Application:</strong> Protect sleep in ICUs/wards with quiet hours, dimmed night lighting, clustered care tasks, and fall prevention for disoriented older adults (N3 loss slows wound healing; REM loss raises irritability/delirium risk).
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER IV</div>
+                    <h2 class="cardTitle">Learning Processes and Behavior Formation</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A. Classical Conditioning (Ivan Pavlov):</strong> Pairing a neutral stimulus (bell) with an unconditioned stimulus (food -> UCR salivation) produces a conditioned stimulus (CS) eliciting a conditioned response (CR), alongside <em>stimulus generalization</em>, <em>stimulus discrimination</em>, <em>extinction</em>, and <em>spontaneous recovery</em>.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">B. Operant Conditioning (B.F. Skinner / Law of Effect):</strong> Voluntary behavior is shaped by consequences—<em>positive reinforcement</em> (adds pleasant stimulus -> increases behavior), <em>negative reinforcement</em> (removes aversive stimulus -> increases behavior), <em>positive punishment</em> (adds aversive stimulus -> decreases behavior), and <em>negative punishment</em> (removes rewarding privilege -> decreases behavior). Reinforcement outperforms punishment long-term.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C–E. Observational Learning & Clinical Application:</strong> Albert Bandura's social-cognitive learning (including <em>vicarious reinforcement</em>) relies on <em>attention</em>, <em>retention</em>, <em>motor reproduction</em>, and <em>motivation</em>, applied clinically via <em>shaping</em>, <em>systematic desensitization</em>, <em>behavioral contracting</em>, and step-by-step patient/family return demonstrations (e.g., insulin injection or infant care).
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER V</div>
+                    <h2 class="cardTitle">Memory, Thinking, Language, and Intelligence</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A. Memory & Forgetting:</strong> Atkinson-Shiffrin stages plus Baddeley's <em>working memory</em> (central executive, phonological loop, visuospatial sketchpad) move from <em>sensory memory</em> (&lt;0.5s iconic, ~3–4s echoic) through <em>short-term/working memory</em> (~7 +- 2 or ~4 chunks, 15–30s without rehearsal) to <em>long-term memory</em>: <em>explicit/declarative</em> (<em>episodic</em> personal events; <em>semantic</em> facts/concepts) and <em>implicit/non-declarative</em> (<em>procedural</em> motor skills; <em>conditioning & priming</em>). Forgetting involves encoding failure, decay, proactive/retroactive interference, or anterograde/retrograde amnesia.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">B. Thinking & Clinical Biases:</strong> Kahneman's fast/intuitive <em>System 1</em> and slow/analytical <em>System 2</em> use heuristics that can trigger <em>confirmation bias</em>, <em>anchoring bias</em>, <em>availability heuristic</em>, or <em>functional fixedness</em>.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C–E. Language, Intelligence & Clinical Care:</strong> Language spans phonemes, morphemes, syntax, semantics, and pragmatics (Chomsky's innate capacity view), with left-hemisphere <em>Broca's area</em> (expressive aphasia) and <em>Wernicke's area</em> (receptive aphasia / word salad). Intelligence includes standardized scales (WAIS/WISC, mean 100, SD 15), Gardner's <em>Multiple Intelligences</em> (8 domains), and Goleman's <em>Emotional Intelligence (EQ)</em>. With expressive aphasia, allow unhurried responses and closed/visual cues without shouting; with short-term memory decline, chunk information, repeat gently, and leave written reminders.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER VI</div>
+                    <h2 class="cardTitle">Motivation, Emotion, and Stress Management</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A. Motivation & Maslow:</strong> Key frameworks include <em>drive-reduction theory</em> (homeostasis), <em>arousal theory / Yerkes-Dodson law</em>, <em>self-determination theory</em> (intrinsic vs. extrinsic motivation; <em>autonomy</em>, <em>competence</em>, <em>relatedness</em>), and <em>Maslow's hierarchy</em>: (1) Physiological, (2) Safety & Security, (3) Love & Belonging, (4) Esteem, and (5) Self-Actualization.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">B. Emotion Theories:</strong> Emotion combines physiological arousal, cognitive experience, and behavioral expression (Ekman's 6 universal basic expressions shaped by cultural display rules): <em>James-Lange</em> (body response -> emotion), <em>Cannon-Bard</em> (simultaneous cortex & autonomic signals), <em>Schachter-Singer two-factor</em> (arousal + situational cognitive label), and <em>Lazarus cognitive appraisal</em> (appraisal -> emotion/body response).
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C–E. Stress, Coping, Resilience & Nursing Care:</strong> Lazarus's <em>primary</em> and <em>secondary appraisal</em> pairs with Selye's three-stage <em>General Adaptation Syndrome (GAS)</em>: <em>Alarm Reaction</em>, <em>Resistance</em>, and <em>Exhaustion</em> (burnout risk). Coping splits into <em>problem-focused</em> (controllable stressors) and <em>emotion-focused</em> (uncontrollable distress, cognitive reframing, relaxation, support), backed by <em>psychological resilience</em> and nursing care (SDKI/SLKI/SIKI) for anxiety and ineffective coping.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER VII</div>
+                    <h2 class="cardTitle">Lifespan Developmental Psychology</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A–B. Nature-Nurture & Cognitive Development:</strong> Lifespan growth reflects dynamic <em>nature-nurture</em> interaction across sensitive periods (first 1,000 days and adolescence). Piaget's schemas adapt via <em>assimilation</em> and <em>accommodation</em> across <em>Sensorimotor</em> (0–2 yrs, object permanence, separation anxiety), <em>Preoperational</em> (2–7 yrs, symbolic play, egocentrism, animism, no conservation), <em>Concrete Operational</em> (7–11 yrs, conservation, logical concrete reasoning), and <em>Formal Operational</em> (12+ yrs, abstract/hypothetical reasoning). Vygotsky adds the <em>Zone of Proximal Development (ZPD)</em> and <em>scaffolding</em>.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C–E. Erikson, Attachment, Moral Growth & Geriatrics:</strong> Erikson's 8 stages: (1) Trust vs. Mistrust, (2) Autonomy vs. Shame/Doubt, (3) Initiative vs. Guilt, (4) Industry vs. Inferiority, (5) Identity vs. Role Confusion, (6) Intimacy vs. Isolation, (7) Generativity vs. Stagnation, (8) Integrity vs. Despair—alongside Bowlby/Ainsworth <em>attachment</em> styles (secure, avoidant, anxious-ambivalent, disorganized) and Kohlberg's <em>preconventional</em>, <em>conventional</em>, and <em>postconventional</em> moral levels. Older adults often preserve <em>crystallized intelligence</em> despite <em>fluid intelligence</em> shifts; nurses should support life-story integrity, avoid <em>elderspeak</em>, and engage family.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER VIII</div>
+                    <h2 class="cardTitle">Human Personality and Defense Mechanisms</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A–B. Psychoanalysis & Defense Mechanisms:</strong> Freud's <em>conscious</em>, <em>preconscious</em>, and <em>unconscious</em> mind and <em>Id</em> (pleasure principle), <em>Ego</em> (reality principle), and <em>Superego</em> (moral conscience/ideals) use unconscious <em>defense mechanisms</em> under anxiety, including <em>denial</em>, <em>regression</em>, <em>projection</em>, <em>displacement</em>, <em>rationalization</em>, <em>repression</em>, <em>reaction formation</em>, and mature <em>sublimation</em>.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C–E. Big Five, Humanistic/Social-Cognitive & Nursing Care:</strong> Costa & McCrae's <em>OCEAN</em> traits (<em>Openness</em>, <em>Conscientiousness</em>, <em>Extraversion</em>, <em>Agreeableness</em>, <em>Neuroticism</em>), Rogers's <em>real self</em> vs. <em>ideal self</em> congruence and <em>unconditional positive regard</em>, and Bandura's <em>reciprocal determinism</em> and <em>self-efficacy</em> guide calm, non-defensive responses to diagnosis denial and gradual self-care skill building.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER IX</div>
+                    <h2 class="cardTitle">Social Psychology and Group Dynamics</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A–C. Cognition, Attitudes & Social Influence:</strong> Includes internal/external attribution, <em>fundamental attribution error</em>, Festinger's <em>cognitive dissonance</em>, ABC attitudes, Petty & Cacioppo's ELM <em>central</em> vs. <em>peripheral</em> persuasion routes, <em>stereotypes</em>, <em>prejudice</em>, <em>discrimination</em>, <em>implicit bias</em>, Asch's <em>conformity</em> (normative/informational), Milgram's <em>obedience</em> (countered via assertive communication), and Darley & Latané's <em>bystander effect</em> / <em>diffusion of responsibility</em>.
+                    </p>
+                    <p class="cardCopy">
+                        <strong style="color:#ffffff;">D–E. Groups, Leadership & Patient Safety:</strong> Covers <em>social facilitation</em>, <em>social inhibition</em>, <em>social loafing</em>, <em>groupthink</em>, and <em>authoritarian</em>, <em>democratic</em>, <em>transformational</em>, and <em>laissez-faire</em> leadership. Nurses protect patient safety and interprofessional teamwork using <strong>SBAR</strong> and <strong>CUS</strong>.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER X</div>
+                    <h2 class="cardTitle">Psychopathology and Abnormal Psychology</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A–B. 4D Criteria, Models & Neurodevelopmental / Psychotic Disorders:</strong> Evaluated via <em>Deviance</em>, <em>Distress</em>, <em>Dysfunction</em>, and <em>Danger</em>, explained through <em>biopsychosocial</em> and <em>diathesis-stress</em> models, and classified using <em>DSM-5-TR</em>, <em>ICD-11</em>, and <em>PPDGJ-III</em>. Covers <em>ASD</em> and <em>ADHD</em>, plus <em>schizophrenia</em> with <em>positive symptoms</em> (hallucinations, delusions) and <em>negative symptoms</em> (flat affect, alogia, avolition, anhedonia, withdrawal).
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C–E. Mood, Anxiety, OCD, Trauma, Personality & Somatic Conditions:</strong> Covers <em>Major Depressive Disorder</em> (&gt;=2 weeks), <em>Bipolar I & II</em> (mania/hypomania), <em>GAD</em> (&gt;=6 months), <em>Panic Disorder & Specific Phobias</em>, <em>OCD</em> (obsessions & compulsions), <em>PTSD</em> (&gt;1 month), <em>Personality Disorders</em> (Clusters A, B, C), and <em>Somatic Symptom Disorder</em>. Prioritize direct, non-judgmental suicide risk assessment and safety, and validate feelings without reinforcing hallucinations/delusions or arguing harshly.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER XI</div>
+                    <h2 class="cardTitle">Psychological Assessment, Psychotherapy, and Clinical Collaboration</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">A–B. MSE & Psychometrics:</strong> The <em>Mental Status Examination (MSE)</em> assesses (1) Appearance & Behavior, (2) Speech, (3) Mood & Affect, (4) Thought Process & Content, (5) Perception, (6) Cognition & Sensorium, and (7) Insight & Judgment. Standardized psychometric tools (reliable, valid, normed) include intelligence tests (WAIS-IV, WISC-V, Stanford-Binet, Raven's), neurocognitive screeners (MMSE, MoCA), objective inventories (MMPI-2, BDI-II, BAI, DASS-21), and projective tests (Rorschach, TAT, Baum, DAP, HTP).
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">C–D. Evidence-Based Psychotherapy & Multidisciplinary Team:</strong> Includes <em>CBT</em>, <em>Psychodynamic Therapy</em>, <em>Person-Centered Therapy</em>, <em>DBT & ACT</em>, and <em>Motivational Interviewing (MI)</em>, coordinated across <em>Clinical Psychologists</em> (psychometric assessment, psychological diagnosis, psychotherapy), <em>Psychiatrists / Sp.KJ</em> (medical psychiatric diagnosis, pharmacotherapy, somatic care), and <em>Mental Health Nurses</em> (24-hour holistic bio-psycho-socio-spiritual care, psychosocial/MSE screening, nursing diagnoses, therapeutic communication, milieu therapy, side-effect monitoring, coping coaching, and family teaching).
+                    </p>
+                    <p class="cardCopy">
+                        <strong style="color:#ffffff;">E. Integrative Case Study:</strong> For a 54-year-old congestive heart failure patient with poor sleep, financial worry palpitations, low mood, and reluctance to mobilize, address threat-driven sympathetic/HPA arousal, anxiety, and disturbed sleep through empathetic listening, deep breathing, gradual <em>shaping</em> to build <em>self-efficacy</em>, spouse involvement, and social-worker/medical collaboration on care costs.
+                    </p>
+                </article>
+
+                <article class="cardBox cardViolet">
+                    <div class="mono violetText" style="font-size:12px;">CHAPTER XII • APPENDIX • REFERENCES</div>
+                    <h2 class="cardTitle">Conclusion, Glossary & References</h2>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">Conclusion & Recommendations:</strong> Mind and body operate as one interconnected system; D3 nursing students should pair biomedical observation with biopsychosocial assessment, ongoing therapeutic communication, and early mental-health/suicide detection with interprofessional collaboration.
+                    </p>
+                    <p class="cardCopy" style="margin-bottom:10px;">
+                        <strong style="color:#ffffff;">Glossary Key Terms:</strong> Affect, Assimilation & Accommodation, Cognitive Dissonance, Defense Mechanisms, Delusion, Diathesis-Stress Model, General Adaptation Syndrome (GAS), Hallucination, Homeostasis, HPA Axis, Implicit Bias, Neurotransmitter, Psychological Resilience, Self-Efficacy, and Therapeutic Communication.
+                    </p>
+                    <p class="cardCopy mutedCopy" style="font-size:13px;">
+                        <strong>References:</strong> Includes Ainsworth et al. (2015), APA DSM-5-TR (2022) & Publication Manual (2020), Atkinson & Shiffrin (1968), Baddeley et al. (2020), Bandura (1977, 1986), Beck (2020), Bowlby (1969), Chomsky (1965), Ekman (1992), Engel (1977), Erikson (1963), Festinger (1957), Freud (1923), Gardner (2011), Goleman (1995), Kahneman (2011), Kohlberg (1981), Lazarus & Folkman (1984), Maslow (1943), McCrae & Costa (2008), Pavlov (1927), Piaget (1952), Rogers (1961), Ryan & Deci (2017), Selye (1956), Skinner (1953), Vygotsky (1978), WHO ICD-11 (2022), Indonesian regulations (Perpres 8/2012, UU 23/2022, PPDGJ-III), and PPNI standards (SDKI, SIKI).
+                    </p>
+                </article>
+            </div>
+        </section>
+
+        <footer class="footerBase mono slateText" style="text-align:center;font-size:12px;">
+            FRANCESCO SALIM • STIKES ELISABETH SEMARANG (DIPLOMA 3 NURSING) • <button type="button" onclick="switchView('portfolio')" class="cyanText">RETURN TO MAIN PORTFOLIO</button>
         </footer>
     </div>
 
     <div id="projectModal" class="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <div class="modalCard">
-            <button type="button" onclick="closeModal()" class="btnGhost mono mutedCopy" style="position:absolute;top:18px;right:18px;padding:4px 8px;fontSize:12px;">[ESC]</button>
-            <span id="modalTag" class="mono cyanText" style="fontSize:12px;letterSpacing:0.1em;">CASE STUDY OVERVIEW</span>
-            <h3 id="modalTitle" class="cardTitle" style="fontSize:20px;marginTop:8px;"></h3>
-            <p id="modalBody" class="cardCopy" style="marginBottom:22px;"></p>
-            <div style="display:flex;justifyContent:flexEnd;">
-                <button type="button" onclick="closeModal()" class="btnGhost mono" style="fontSize:12px;padding:9px 16px;">Close Window</button>
+            <button type="button" onclick="closeModal()" class="btnGhost mono mutedCopy" style="position:absolute;top:18px;right:18px;padding:4px 8px;font-size:12px;">[ESC]</button>
+            <span id="modalTag" class="mono cyanText" style="font-size:12px;letter-spacing:0.1em;">CASE STUDY OVERVIEW</span>
+            <h3 id="modalTitle" class="cardTitle" style="font-size:20px;margin-top:8px;"></h3>
+            <p id="modalBody" class="cardCopy" style="margin-bottom:22px;"></p>
+            <div style="display:flex;justify-content:flex-end;">
+                <button type="button" onclick="closeModal()" class="btnGhost mono" style="font-size:12px;padding:9px 16px;">Close Window</button>
             </div>
         </div>
     </div>
@@ -1447,7 +1664,8 @@
                 music: document.getElementById('navMusic'),
                 biomedik: document.getElementById('navBiomedik'),
                 ads: document.getElementById('navAds'),
-                apparel: document.getElementById('navApparel')
+                apparel: document.getElementById('navApparel'),
+                psychology: document.getElementById('navPsychology')
             };
 
             Object.keys(tabMap).forEach(key => {
@@ -1469,7 +1687,7 @@
 
         window.addEventListener('DOMContentLoaded', () => {
             const hash = window.location.hash.replace('#', '');
-            if (['music', 'biomedik', 'ads', 'apparel', 'portfolio'].includes(hash)) {
+            if (['music', 'biomedik', 'ads', 'apparel', 'psychology', 'portfolio'].includes(hash)) {
                 switchView(hash);
             }
         });
@@ -1509,6 +1727,11 @@
                 tag: 'BIOMEDICINE STUDY NOTES // STIKES ELISABETH',
                 title: 'Human Biomedicine Study Notes (15 Systems)',
                 body: 'My study notes from D3 Nursing at STIKES Elisabeth Semarang covering cells, biochemistry, and all 15 body systems. Open the Human Biomedicine tab to read or download the notes.'
+            },
+            psychology: {
+                tag: 'PSYCHOLOGY STUDY NOTES // STIKES ELISABETH',
+                title: 'Complete Summary of Psychology',
+                body: 'Comprehensive 12-chapter psychology summary integrated with holistic nursing care, including glossary and references. Open the Psychology Notes tab to read or download the notes.'
             }
         };
 
@@ -1527,9 +1750,9 @@
             btn.addEventListener('click', () => {
                 filterBtns.forEach(b => b.classList.remove('activeTab'));
                 btn.classList.add('activeTab');
-                const filterVal = btn.getAttribute('dataFilter');
+                const filterVal = btn.getAttribute('data-filter');
                 projectCards.forEach(card => {
-                    if (filterVal === 'all' || card.getAttribute('dataCategory') === filterVal) {
+                    if (filterVal === 'all' || card.getAttribute('data-category') === filterVal) {
                         card.style.display = 'block';
                     } else {
                         card.style.display = 'none';
@@ -1545,7 +1768,7 @@
 
         document.querySelectorAll('.modalTrigger').forEach(trigger => {
             trigger.addEventListener('click', () => {
-                const info = projectDetails[trigger.getAttribute('dataProject')];
+                const info = projectDetails[trigger.getAttribute('data-project')];
                 if (info) {
                     modalTag.textContent = info.tag;
                     modalTitle.textContent = info.title;
@@ -1606,37 +1829,107 @@ UIC College BSD
 just rough notes from how i actually mess around with tracks and drums. not a textbook.
 
 daws and arranging
-* i switch between ableton and fl studio depending on mood. fl is fast for drums and piano roll ideas, ableton is handy when warping audio or moving loops around.
-* usually start with a messy drum loop or a short idea, let it loop way too long, then chop it into parts so it doesn't get repetitive.
-* warping/time stretch gets annoying when vocals or timing drift, so i check transients early instead of fixing a whole take later.
-* sometimes chasing Janji or Major Lazer energy, sometimes just random.
+- i switch between ableton and fl studio depending on mood. fl is fast for drums and piano roll ideas, ableton is handy when warping audio or moving loops around.
+- usually start with a messy drum loop or a short idea, let it loop way too long, then chop it into parts so it doesn't get repetitive.
+- warping/time stretch gets annoying when vocals or timing drift, so i check transients early instead of fixing a whole take later.
+- sometimes chasing Janji or Major Lazer energy, sometimes just random.
 
 levels, eq and compression
-* try not to clip channels before the master. around 12 to 6 dbfs gives enough breathing room before plugins.
-* eq: cut low rumble where it isn't needed and carve space between kick and bass so they aren't fighting. cutting a little usually sounds cleaner than boosting everything.
-* compression: keep things even without killing the punch. if it pumps weird or flattens drums too much, back off.
+- try not to clip channels before the master. around 12 to 6 dbfs gives enough breathing room before plugins.
+- eq: cut low rumble where it isn't needed and carve space between kick and bass so they aren't fighting. cutting a little usually sounds cleaner than boosting everything.
+- compression: keep things even without killing the punch. if it pumps weird or flattens drums too much, back off.
 
 mics, xy and drums
-* xy stereo: two matching cardioid mics close together (capsules near each other) at around 90 to 135 deg. since they're almost at the same spot, timing stays tight and mono sounds fine without hollow phasing.
-* cardioid cuts down some room junk from behind, getting closer brings out low end (proximity), sometimes nice, sometimes boomy.
-* drum practice, sticking, covers to post under franssalim122.
+- xy stereo: two matching cardioid mics close together (capsules near each other) at around 90 to 135 deg. since they're almost at the same spot, timing stays tight and mono sounds fine without hollow phasing.
+- cardioid cuts down some room junk from behind, getting closer brings out low end (proximity), sometimes nice, sometimes boomy.
+- drum practice, sticking, covers to post under franssalim122.
 
 foley, loudness and ai
-* foley: recording real things (footsteps, clothes, tapping, random objects) and lining them up with video. pitching/layering helps it sit right.
-* loudness/mastering: check peaks and lufs so it isn't way quieter than everything else or crushed flat.
-* ai in music: okay for brainstorming, stems, or messing around with workflow, but taste and choices still have to be mine.
+- foley: recording real things (footsteps, clothes, tapping, random objects) and lining them up with video. pitching/layering helps it sit right.
+- loudness/mastering: check peaks and lufs so it isn't way quieter than everything else or crushed flat.
+- ai in music: okay for brainstorming, stems, or messing around with workflow, but taste and choices still have to be mine.
 
 busses, sends and room
-* put drums or synths on a bus when i want to balance or glue them together.
-* reverb/delay on sends so dry sounds stay clear. light sidechain from kick to bass helps low end breathe.
-* room isn't treated like a big studio, just cutting early reflections, sitting in a triangle near ear level, and checking on headphones/speakers.
+- put drums or synths on a bus when i want to balance or glue them together.
+- reverb/delay on sends so dry sounds stay clear. light sidechain from kick to bass helps low end breathe.
+- room isn't treated like a big studio, just cutting early reflections, sitting in a triangle near ear level, and checking on headphones/speakers.
 
 links
-* https://www.ableton.com/en/live-manual/
-* https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/
-* https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/
-* https://www.soundonsound.com/
-* https://www.aes.org/standards/
+- https://www.ableton.com/en/live-manual/
+- https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/
+- https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/
+- https://www.soundonsound.com/
+- https://www.aes.org/standards/
+`;
+
+        const psychologyDocumentContent = `Complete Summary of Psychology: Biological, Cognitive, Developmental, Social, and Clinical Foundations
+Comprehensive Refinement Edition & Integration of Holistic Nursing Care
+Prepared by: Francesco Emanuel Ezekiel Benaiah Salim | NIM: 202621009
+Study Program: D3 Keperawatan | Institution: Sekolah Tinggi Ilmu Kesehatan Elisabeth Semarang
+Semarang, December 2026
+
+PREFACE
+Compiled and refined as an academic reference bridging core psychological theory with holistic nursing care (biopsychosocial-spiritual model) for D3 Keperawatan students and health learners.
+
+CHAPTER I: FOUNDATIONAL CONCEPTS, HISTORICAL SCHOOLS, RESEARCH METHODS, AND EDUCATIONAL LEVELS
+A. Introduction & Holistic Model: From Greek psyche and logos, psychology empirically studies overt behavior and covert mental processes (perception, attention, thought, memory, emotion, motivation) within neurobiological and sociocultural contexts. Grounded in George Engel's Biopsychosocial Model and holistic nursing, psychological competence supports trust, therapeutic communication, mental status screening, and evidence-based care while reducing stress-related immune/healing drag and pain amplification.
+B. Seven Major Paradigms (since Wundt's 1879 Leipzig lab): (1) Structuralism (Wundt, Titchener), (2) Functionalism (James, Dewey), (3) Psychoanalysis/Psychodynamics (Freud, Jung, Adler), (4) Behaviorism (Watson, Pavlov, Skinner), (5) Humanistic (Maslow, Rogers), (6) Cognitive (Piaget, Neisser, Beck), and (7) Biopsychology & Sociocultural (Sperry, Kandel, Vygotsky).
+C. Branches: Clinical & Counseling, Health, Developmental, Biopsychology/Neuropsychology, Cognitive, Social, and Industrial & Organizational (I-O).
+D. Research & Ethics: Naturalistic observation, case study, survey/questionnaire, correlational research (correlation does not prove causation), and experimental research (independent/dependent variables, random assignment). Requires informed consent, confidentiality, harm protection, voluntary withdrawal without penalty, and debriefing.
+E. Educational Levels & Authority (KKNI Perpres 8/2012 & UU 23/2022): D3 (Level 5) applies basic psychosocial assessment, stress basics, and therapeutic communication within nursing care without diagnosing mental disorders or interpreting psychological tests; S1 (Level 6, S.Psi) covers foundational theory, research, and supervised basic non-clinical testing; S2 (Levels 7-8, M.Psi/M.Si & Profession) covers clinical assessment, psychological diagnosis, and structured psychotherapy; S3 (Level 9, Dr.) focuses on advanced original research, psychometrics, and policy.
+F. Clinical Application: Pair physical vital signs at admission with observation of facial expression, tone, anxiety, and family support.
+
+CHAPTER II: BIOPSYCHOLOGY, NEUROPSYCHOLOGY, AND THE BEHAVIORAL ENDOCRINE SYSTEM
+A. Neurobiology: Neurons (soma, dendrites, axon) and glia (astrocytes, oligodendrocytes, microglia) use electrical signaling within neurons and chemical signaling across synapses. Resting potential (~ -70 mV via Na+/K+ pump), all-or-none action potential depolarization with saltatory conduction across Nodes of Ranvier, and synaptic transmission (Ca2+, neurotransmitters, reuptake/enzymatic clearance).
+B. Brain Anatomy & Hemispheres: Left and right hemispheres connected by the corpus callosum. Frontal lobe/prefrontal cortex (executive control, motor cortex, Broca's area), parietal lobe (somatosensation, spatial awareness), temporal lobe (hearing, Wernicke's area, memory, faces/objects), occipital lobe (vision), amygdala (threat/fear/emotional memory), hippocampus (declarative memory consolidation, navigation), thalamus & hypothalamus (sensory relay, homeostasis, pituitary), and brainstem & cerebellum (vital/ARAS functions, movement coordination/balance).
+C. Neurotransmitters: Dopamine (reward, motivation, movement; Parkinson's/psychosis/addiction), Serotonin / 5-HT (mood, sleep, appetite, pain, impulse control; SSRIs), Norepinephrine (alertness, sympathetic stress, panic/PTSD/bipolar), GABA (inhibitory calming; benzodiazepines), Glutamate (excitatory, LTP; excitotoxicity risk), Acetylcholine (muscle, attention, memory; Alzheimer's), and Endorphins (natural analgesia/euphoria).
+D. Autonomic, Endocrine & HPA Axis: SAM pathway (sympathetic -> adrenal medulla -> epinephrine/norepinephrine; parasympathetic rest-and-digest) and HPA axis (hypothalamus CRH -> anterior pituitary ACTH -> adrenal cortex cortisol; chronic cortisol impairs immunity, cardiometabolic health, and hippocampal dendrites).
+E. Clinical Application: Screen acute confusion for delirium/perfusion causes; use preoperative deep breathing to stimulate the vagus nerve.
+
+CHAPTER III: SENSATION, PERCEPTION, ATTENTION, AND HUMAN CONSCIOUSNESS
+A. Sensation: Sensory transduction, absolute threshold (>=50% detection), just noticeable difference (JND) / Weber's Law, and sensory adaptation.
+B. Perception & Gestalt: Bottom-up and top-down processing; Gestalt laws of Figure-Ground, Proximity, Similarity, Continuity, and Closure applied to patient education and safety.
+C. Attention: Selective attention (cocktail party effect) and inattentional/change blindness (medication-prep interruptions).
+D. Consciousness & Sleep: Hypothalamic SCN circadian rhythm and pineal melatonin across ~90-min NREM/REM cycles: NREM N1 (~5%, theta, hypnic jerks), NREM N2 (~45-50%, spindles & K-complexes, procedural memory), NREM N3 / slow-wave (~20%, delta, growth hormone, wound repair, immunity), and REM (~20-25%, active waves, muscle atonia, vivid dreams, emotional memory & mood regulation).
+E. Clinical Application: Quiet hours, dimmed night lighting, clustered care, and fall precautions in wards/ICUs.
+
+CHAPTER IV: LEARNING PROCESSES AND BEHAVIOR FORMATION
+A. Classical Conditioning: Pavlov's UCS/UCR, NS -> CS/CR acquisition, generalization, discrimination, extinction, and spontaneous recovery.
+B. Operant Conditioning: Skinner / Thorndike's Law of Effect—positive/negative reinforcement (increase behavior) and positive/negative punishment (decrease behavior).
+C-E. Observational Learning & Clinical Care: Bandura's attention, retention, motor reproduction, and motivation (plus vicarious reinforcement), applied via shaping, systematic desensitization, behavioral contracting, and patient/family return demonstrations.
+
+CHAPTER V: MEMORY, THINKING, LANGUAGE, AND INTELLIGENCE
+A. Memory & Forgetting: Atkinson-Shiffrin + Baddeley working memory (central executive, phonological loop, visuospatial sketchpad) across sensory, short-term/working (~7 +- 2 or ~4 chunks), and long-term memory—explicit/declarative (episodic, semantic) and implicit/non-declarative (procedural, conditioning/priming)—plus encoding failure, decay, interference, and anterograde/retrograde amnesia.
+B. Thinking & Clinical Biases: Kahneman's System 1 & System 2; confirmation bias, anchoring bias, availability heuristic, and functional fixedness.
+C-E. Language, Intelligence & Clinical Care: Phonemes, morphemes, syntax, semantics, pragmatics; Broca's (expressive) and Wernicke's (receptive) aphasia; WAIS/WISC (mean 100, SD 15), Gardner's Multiple Intelligences, and Goleman's Emotional Intelligence (EQ); therapeutic communication for aphasia and memory decline.
+
+CHAPTER VI: MOTIVATION, EMOTION, AND STRESS MANAGEMENT
+A. Motivation & Maslow: Drive-reduction theory, arousal / Yerkes-Dodson law, self-determination theory (autonomy, competence, relatedness), and Maslow's hierarchy (physiological, safety/security, love/belonging, esteem, self-actualization).
+B. Emotion: Physiological arousal, cognitive appraisal, and behavioral expression (Ekman's 6 universal basic emotions & display rules) across James-Lange, Cannon-Bard, Schachter-Singer, and Lazarus theories.
+C-E. Stress, Coping & Care: Lazarus primary/secondary appraisal; Selye's GAS (alarm, resistance, exhaustion); problem-focused vs. emotion-focused coping; psychological resilience; and nursing interventions for anxiety and ineffective coping.
+
+CHAPTER VII: LIFESPAN DEVELOPMENTAL PSYCHOLOGY
+A-B. Nature-Nurture & Cognition: Dynamic nature-nurture across sensitive periods; Piaget's assimilation/accommodation across Sensorimotor (0-2), Preoperational (2-7), Concrete Operational (7-11), and Formal Operational (12+) stages; Vygotsky's ZPD and scaffolding.
+C-E. Erikson, Attachment, Moral Growth & Geriatrics: Erikson's 8 stages, Bowlby/Ainsworth attachment styles, Kohlberg's moral levels, and geriatric care (fluid vs. crystallized intelligence, avoiding elderspeak, supporting integrity and family involvement).
+
+CHAPTER VIII: HUMAN PERSONALITY AND DEFENSE MECHANISMS
+A-B. Psychoanalysis & Defenses: Conscious/preconscious/unconscious mind; Id, Ego, Superego; denial, regression, projection, displacement, rationalization, repression, reaction formation, and sublimation.
+C-E. Big Five, Humanistic/Social-Cognitive & Care: OCEAN traits, Rogers's congruence and unconditional positive regard, Bandura's reciprocal determinism and self-efficacy, and empathetic clinical response to denial and self-care coaching.
+
+CHAPTER IX: SOCIAL PSYCHOLOGY AND GROUP DYNAMICS
+A-C. Cognition, Attitudes & Influence: Attributions, fundamental attribution error, cognitive dissonance, ABC attitudes, ELM central/peripheral persuasion, stereotypes/prejudice/discrimination/implicit bias, Asch conformity, Milgram obedience, and bystander effect / diffusion of responsibility.
+D-E. Groups, Leadership & Safety: Social facilitation/inhibition, social loafing, groupthink, leadership styles, and SBAR / CUS clinical safety communication.
+
+CHAPTER X: PSYCHOPATHOLOGY AND ABNORMAL PSYCHOLOGY
+A-B. 4D Criteria, Models & Neurodevelopmental / Psychotic Disorders: Deviance, Distress, Dysfunction, Danger; biopsychosocial & diathesis-stress models; DSM-5-TR, ICD-11, PPDGJ-III; ASD, ADHD, and schizophrenia positive/negative symptoms.
+C-E. Mood, Anxiety, OCD, Trauma, Personality & Somatic Conditions: Major depressive disorder, bipolar I & II, GAD, panic/phobias, OCD, PTSD, personality disorders (Clusters A, B, C), somatic symptom disorder, suicide risk safety, and calm reality reorientation.
+
+CHAPTER XI: PSYCHOLOGICAL ASSESSMENT, PSYCHOTHERAPY, AND CLINICAL COLLABORATION
+A-B. MSE & Psychometrics: 7 MSE domains; WAIS-IV/WISC-V/Stanford-Binet/Raven's, MMSE/MoCA, MMPI-2/BDI-II/BAI/DASS-21, and Rorschach/TAT/Baum/DAP/HTP.
+C-E. Psychotherapy, Team Roles & Case Study: CBT, psychodynamic, person-centered, DBT/ACT, motivational interviewing; psychologist, psychiatrist (Sp.KJ), and mental health nurse collaboration; 54-year-old CHF integrative nursing care case.
+
+CHAPTER XII: CONCLUSION, GLOSSARY & REFERENCES
+Integrating biological, psychological, social, and clinical care in D3 nursing education and practice, supported by key glossary definitions and academic references.
 `;
 
         function buildPdfBlob(titleText, bodyText) {
@@ -1766,6 +2059,16 @@ links
             triggerBlobDownload(blob, `Music_Drum_Notes_franssalim122.${ext}`);
         }
 
+        function downloadPsychologyFile(ext) {
+            if (ext === 'pdf') {
+                const pdfBlob = buildPdfBlob('Complete Summary of Psychology', psychologyDocumentContent);
+                triggerBlobDownload(pdfBlob, 'Complete_Summary_of_Psychology.pdf');
+                return;
+            }
+            const blob = new Blob([psychologyDocumentContent], { type: 'text/plain;charset=utf8' });
+            triggerBlobDownload(blob, `Complete_Summary_of_Psychology.${ext}`);
+        }
+
         const biomedikDocumentContent = `Human Biomedicine Study Notes (15 Systems)
 Francesco Emanuel Ezekiel Benaiah Salim | NIM 202621009
 D3 Keperawatan: STIKES Elisabeth Semarang (Nov 2026)
@@ -1773,70 +2076,70 @@ D3 Keperawatan: STIKES Elisabeth Semarang (Nov 2026)
 quick review notes from class and my summary doc.
 
 1. cells and biochemistry
-* homeostasis keeps internal stuff steady (blood pH around 7.35 to 7.45).
-* planes/directions: sagittal, frontal/coronal, transverse, superior/inferior, anterior/posterior, medial/lateral, proximal/distal.
-* cell parts: membrane (phospholipid bilayer), nucleus, mitochondria (~30 to 32 ATP), ribosomes, rough/smooth ER, golgi, lysosomes.
-* 4 tissues: epithelial, connective, muscle, nervous.
-* metabolism: glycolysis, pyruvate to acetyl CoA, krebs cycle, electron transport/oxidative phosphorylation. watch ICF/ECF fluids, Na+, K+, Ca2+, Cl, and acid base balance.
+- homeostasis keeps internal stuff steady (blood pH around 7.35 to 7.45).
+- planes/directions: sagittal, frontal/coronal, transverse, superior/inferior, anterior/posterior, medial/lateral, proximal/distal.
+- cell parts: membrane (phospholipid bilayer), nucleus, mitochondria (~30 to 32 ATP), ribosomes, rough/smooth ER, golgi, lysosomes.
+- 4 tissues: epithelial, connective, muscle, nervous.
+- metabolism: glycolysis, pyruvate to acetyl CoA, krebs cycle, electron transport/oxidative phosphorylation. watch ICF/ECF fluids, Na+, K+, Ca2+, Cl, and acid base balance.
 
 02. integumentary
-* epidermis (avascular): corneum, lucidum (thick skin), granulosum, spinosum, basale. cells: keratinocytes, melanocytes, langerhans, merkel.
-* dermis (papillary and reticular) + hypodermis (fat/insulation).
-* eccrine/apocrine sweat glands, sebaceous glands, hair, nails, temperature control and vitamin D.
+- epidermis (avascular): corneum, lucidum (thick skin), granulosum, spinosum, basale. cells: keratinocytes, melanocytes, langerhans, merkel.
+- dermis (papillary and reticular) + hypodermis (fat/insulation).
+- eccrine/apocrine sweat glands, sebaceous glands, hair, nails, temperature control and vitamin D.
 
 03. skeletal
-* 206 bones total: axial (80: skull, ear ossicles/hyoid, spine, ribcage) and appendicular (126: arms/shoulders, legs/pelvis).
-* bone shapes: long, short, flat, irregular, sesamoid.
-* osteoblasts build, osteocytes maintain, osteoclasts break down, PTH, calcitonin, and vitamin D help regulate calcium.
+- 206 bones total: axial (80: skull, ear ossicles/hyoid, spine, ribcage) and appendicular (126: arms/shoulders, legs/pelvis).
+- bone shapes: long, short, flat, irregular, sesamoid.
+- osteoblasts build, osteocytes maintain, osteoclasts break down, PTH, calcitonin, and vitamin D help regulate calcium.
 
 04. muscular
-* skeletal (voluntary, striated), smooth (involuntary, non striated), cardiac (heart, intercalated discs).
-* sarcomeres, actin and myosin, nerve signal to Ca2+ release to cross bridge pull using ATP.
-* metabolic fatigue vs DOMS (soreness after tough/eccentric work).
+- skeletal (voluntary, striated), smooth (involuntary, non striated), cardiac (heart, intercalated discs).
+- sarcomeres, actin and myosin, nerve signal to Ca2+ release to cross bridge pull using ATP.
+- metabolic fatigue vs DOMS (soreness after tough/eccentric work).
 
 05. joints
-* fibrous/synarthroses (sutures, gomphoses), cartilaginous/amphiarthroses (pubic symphysis, discs), synovial/diarthroses (hinge, ball and socket, pivot, saddle, condyloid, plane).
+- fibrous/synarthroses (sutures, gomphoses), cartilaginous/amphiarthroses (pubic symphysis, discs), synovial/diarthroses (hinge, ball and socket, pivot, saddle, condyloid, plane).
 
 06. nervous
-* neurons + myelin (schwann cells in PNS, oligodendrocytes in CNS) + glia (astrocytes/BBB, microglia, ependymal).
-* brain (cerebrum, diencephalon, brainstem, cerebellum), meninges and CSF, spinal cord and reflexes.
-* 12 cranial nerves, 31 spinal nerves, sympathetic vs parasympathetic.
+- neurons + myelin (schwann cells in PNS, oligodendrocytes in CNS) + glia (astrocytes/BBB, microglia, ependymal).
+- brain (cerebrum, diencephalon, brainstem, cerebellum), meninges and CSF, spinal cord and reflexes.
+- 12 cranial nerves, 31 spinal nerves, sympathetic vs parasympathetic.
 
 07. special senses
-* eye: cornea, iris/pupil, retina (rods and cones, fovea).
-* ear: pinna, eardrum, ossicles, cochlea/organ of corti, semicircular canals and vestibule.
-* smell, taste buds, and skin receptors (touch, pressure, temp, pain).
+- eye: cornea, iris/pupil, retina (rods and cones, fovea).
+- ear: pinna, eardrum, ossicles, cochlea/organ of corti, semicircular canals and vestibule.
+- smell, taste buds, and skin receptors (touch, pressure, temp, pain).
 
 08. endocrine
-* mostly negative feedback, hypothalamus and pituitary (GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin), thyroid/parathyroid (T3/T4, calcitonin, PTH), adrenals (aldosterone, cortisol, epi/norepi), pancreas (insulin, glucagon), pineal, thymus, gonads.
+- mostly negative feedback, hypothalamus and pituitary (GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin), thyroid/parathyroid (T3/T4, calcitonin, PTH), adrenals (aldosterone, cortisol, epi/norepi), pancreas (insulin, glucagon), pineal, thymus, gonads.
 
 09. cardiovascular
-* 4 heart chambers, AV and semilunar valves, electrical path (SA node to AV node to bundle of his to branches to purkinje), S1/S2 sounds.
-* CO = HR x SV, arteries, capillaries, veins, pulmonary vs systemic circulation.
+- 4 heart chambers, AV and semilunar valves, electrical path (SA node to AV node to bundle of his to branches to purkinje), S1/S2 sounds.
+- CO = HR x SV, arteries, capillaries, veins, pulmonary vs systemic circulation.
 
 10. hematologic
-* plasma (~55%: water, albumin, globulins, fibrinogen) and cells (~45%: RBCs/hemoglobin, WBCs, platelets).
-* clotting: vessel spasm, platelet plug, fibrin clot, ABO and Rh typing.
+- plasma (~55%: water, albumin, globulins, fibrinogen) and cells (~45%: RBCs/hemoglobin, WBCs, platelets).
+- clotting: vessel spasm, platelet plug, fibrin clot, ABO and Rh typing.
 
 11. lymphatic and immune
-* lymph ducts, bone marrow and thymus, nodes/spleen/tonsils.
-* innate (barriers, phagocytes, NK, complement, inflammation, fever) vs adaptive (B cells/antibodies, CD4+ and CD8+ T cells).
+- lymph ducts, bone marrow and thymus, nodes/spleen/tonsils.
+- innate (barriers, phagocytes, NK, complement, inflammation, fever) vs adaptive (B cells/antibodies, CD4+ and CD8+ T cells).
 
 12. respiratory
-* airways, alveoli, right lung (3 lobes) vs left lung (2 lobes), pleura.
-* breathing pressure and surfactant (type II cells), lung volumes, O2 on hemoglobin and CO2 mostly as HCO3, brainstem control.
+- airways, alveoli, right lung (3 lobes) vs left lung (2 lobes), pleura.
+- breathing pressure and surfactant (type II cells), lung volumes, O2 on hemoglobin and CO2 mostly as HCO3, brainstem control.
 
 13. digestive
-* mouth, esophagus, stomach, small intestine (duodenum, jejunum, ileum with villi/microvilli), large intestine, rectum/anus.
-* salivary glands, liver/bile, gallbladder, pancreas, carbs/proteins to portal blood, fats to chylomicrons/lacteals.
+- mouth, esophagus, stomach, small intestine (duodenum, jejunum, ileum with villi/microvilli), large intestine, rectum/anus.
+- salivary glands, liver/bile, gallbladder, pancreas, carbs/proteins to portal blood, fats to chylomicrons/lacteals.
 
 14. urinary
-* kidneys, ureters, bladder, urethra.
-* filtration (GFR ~125 mL/min), reabsorption (PCT, loop, DCT/collecting duct with ADH and aldosterone), secretion, RAAS, EPO, calcitriol.
+- kidneys, ureters, bladder, urethra.
+- filtration (GFR ~125 mL/min), reabsorption (PCT, loop, DCT/collecting duct with ADH and aldosterone), secretion, RAAS, EPO, calcitriol.
 
 15. reproductive
-* male: testes (sperm and testosterone, ~32 to 34 C in scrotum), epididymis, vas deferens, seminal vesicles, prostate, bulbourethral glands.
-* female: ovaries, fallopian tubes, uterus, vagina, FSH/LH ovarian and menstrual cycles, mammary glands.
+- male: testes (sperm and testosterone, ~32 to 34 C in scrotum), epididymis, vas deferens, seminal vesicles, prostate, bulbourethral glands.
+- female: ovaries, fallopian tubes, uterus, vagina, FSH/LH ovarian and menstrual cycles, mammary glands.
 `;
 
         const adsDocumentContent = `ads and daily video editing notes
@@ -1845,24 +2148,24 @@ francesco salim
 things i picked up making ads and editing company videos every day in high school.
 
 daily edits and templates
-* when you have to put out company videos daily, rebuilding fonts, colors, and audio tracks from scratch eats way too much time. keep one clean base project ready to duplicate.
-* do the rough cut first: chop out dead air, pauses, and clips that drag before messing with transitions or color tweaks.
-* drop raw footage, b roll, voiceovers, music/sfx, and exports into labeled folders before touching the timeline.
+- when you have to put out company videos daily, rebuilding fonts, colors, and audio tracks from scratch eats way too much time. keep one clean base project ready to duplicate.
+- do the rough cut first: chop out dead air, pauses, and clips that drag before messing with transitions or color tweaks.
+- drop raw footage, b roll, voiceovers, music/sfx, and exports into labeled folders before touching the timeline.
 
 hooks and keeping it simple
-* people scroll fast on instagram, open right away with the actual subject, problem, or strongest visual in the first 2 to 3 seconds instead of a slow logo fade in.
-* stick to one main message or offer per clip so viewers don't tune out.
-* end with one clear next step (where to look, what to check, or how to message) that matches what the video showed.
+- people scroll fast on instagram, open right away with the actual subject, problem, or strongest visual in the first 2 to 3 seconds instead of a slow logo fade in.
+- stick to one main message or offer per clip so viewers don't tune out.
+- end with one clear next step (where to look, what to check, or how to message) that matches what the video showed.
 
 cuts, b roll, captions and checks
-* cut on movement, beat changes, or natural pauses instead of throwing random flashy transitions everywhere.
-* show the actual space, product details, or real use case in b roll while talking about it.
-* keep text and faces away from the bottom and right edges where reels/stories buttons sit, and add short captions since plenty of people watch on mute.
-* keep voices clear with music tucked underneath, match the aspect ratio (9:16 for reels/stories, 4:5 or 1:1 for feed), and watch the exported video once at 1x speed before posting.
+- cut on movement, beat changes, or natural pauses instead of throwing random flashy transitions everywhere.
+- show the actual space, product details, or real use case in b roll while talking about it.
+- keep text and faces away from the bottom and right edges where reels/stories buttons sit, and add short captions since plenty of people watch on mute.
+- keep voices clear with music tucked underneath, match the aspect ratio (9:16 for reels/stories, 4:5 or 1:1 for feed), and watch the exported video once at 1x speed before posting.
 
 links
-* https://business.instagram.com/
-* https://www.facebook.com/business/help
+- https://business.instagram.com/
+- https://www.facebook.com/business/help
 `;
 
         const apparelDocumentContent = `apparel, hats and logos studio notes
@@ -1871,28 +2174,28 @@ Eclipse_Studio.ID (started june 21, 2025 • 13 clients)
 what actually holds up when making custom shirts, clothes, hats, and logos.
 
 logos that scale
-* zoom out until the logo is tiny, if the main shape and text still read like a chest badge, cap front, or profile icon, it's solid.
-* skip super thin hairlines and tiny micro text. they look sharp on a monitor but blur, bleed, or disappear once printed or stitched onto fabric.
-* check light and dark versions early so contrast doesn't fall apart across different blank colors.
+- zoom out until the logo is tiny, if the main shape and text still read like a chest badge, cap front, or profile icon, it's solid.
+- skip super thin hairlines and tiny micro text. they look sharp on a monitor but blur, bleed, or disappear once printed or stitched onto fabric.
+- check light and dark versions early so contrast doesn't fall apart across different blank colors.
 
 front and back shirt layouts
-* decide the balance upfront: either a clean left chest mark up front with the big artwork on the back, or one strong front centerpiece without both sides fighting.
-* watch out for shoulder seams, collars, pockets, and underarm folds so important lettering or faces don't get cut in half when worn.
-* use the shirt color as part of the design instead of trapping every graphic inside a stiff box.
+- decide the balance upfront: either a clean left chest mark up front with the big artwork on the back, or one strong front centerpiece without both sides fighting.
+- watch out for shoulder seams, collars, pockets, and underarm folds so important lettering or faces don't get cut in half when worn.
+- use the shirt color as part of the design instead of trapping every graphic inside a stiff box.
 
 hats and fabric texture
-* hat crowns curve and have limited vertical room, keep cap graphics compact, centered, and bold so the edges don't warp awkwardly.
-* twill, canvas, and heavy cotton texture eat delicate gradients and tiny details. cleaner shapes and solid edges hold up way better.
-* test artwork on realistic shirt and cap mockups so sizing looks right on a body, not just floating on a flat artboard.
+- hat crowns curve and have limited vertical room, keep cap graphics compact, centered, and bold so the edges don't warp awkwardly.
+- twill, canvas, and heavy cotton texture eat delicate gradients and tiny details. cleaner shapes and solid edges hold up way better.
+- test artwork on realistic shirt and cap mockups so sizing looks right on a body, not just floating on a flat artboard.
 
 client revisions and export files
-* lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts.
-* ask clients to send revision notes together in one batch instead of ten separate messages changing one tiny thing at a time.
-* export high res pngs (~300 dpi for print) with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.
+- lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts.
+- ask clients to send revision notes together in one batch instead of ten separate messages changing one tiny thing at a time.
+- export high res pngs (~300 dpi for print) with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.
 
 links
-* https://www.instagram.com/eclipse_studio.id/
-* https://www.canva.com/designschool/
+- https://www.instagram.com/eclipse_studio.id/
+- https://www.canva.com/designschool/
 `;
 
         function downloadAdsFile(ext) {
