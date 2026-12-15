@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -16,14 +16,6 @@
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace']
-                    },
-                    colors: {
-                        obsidian: '#09090b',
-                        surface: '#111114',
-                        surfaceHover: '#18181d',
-                        borderSubtle: '#27272a',
-                        accent: '#38bdf8',
-                        accentMuted: 'rgba(56, 189, 248, 0.12)'
                     }
                 }
             }
@@ -35,19 +27,16 @@
             color: #f4f4f5;
             font-family: 'Inter', sans-serif;
         }
-        .glass-nav {
-            background: rgba(9, 9, 11, 0.82);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(39, 39, 42, 0.75);
+        .top-bar {
+            background: #09090b;
+            border-bottom: 1px solid #27272a;
         }
-        .card-surface {
+        .box {
             background-color: #111114;
             border: 1px solid #27272a;
-            transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
         }
-        .card-surface:hover {
-            border-color: #3f3f46;
+        .box-link:hover {
+            border-color: #52525b;
             background-color: #151519;
         }
         .pageView {
@@ -55,16 +44,14 @@
         }
         .pageView.active {
             display: block;
-            animation: fadeIn 0.22s ease-out;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
         }
         .activeTab {
-            background-color: rgba(56, 189, 248, 0.14) !important;
             color: #38bdf8 !important;
-            border-color: rgba(56, 189, 248, 0.45) !important;
+            border-bottom: 2px solid #38bdf8 !important;
+        }
+        .filterActive {
+            color: #38bdf8 !important;
+            border-color: #38bdf8 !important;
         }
         .modalBackdrop {
             display: none;
@@ -80,857 +67,586 @@
 <body class="antialiased selection:bg-sky-400/20 selection:text-sky-300">
 
     <!-- Top Navigation -->
-    <header class="glass-nav sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
-            <a href="#portfolio" onclick="switchView('portfolio'); return false;" class="flex items-center gap-2.5 group shrink-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 group-hover:scale-125 transition-transform"></span>
-                <span class="font-mono text-sm font-semibold tracking-tight text-zinc-100">frans<span class="text-sky-400">.salim</span></span>
+    <header class="top-bar sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
+            <a href="#portfolio" onclick="switchView('portfolio'); return false;" class="font-mono text-sm font-medium text-zinc-100 shrink-0">
+                frans.salim
             </a>
 
-            <nav class="hidden md:flex items-center gap-1 lg:gap-1.5 text-xs font-medium text-zinc-400">
-                <button id="navPortfolio" type="button" onclick="switchView('portfolio')" class="activeTab px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Portfolio</button>
-                <button id="navMusic" type="button" onclick="switchView('music')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Music &amp; Audio</button>
-                <button id="navBiomedik" type="button" onclick="switchView('biomedik')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Biomedicine</button>
-                <button id="navPsychology" type="button" onclick="switchView('psychology')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Psychology</button>
-                <button id="navAds" type="button" onclick="switchView('ads')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Ads &amp; Video</button>
-                <button id="navApparel" type="button" onclick="switchView('apparel')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Eclipse_Studio.ID</button>
-                <a href="#contact" onclick="switchView('portfolio'); setTimeout(() => { const c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 60); return false;" class="ml-1 px-3.5 py-1.5 rounded-md bg-zinc-100 text-zinc-950 font-semibold hover:bg-sky-400 transition-colors">Contact</a>
+            <nav class="hidden md:flex items-center gap-5 text-xs text-zinc-400 h-full">
+                <button id="navPortfolio" type="button" onclick="switchView('portfolio')" class="activeTab h-full flex items-center border-b-2 border-transparent hover:text-zinc-100 cursor-pointer">Portfolio</button>
+                <button id="navMusic" type="button" onclick="switchView('music')" class="h-full flex items-center border-b-2 border-transparent hover:text-zinc-100 cursor-pointer">Music</button>
+                <button id="navBiomedik" type="button" onclick="switchView('biomedik')" class="h-full flex items-center border-b-2 border-transparent hover:text-zinc-100 cursor-pointer">Biomedicine</button>
+                <button id="navPsychology" type="button" onclick="switchView('psychology')" class="h-full flex items-center border-b-2 border-transparent hover:text-zinc-100 cursor-pointer">Psychology</button>
+                <button id="navAds" type="button" onclick="switchView('ads')" class="h-full flex items-center border-b-2 border-transparent hover:text-zinc-100 cursor-pointer">Ads &amp; Video</button>
+                <button id="navApparel" type="button" onclick="switchView('apparel')" class="h-full flex items-center border-b-2 border-transparent hover:text-zinc-100 cursor-pointer">Eclipse_Studio.ID</button>
+                <a href="#contact" onclick="switchView('portfolio'); setTimeout(() => { const c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 50); return false;" class="text-zinc-200 hover:text-sky-400">Discord</a>
             </nav>
 
-            <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-md border border-zinc-800 text-zinc-300 hover:bg-zinc-900">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
+            <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden px-2.5 py-1 text-xs font-mono border border-zinc-800 text-zinc-300">
+                Menu
             </button>
         </div>
 
-        <div id="mobileMenu" class="hiddenBox md:hidden border-t border-zinc-800/80 bg-zinc-950/95 px-5 py-4 space-y-2 text-sm">
-            <button type="button" onclick="switchView('portfolio')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Portfolio</button>
-            <button type="button" onclick="switchView('music')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Music &amp; Audio (@franssalim122)</button>
-            <button type="button" onclick="switchView('biomedik')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Human Biomedicine Notes (15 Systems)</button>
-            <button type="button" onclick="switchView('psychology')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Complete Summary of Psychology</button>
-            <button type="button" onclick="switchView('ads')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Ads &amp; Daily Video Editing</button>
-            <button type="button" onclick="switchView('apparel')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Eclipse_Studio.ID (Apparel &amp; Logos)</button>
-            <a href="#contact" onclick="switchView('portfolio')" class="block py-2 text-sky-400 font-medium">Contact</a>
+        <div id="mobileMenu" class="hiddenBox md:hidden border-t border-zinc-800 bg-zinc-950 px-5 py-3 space-y-2 text-sm">
+            <button type="button" onclick="switchView('portfolio')" class="block w-full text-left py-1 text-zinc-200 hover:text-sky-400">Portfolio</button>
+            <button type="button" onclick="switchView('music')" class="block w-full text-left py-1 text-zinc-200 hover:text-sky-400">Music (@franssalim122)</button>
+            <button type="button" onclick="switchView('biomedik')" class="block w-full text-left py-1 text-zinc-200 hover:text-sky-400">Biomedicine (15 Systems)</button>
+            <button type="button" onclick="switchView('psychology')" class="block w-full text-left py-1 text-zinc-200 hover:text-sky-400">Psychology Summary</button>
+            <button type="button" onclick="switchView('ads')" class="block w-full text-left py-1 text-zinc-200 hover:text-sky-400">Ads &amp; Video</button>
+            <button type="button" onclick="switchView('apparel')" class="block w-full text-left py-1 text-zinc-200 hover:text-sky-400">Eclipse_Studio.ID</button>
+            <a href="#contact" onclick="switchView('portfolio')" class="block py-1 text-sky-400">Discord</a>
         </div>
     </header>
 
     <!-- VIEW 1: PORTFOLIO -->
     <main id="viewPortfolio" class="pageView active">
         <!-- Hero -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-zinc-900">
+        <section class="max-w-5xl mx-auto px-5 sm:px-8 pt-12 pb-14 border-b border-zinc-900">
             <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 font-mono text-xs mb-6">
-                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
-                    Nursing Student (D3) &bull; Music, Design &amp; Community Systems
-                </div>
+                <p class="font-mono text-xs text-zinc-400 mb-3">
+                    D3 Nursing &bull; Music &bull; Apparel &bull; Bots
+                </p>
 
-                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12] mb-5">
+                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">
                     Francesco Emanuel Ezekiel Benaiah Salim
                 </h1>
 
-                <p class="text-base sm:text-lg text-zinc-400 leading-relaxed mb-8">
-                    Known as <span class="text-zinc-200 font-medium">Francesco</span> or <span class="text-zinc-200 font-medium">Frans</span>. Diploma 3 Nursing student at <span class="text-zinc-200 font-medium">STIKES Elisabeth Semarang</span> (NIM <span class="font-mono text-xs text-zinc-300">202621009</span>), preparing for elderly care work in Taiwan later on while creating music and drums under <span class="font-mono text-xs text-sky-400">franssalim122</span>, designing clothes, hats, and logos with <span class="font-mono text-xs text-sky-400">Eclipse_Studio.ID</span>, and running Discord bots and community servers.
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed mb-6">
+                    I go by <span class="text-zinc-200">Francesco</span> or <span class="text-zinc-200">Frans</span>. I am a Diploma 3 Nursing student at <span class="text-zinc-200">STIKES Elisabeth Semarang</span> (NIM <span class="font-mono text-xs text-zinc-300">202621009</span>), planning to work in elderly care in Taiwan later on. Alongside classes, I make music and play drums under <span class="font-mono text-xs text-zinc-200">franssalim122</span>, design clothes, hats, and logos through <span class="font-mono text-xs text-zinc-200">Eclipse_Studio.ID</span>, and build Discord bots and servers.
                 </p>
 
-                <div class="flex flex-wrap items-center gap-3">
-                    <button type="button" onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })" class="px-5 py-2.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-sm hover:bg-sky-300 transition-colors cursor-pointer">
-                        View Projects &amp; Notes
+                <div class="flex flex-wrap gap-3 text-xs">
+                    <button type="button" onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })" class="px-4 py-2 bg-sky-400 text-zinc-950 font-semibold hover:bg-sky-300 cursor-pointer">
+                        Projects &amp; Notes
                     </button>
-                    <button type="button" onclick="switchView('biomedik')" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-colors cursor-pointer">
-                        Biomedicine Notes (15 Systems)
+                    <button type="button" onclick="switchView('biomedik')" class="px-4 py-2 border border-zinc-800 text-zinc-300 hover:border-zinc-600 cursor-pointer">
+                        Biomedicine Notes
                     </button>
-                    <button type="button" onclick="switchView('psychology')" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-colors cursor-pointer">
+                    <button type="button" onclick="switchView('psychology')" class="px-4 py-2 border border-zinc-800 text-zinc-300 hover:border-zinc-600 cursor-pointer">
                         Psychology Summary
                     </button>
                 </div>
             </div>
 
             <!-- Quick Summary Metrics -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-10 border-t border-zinc-900/90">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-10 pt-8 border-t border-zinc-900">
                 <div>
-                    <div class="font-mono text-xs text-zinc-500 mb-1">APPAREL &amp; LOGOS</div>
-                    <div class="text-xl sm:text-2xl font-bold text-white">13 Clients</div>
-                    <div class="text-xs text-zinc-400 mt-0.5">Eclipse_Studio.ID (since Jun 21, 2025)</div>
+                    <div class="font-mono text-[11px] text-zinc-500">APPAREL &amp; LOGOS</div>
+                    <div class="text-lg font-semibold text-white mt-0.5">13 clients</div>
+                    <div class="text-xs text-zinc-500">Eclipse_Studio.ID (since Jun 21, 2025)</div>
                 </div>
                 <div>
-                    <div class="font-mono text-xs text-zinc-500 mb-1">BIOMEDICINE</div>
-                    <div class="text-xl sm:text-2xl font-bold text-white">15 Systems</div>
-                    <div class="text-xs text-zinc-400 mt-0.5">D3 Nursing notes &amp; PDF export</div>
+                    <div class="font-mono text-[11px] text-zinc-500">BIOMEDICINE</div>
+                    <div class="text-lg font-semibold text-white mt-0.5">15 systems</div>
+                    <div class="text-xs text-zinc-500">D3 Nursing study notes</div>
                 </div>
                 <div>
-                    <div class="font-mono text-xs text-zinc-500 mb-1">AUDIO &amp; DRUMS</div>
-                    <div class="text-xl sm:text-2xl font-bold text-white">franssalim122</div>
-                    <div class="text-xs text-zinc-400 mt-0.5">Ableton, FL Studio, XY &amp; Foley</div>
+                    <div class="font-mono text-[11px] text-zinc-500">MUSIC &amp; DRUMS</div>
+                    <div class="text-lg font-semibold text-white mt-0.5">franssalim122</div>
+                    <div class="text-xs text-zinc-500">Ableton, FL, XY stereo &amp; Foley</div>
                 </div>
                 <div>
-                    <div class="font-mono text-xs text-zinc-500 mb-1">LANGUAGES</div>
-                    <div class="text-xl sm:text-2xl font-bold text-white">3 Languages</div>
-                    <div class="text-xs text-zinc-400 mt-0.5">Indonesian, English &amp; Chinese</div>
+                    <div class="font-mono text-[11px] text-zinc-500">LANGUAGES</div>
+                    <div class="text-lg font-semibold text-white mt-0.5">3 languages</div>
+                    <div class="text-xs text-zinc-500">Indonesian, English, Chinese</div>
                 </div>
             </div>
         </section>
 
-        <!-- About & Profile -->
-        <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-                <div class="lg:col-span-5">
-                    <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">01 // About &amp; Profile</div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4">
-                        Steady, observant, and hands-on across creative and study work.
-                    </h2>
-                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">
-                        I am a quiet introvert who is calm, soft-spoken, loyal, a good listener, and someone who likes physical touch and stays close to the people I care about. When a situation calls for it, I step up with leadership and clear decision-making.
-                    </p>
-                    <p class="text-zinc-400 text-sm leading-relaxed">
-                        Outside nursing coursework at STIKES Elisabeth Semarang, I spend time on drums, swimming, adventuring, video games, programming, eating, reading novels and comics, painting, watching movies, making and listening to music, chess, and designing clothes and hats.
-                    </p>
-                </div>
-
-                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="card-surface rounded-xl p-5">
-                        <div class="font-mono text-xs text-sky-400 mb-2">Identity &amp; Languages</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed">
-                            Male (He/Him). Speaks Indonesian, English, and Chinese, building language skills alongside nursing studies for future elderly care work in Taiwan.
-                        </p>
-                    </div>
-                    <div class="card-surface rounded-xl p-5">
-                        <div class="font-mono text-xs text-sky-400 mb-2">Music &amp; Drums</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed">
-                            Background in Music Production at UIC College BSD. Plays drums, writes songs, and shares audio, covers, and sticking clips under <span class="font-mono text-xs text-zinc-200">franssalim122</span>.
-                        </p>
-                    </div>
-                    <div class="card-surface rounded-xl p-5">
-                        <div class="font-mono text-xs text-sky-400 mb-2">Apparel &amp; Visual Design</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed">
-                            Runs <span class="font-mono text-xs text-zinc-200">Eclipse_Studio.ID</span> (started June 21, 2025; 13 clients so far), creating clothes, hats, front and back t-shirts, and logos plus painting.
-                        </p>
-                    </div>
-                    <div class="card-surface rounded-xl p-5">
-                        <div class="font-mono text-xs text-sky-400 mb-2">Bots, Servers &amp; Code</div>
-                        <p class="text-sm text-zinc-300 leading-relaxed">
-                            Builds Discord bots (including AEGIS Bot in Python), configures servers, and codes in Python, Java, HTML/CSS, and JavaScript.
-                        </p>
-                    </div>
-                </div>
+        <!-- About -->
+        <section id="about" class="max-w-5xl mx-auto px-5 sm:px-8 py-12 border-b border-zinc-900">
+            <h2 class="text-xl font-bold text-white mb-4">About</h2>
+            <div class="max-w-3xl space-y-3 text-sm text-zinc-400 leading-relaxed">
+                <p>
+                    I am quiet, introverted, calm, soft-spoken, loyal, and a good listener, and I appreciate physical touch and staying close to people I care about. When something needs direction, I can step up and make decisions.
+                </p>
+                <p>
+                    Outside nursing school in Semarang, I spend time playing drums, swimming, adventuring, playing video games and chess, programming, eating, reading novels and comics, painting, watching movies, and making or listening to music. I speak Indonesian, English, and Chinese, and I am working toward elderly care nursing in Taiwan after finishing my studies.
+                </p>
             </div>
         </section>
 
-        <!-- Education & Background -->
-        <section id="education" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
-            <div class="mb-10">
-                <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">02 // Education &amp; Background</div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Schooling &amp; Academic Path</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="card-surface rounded-xl p-5">
-                    <div class="font-mono text-xs text-sky-400 mb-1">COLLEGE (CURRENT)</div>
-                    <h3 class="text-base font-semibold text-white">STIKES Elisabeth Semarang</h3>
-                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Nursing (Diploma 3) &bull; NIM 202621009. Preparing for elderly care work in Taiwan later on.</p>
-                </div>
-                <div class="card-surface rounded-xl p-5">
-                    <div class="font-mono text-xs text-sky-400 mb-1">COLLEGE</div>
-                    <h3 class="text-base font-semibold text-white">UIC College BSD</h3>
-                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Music Production studies covering DAW arrangement, audio mixing, and studio workflow.</p>
-                </div>
-                <div class="card-surface rounded-xl p-5">
-                    <div class="font-mono text-xs text-sky-400 mb-1">HIGH SCHOOL</div>
-                    <h3 class="text-base font-semibold text-white">Secondary Bogor Montessori School</h3>
-                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Completed high school education; also assisted with ads and daily video edits for family businesses.</p>
-                </div>
-                <div class="card-surface rounded-xl p-5">
-                    <div class="font-mono text-xs text-zinc-400 mb-1">ELEMENTARY</div>
-                    <h3 class="text-base font-semibold text-white">Marsudirini Senior High School (Elementary) &bull; Laurel Springs School &amp; Abeka Academy</h3>
-                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Elementary schooling across Marsudirini (Elementary), Laurel Springs School, and Abeka Academy.</p>
-                </div>
-                <div class="card-surface rounded-xl p-5">
-                    <div class="font-mono text-xs text-sky-400 mb-1">KINDERGARTEN</div>
-                    <h3 class="text-base font-semibold text-white">Fli &amp; Flo Kidz Club</h3>
-                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Early kindergarten stage.</p>
-                </div>
-                <div class="card-surface rounded-xl p-5">
-                    <div class="font-mono text-xs text-sky-400 mb-1">PRESCHOOL</div>
-                    <h3 class="text-base font-semibold text-white">Montessori School</h3>
-                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Foundational preschool learning environment.</p>
-                </div>
-            </div>
+        <!-- Schooling -->
+        <section id="education" class="max-w-5xl mx-auto px-5 sm:px-8 py-12 border-b border-zinc-900">
+            <h2 class="text-xl font-bold text-white mb-4">Schooling</h2>
+            <ul class="space-y-2.5 text-sm text-zinc-300">
+                <li><span class="font-mono text-xs text-zinc-500 mr-2">College (now)</span> <span class="text-white">STIKES Elisabeth Semarang</span> &mdash; Diploma 3 Nursing, NIM 202621009</li>
+                <li><span class="font-mono text-xs text-zinc-500 mr-2">College</span> <span class="text-white">UIC College BSD</span> &mdash; Music Production</li>
+                <li><span class="font-mono text-xs text-zinc-500 mr-2">High school</span> <span class="text-white">Secondary Bogor Montessori School</span></li>
+                <li><span class="font-mono text-xs text-zinc-500 mr-2">Elementary</span> <span class="text-white">Marsudirini Senior High School (Elementary)</span>, <span class="text-white">Laurel Springs School</span>, <span class="text-white">Abeka Academy</span></li>
+                <li><span class="font-mono text-xs text-zinc-500 mr-2">Kindergarten</span> <span class="text-white">Fli &amp; Flo Kidz Club</span></li>
+                <li><span class="font-mono text-xs text-zinc-500 mr-2">Preschool</span> <span class="text-white">Montessori School</span></li>
+            </ul>
         </section>
 
-        <!-- Experience & Milestones -->
-        <section id="experience" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
-            <div class="mb-10">
-                <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">03 // Track Record</div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Experience and Milestones</h2>
-            </div>
+        <!-- Work & Background -->
+        <section id="experience" class="max-w-5xl mx-auto px-5 sm:px-8 py-12 border-b border-zinc-900">
+            <h2 class="text-xl font-bold text-white mb-5">What I Have Done</h2>
 
-            <div class="space-y-4">
-                <div class="card-surface rounded-xl p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                        <div>
-                            <h3 class="text-lg font-semibold text-white">Advertising Team Member and Multimedia Content Editor</h3>
-                            <div class="text-sm text-sky-400">Family Businesses (Housing Development and Psychology Center)</div>
-                        </div>
-                        <button type="button" onclick="switchView('ads')" class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded bg-zinc-900 border border-zinc-800 text-sky-400 hover:border-sky-400/50 transition-colors cursor-pointer">
-                            Open Ads and Video Notes &rarr;
-                        </button>
+            <div class="divide-y divide-zinc-900 border-t border-b border-zinc-900 text-sm">
+                <div class="py-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="font-semibold text-white">Ads &amp; Daily Video Edits (Family Businesses)</h3>
+                        <button type="button" onclick="switchView('ads')" class="font-mono text-xs text-sky-400 hover:underline cursor-pointer">Notes</button>
                     </div>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-3">
-                        Helped with ads for family businesses during high school, putting together promotional graphics, editing company videos every day, and posting updates on Instagram.
+                    <p class="text-zinc-400 mt-1 leading-relaxed">
+                        Made ads for family businesses (housing and psychology center) during high school, edited company videos daily, and posted on Instagram.
                     </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Ad graphics and short copy</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Daily company video edits</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Instagram posts and reels</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Keeping visuals consistent</span></div>
-                    </div>
                 </div>
 
-                <div class="card-surface rounded-xl p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                        <div>
-                            <h3 class="text-lg font-semibold text-white">Founder and Designer at Eclipse_Studio.ID</h3>
-                            <div class="text-sm text-sky-400">Custom T-Shirts, Clothes, Hats, Logos and Discord Bots</div>
-                        </div>
-                        <button type="button" onclick="switchView('apparel')" class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded bg-zinc-900 border border-zinc-800 text-sky-400 hover:border-sky-400/50 transition-colors cursor-pointer">
-                            Open Apparel and Logos Notes &rarr;
-                        </button>
+                <div class="py-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="font-semibold text-white">Eclipse_Studio.ID</h3>
+                        <button type="button" onclick="switchView('apparel')" class="font-mono text-xs text-sky-400 hover:underline cursor-pointer">Notes</button>
                     </div>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-3">
-                        Started Eclipse_Studio.ID on June 21, 2025 and have worked with 13 custom apparel clients so far on custom clothes, hats, t-shirts, and logos, plus Discord bot builds when clients ask for them.
+                    <p class="text-zinc-400 mt-1 leading-relaxed">
+                        Started June 21, 2025; worked with 13 clients on custom clothes, hats, front and back t-shirts, and logos, plus occasional Discord bot builds.
                     </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>13 clients served on custom wear and hats</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Front and back shirt layouts and logos</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>300 DPI exports, transparent PNGs and Canva Pro</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Discord bots and client briefs</span></div>
-                    </div>
                 </div>
 
-                <div class="card-surface rounded-xl p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                        <div>
-                            <h3 class="text-lg font-semibold text-white">Music Producer, Drummer and Sound Designer</h3>
-                            <div class="text-sm text-sky-400">Personal Account franssalim122 &bull; UIC College BSD</div>
-                        </div>
-                        <button type="button" onclick="switchView('music')" class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded bg-zinc-900 border border-zinc-800 text-sky-400 hover:border-sky-400/50 transition-colors cursor-pointer">
-                            Open Full Music Section &rarr;
-                        </button>
+                <div class="py-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="font-semibold text-white">Music &amp; Drums (franssalim122)</h3>
+                        <button type="button" onclick="switchView('music')" class="font-mono text-xs text-sky-400 hover:underline cursor-pointer">Notes</button>
                     </div>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-3">
-                        Publish music, drum clips, and sessions under my personal account franssalim122. Work spans DAW arrangement in Ableton Live and FL Studio, levels, EQ and compression, Foley sounds, XY stereo mic placement, and drum sticking/covers.
+                    <p class="text-zinc-400 mt-1 leading-relaxed">
+                        Tracks, drum covers, sticking clips, and rough audio notes under franssalim122 using Ableton Live, FL Studio, XY stereo mics, and Foley.
                     </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Personal music account: franssalim122</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Ableton Live and FL Studio arrangement/mixing</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Coincident XY stereo mic and Foley sound work</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Drum covers and sticking clips</span></div>
-                    </div>
                 </div>
 
-                <div class="card-surface rounded-xl p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                        <div>
-                            <h3 class="text-lg font-semibold text-white">Server Builder, Bot Maker and Community Admin</h3>
-                            <div class="text-sm text-sky-400">AEGIS Bot &bull; Community Servers</div>
-                        </div>
-                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 self-start sm:self-auto">2024 to Present</span>
+                <div class="py-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="font-semibold text-white">Discord Bots &amp; Servers</h3>
+                        <span class="font-mono text-xs text-zinc-500">2024&ndash;present</span>
                     </div>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-3">
-                        Set up and ran Discord bots, anti raid and moderation tools, YAML and SQLite configs, and community servers.
+                    <p class="text-zinc-400 mt-1 leading-relaxed">
+                        Built and configured Discord bots (including AEGIS Bot in Python with discord.py and SQLite), moderation/anti-raid setups, YAML configs, and community servers.
                     </p>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>AEGIS Bot in Python, discord.py and SQLite</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>YAML configs, RPG/economy/PvP and bots</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Server layout and role moderation</span></div>
-                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Stepping in to call shots when needed</span></div>
-                    </div>
                 </div>
 
-                <div class="card-surface rounded-xl p-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
-                        <div>
-                            <h3 class="text-lg font-semibold text-white">Nursing Student (Diploma 3)</h3>
-                            <div class="text-sm text-sky-400">STIKES Elisabeth Semarang &bull; Elderly Care Goal</div>
-                        </div>
-                        <button type="button" onclick="switchView('biomedik')" class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded bg-zinc-900 border border-zinc-800 text-sky-400 hover:border-sky-400/50 transition-colors cursor-pointer">
-                            Open Biomedicine Section &rarr;
-                        </button>
+                <div class="py-4">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <h3 class="font-semibold text-white">D3 Nursing at STIKES Elisabeth Semarang</h3>
+                        <button type="button" onclick="switchView('biomedik')" class="font-mono text-xs text-sky-400 hover:underline cursor-pointer">Biomedicine</button>
                     </div>
-                    <p class="text-sm text-zinc-400 leading-relaxed">
-                        Studying as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang across nursing classes, biomedicine, biochemistry, psychology, health anthropology, Pancasila, Indonesian, and nursing English while practicing Indonesian, English, and Chinese for work in Taiwan later on.
+                    <p class="text-zinc-400 mt-1 leading-relaxed">
+                        Studying nursing subjects including biomedicine, biochemistry, psychology, health anthropology, Pancasila, Indonesian, and nursing English.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- Projects & Notes -->
-        <section id="projects" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <div>
-                    <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">04 // Portfolio</div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Selected Projects and Creations</h2>
-                </div>
+        <!-- Projects & Study Notes -->
+        <section id="projects" class="max-w-5xl mx-auto px-5 sm:px-8 py-12 border-b border-zinc-900">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                <h2 class="text-xl font-bold text-white">Projects &amp; Notes</h2>
 
-                <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-filter="all" class="filterBtn activeTab px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">All</button>
-                    <button type="button" data-filter="music" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Music Production</button>
-                    <button type="button" data-filter="design" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Design and Media</button>
-                    <button type="button" data-filter="tech" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Systems and Tech</button>
-                    <button type="button" data-filter="academic" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Biomedicine and Research</button>
+                <div class="flex flex-wrap gap-1.5 text-xs font-mono">
+                    <button type="button" data-filter="all" class="filterBtn filterActive px-2.5 py-1 border border-zinc-800 text-zinc-300 cursor-pointer">All</button>
+                    <button type="button" data-filter="music" class="filterBtn px-2.5 py-1 border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer">Music</button>
+                    <button type="button" data-filter="design" class="filterBtn px-2.5 py-1 border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer">Design &amp; Video</button>
+                    <button type="button" data-filter="tech" class="filterBtn px-2.5 py-1 border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer">Bots &amp; Code</button>
+                    <button type="button" data-filter="academic" class="filterBtn px-2.5 py-1 border border-zinc-800 text-zinc-400 hover:text-white cursor-pointer">Nursing Notes</button>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <article data-category="music" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <article data-category="music" class="projectCard box box-link p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
-                            <span>MUSIC PRODUCTION</span>
-                            <span class="text-sky-400">@FRANSSALIM122</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">DAW Arrangement, Mixing and Stereo XY</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                            Personal music projects under franssalim122 using Ableton Live and FL Studio, covering arrangement, gain staging, EQ and compression, mashups, remixes, and XY stereo mic placement.
+                        <div class="font-mono text-[11px] text-zinc-500 mb-1">MUSIC &bull; FRANSSALIM122</div>
+                        <h3 class="font-semibold text-white mb-1.5">DAW Arrangement, Mixing &amp; XY Stereo</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Rough arrangement, gain staging, EQ/compression, mashups, remixes, and coincident XY stereo mic notes in Ableton Live and FL Studio.
                         </p>
                     </div>
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Ableton</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">FL Studio</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Stereo XY</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
-                            <button type="button" onclick="switchView('music')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open Full Section &rarr;</button>
-                            <button type="button" data-project="musicprod" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
-                        </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-zinc-800/80 text-xs font-mono">
+                        <button type="button" onclick="switchView('music')" class="text-sky-400 hover:underline cursor-pointer">Open page</button>
+                        <button type="button" data-project="musicprod" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">More</button>
                     </div>
                 </article>
 
-                <article data-category="music" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="music" class="projectCard box box-link p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
-                            <span>FOLEY and PERCUSSION</span>
-                            <span class="text-sky-400">@FRANSSALIM122</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Foley Artistry and Drums</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                            Shared via personal account franssalim122: Foley sound effects, drum covers and sticking tutorials, and original song ideas.
+                        <div class="font-mono text-[11px] text-zinc-500 mb-1">FOLEY &amp; DRUMS &bull; FRANSSALIM122</div>
+                        <h3 class="font-semibold text-white mb-1.5">Foley, Drums &amp; Songs</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Everyday Foley recordings synced to video, drum covers and sticking practice, and songwriting ideas under franssalim122.
                         </p>
                     </div>
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Foley</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Drums</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Songs</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
-                            <button type="button" onclick="downloadMusicFile('pdf')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Download PDF &darr;</button>
-                            <button type="button" data-project="audio" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
-                        </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-zinc-800/80 text-xs font-mono">
+                        <button type="button" onclick="downloadMusicFile('pdf')" class="text-sky-400 hover:underline cursor-pointer">Download PDF</button>
+                        <button type="button" data-project="audio" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">More</button>
                     </div>
                 </article>
 
-                <article data-category="design" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="design" class="projectCard box box-link p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
-                            <span>ECLIPSE_STUDIO.ID</span>
-                            <span class="text-sky-400">13 CLIENTS</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Custom T-Shirts, Clothes, Hats and Logos</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                            Apparel and branding shop started June 21, 2025 with 13 clients so far, making custom clothes, hats, front and back t-shirts, and logos.
+                        <div class="font-mono text-[11px] text-zinc-500 mb-1">ECLIPSE_STUDIO.ID &bull; 13 CLIENTS</div>
+                        <h3 class="font-semibold text-white mb-1.5">Clothes, Hats, T-Shirts &amp; Logos</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Custom clothes, hats, front and back shirts, and logos made since June 21, 2025, alongside painting.
                         </p>
                     </div>
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Clothes &amp; Hats</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Logos</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Canva Pro</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
-                            <button type="button" onclick="switchView('apparel')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open Full Section &rarr;</button>
-                            <button type="button" data-project="tshirt" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
-                        </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-zinc-800/80 text-xs font-mono">
+                        <button type="button" onclick="switchView('apparel')" class="text-sky-400 hover:underline cursor-pointer">Open page</button>
+                        <button type="button" data-project="tshirt" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">More</button>
                     </div>
                 </article>
 
-                <article data-category="tech" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="design" class="projectCard box box-link p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
-                            <span>AEGIS BOT and SERVERS</span>
-                            <span class="text-sky-400">SECURITY and SMP</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">AEGIS Bot and Community Servers</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                            Moderation, anti raid, anti nuke, and ticket bot work on AEGIS Bot alongside community servers and server infrastructure.
+                        <div class="font-mono text-[11px] text-zinc-500 mb-1">ADS &amp; VIDEO</div>
+                        <h3 class="font-semibold text-white mb-1.5">Daily Video Edits &amp; Business Ads</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Promotional graphics, daily company video cuts, and Instagram posts for family businesses.
                         </p>
                     </div>
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Python</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">discord.py</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">SQLite</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
-                            <button type="button" data-project="servers" class="modalTrigger text-xs font-mono text-sky-400 hover:underline cursor-pointer">Details &rarr;</button>
-                            <span class="text-[11px] font-mono text-zinc-500">2024–Present</span>
-                        </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-zinc-800/80 text-xs font-mono">
+                        <button type="button" onclick="switchView('ads')" class="text-sky-400 hover:underline cursor-pointer">Open page</button>
+                        <button type="button" data-project="ads" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">More</button>
                     </div>
                 </article>
 
-                <article data-category="tech" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="tech" class="projectCard box box-link p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
-                            <span>PROGRAMMING and ML</span>
-                            <span class="text-sky-400">ANALYTICS and AI</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Student Analytics, ML Experiments and AI Chat</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                            Python, Pandas, and Matplotlib student data work, p5.js and ml5.js sketches like sentiment picks, SketchRNN, and object detection, plus an AI character chat web app.
+                        <div class="font-mono text-[11px] text-zinc-500 mb-1">PYTHON &bull; DISCORD.PY &bull; SQLITE</div>
+                        <h3 class="font-semibold text-white mb-1.5">AEGIS Bot &amp; Community Servers</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Moderation, anti-raid, anti-nuke, ticket systems, and server configuration.
                         </p>
                     </div>
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Python</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">JS</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">p5.js/ml5.js</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
-                            <button type="button" data-project="aiweb" class="modalTrigger text-xs font-mono text-sky-400 hover:underline cursor-pointer">Details &rarr;</button>
-                            <span class="text-[11px] font-mono text-zinc-500">Prototypes</span>
-                        </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-zinc-800/80 text-xs font-mono">
+                        <button type="button" data-project="servers" class="modalTrigger text-sky-400 hover:underline cursor-pointer">More</button>
+                        <span class="text-zinc-500">2024&ndash;present</span>
                     </div>
                 </article>
 
-                <article data-category="design" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="tech" class="projectCard box box-link p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
-                            <span>ADVERTISING and VIDEO</span>
-                            <span class="text-sky-400">INSTAGRAM REELS</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Business Ads and Daily Video Editing</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                            Made ads, edited company videos daily, and posted promotional clips on Instagram for family businesses.
+                        <div class="font-mono text-[11px] text-zinc-500 mb-1">PYTHON &bull; JS &bull; P5/ML5</div>
+                        <h3 class="font-semibold text-white mb-1.5">Data Plots, ML Sketches &amp; Chat App</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Student charts with Pandas/Matplotlib, p5.js and ml5.js experiments, and a character chat web page.
                         </p>
                     </div>
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Ads</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Daily Edits</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Reels</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
-                            <button type="button" onclick="switchView('ads')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open Full Section &rarr;</button>
-                            <button type="button" data-project="ads" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
-                        </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-zinc-800/80 text-xs font-mono">
+                        <button type="button" data-project="aiweb" class="modalTrigger text-sky-400 hover:underline cursor-pointer">More</button>
+                        <span class="text-zinc-500">Experiments</span>
                     </div>
                 </article>
 
-                <article data-category="academic" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="academic" class="projectCard box box-link p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
-                            <span>BIOMEDICINE and RESEARCH</span>
-                            <span class="text-sky-400">STIKES ELISABETH</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Human Biomedicine Notes (15 Systems)</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                            Study notes as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang covering cells, biochemistry, and all 15 body systems in its own downloadable tab.
+                        <div class="font-mono text-[11px] text-zinc-500 mb-1">STIKES ELISABETH &bull; 15 SYSTEMS</div>
+                        <h3 class="font-semibold text-white mb-1.5">Human Biomedicine Study Notes</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Notes on cells, biochemistry, and all 15 body systems, with PDF, TXT, and MD downloads.
                         </p>
                     </div>
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">D3 Nursing</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">15 Systems</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">PDF/TXT/MD</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
-                            <button type="button" onclick="switchView('biomedik')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open and Download &rarr;</button>
-                            <button type="button" data-project="academic" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
-                        </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-zinc-800/80 text-xs font-mono">
+                        <button type="button" onclick="switchView('biomedik')" class="text-sky-400 hover:underline cursor-pointer">Open &amp; download</button>
+                        <button type="button" data-project="academic" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">More</button>
                     </div>
                 </article>
 
-                <article data-category="academic" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="academic" class="projectCard box box-link p-5 flex flex-col justify-between">
                     <div>
-                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
-                            <span>PSYCHOLOGY and NURSING</span>
-                            <span class="text-sky-400">STIKES ELISABETH</span>
-                        </div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Complete Summary of Psychology</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                            Comprehensive 12-chapter psychology summary integrated with holistic nursing care, including glossary and references.
+                        <div class="font-mono text-[11px] text-zinc-500 mb-1">STIKES ELISABETH &bull; 12 CHAPTERS</div>
+                        <h3 class="font-semibold text-white mb-1.5">Complete Summary of Psychology</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Twelve chapters connecting psychology with nursing care, glossary, and references.
                         </p>
                     </div>
-                    <div>
-                        <div class="flex flex-wrap gap-1.5 mb-4">
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">12 Chapters</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Holistic Care</span>
-                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">PDF/TXT/MD</span>
-                        </div>
-                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
-                            <button type="button" onclick="switchView('psychology')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open and Download &rarr;</button>
-                            <button type="button" data-project="psychology" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
-                        </div>
+                    <div class="flex items-center justify-between pt-2.5 border-t border-zinc-800/80 text-xs font-mono">
+                        <button type="button" onclick="switchView('psychology')" class="text-sky-400 hover:underline cursor-pointer">Open &amp; download</button>
+                        <button type="button" data-project="psychology" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">More</button>
                     </div>
                 </article>
             </div>
         </section>
 
-        <!-- Skills & Tools -->
-        <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
-            <div class="mb-10">
-                <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">05 // Capabilities</div>
-                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Skills, Hobbies and Tools</h2>
-            </div>
+        <!-- Skills & Hobbies -->
+        <section id="skills" class="max-w-5xl mx-auto px-5 sm:px-8 py-12 border-b border-zinc-900">
+            <h2 class="text-xl font-bold text-white mb-5">Skills &amp; Hobbies</h2>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-                <div class="card-surface rounded-xl p-5">
-                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Music &amp; Drums</h3>
-                    <ul class="space-y-2 text-xs text-zinc-300">
-                        <li>Account: franssalim122</li>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-xs text-zinc-300">
+                <div>
+                    <h3 class="font-mono text-zinc-400 mb-2">MUSIC &amp; AUDIO</h3>
+                    <ul class="space-y-1.5">
+                        <li>Personal account: franssalim122</li>
+                        <li>Drums, sticking, covers &amp; songwriting</li>
                         <li>Ableton Live &amp; FL Studio</li>
-                        <li>Drums, covers &amp; sticking</li>
-                        <li>Songwriting &amp; Foley</li>
-                        <li>Stereo XY mic placement</li>
+                        <li>XY stereo mics &amp; Foley</li>
                     </ul>
                 </div>
 
-                <div class="card-surface rounded-xl p-5">
-                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Apparel &amp; Visuals</h3>
-                    <ul class="space-y-2 text-xs text-zinc-300">
+                <div>
+                    <h3 class="font-mono text-zinc-400 mb-2">APPAREL &amp; VISUALS</h3>
+                    <ul class="space-y-1.5">
                         <li>Eclipse_Studio.ID (13 clients)</li>
-                        <li>Clothes, hats &amp; t-shirts</li>
-                        <li>Logo &amp; graphic design</li>
+                        <li>Clothes, hats, t-shirts &amp; logos</li>
                         <li>Canva Pro &amp; painting</li>
-                        <li>Daily video edits &amp; ads</li>
+                        <li>Ads &amp; daily company video edits</li>
                     </ul>
                 </div>
 
-                <div class="card-surface rounded-xl p-5">
-                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Code &amp; Bots</h3>
-                    <ul class="space-y-2 text-xs text-zinc-300">
-                        <li>Python, Java, HTML/CSS, JS</li>
-                        <li>AEGIS Bot &amp; discord.py</li>
-                        <li>SQLite &amp; YAML configs</li>
-                        <li>Pandas, Matplotlib, p5/ml5</li>
+                <div>
+                    <h3 class="font-mono text-zinc-400 mb-2">CODE &amp; BOTS</h3>
+                    <ul class="space-y-1.5">
+                        <li>Python, Java, HTML/CSS, JavaScript</li>
+                        <li>AEGIS Bot, discord.py, SQLite, YAML</li>
+                        <li>Pandas, Matplotlib, p5.js, ml5.js</li>
                         <li>VS Code &amp; IDLE</li>
                     </ul>
                 </div>
 
-                <div class="card-surface rounded-xl p-5">
-                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Nursing &amp; Languages</h3>
-                    <ul class="space-y-2 text-xs text-zinc-300">
-                        <li>D3 Nursing (STIKES Elisabeth)</li>
-                        <li>Biomedicine &amp; Psychology</li>
-                        <li>Taiwan elderly care goal</li>
+                <div>
+                    <h3 class="font-mono text-zinc-400 mb-2">NURSING &amp; LANGUAGES</h3>
+                    <ul class="space-y-1.5">
+                        <li>D3 Nursing (STIKES Elisabeth Semarang)</li>
+                        <li>Biomedicine &amp; psychology notes</li>
+                        <li>Elderly care in Taiwan goal</li>
                         <li>Indonesian, English, Chinese</li>
-                        <li>Leadership &amp; listening</li>
                     </ul>
                 </div>
 
-                <div class="card-surface rounded-xl p-5">
-                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Hobbies</h3>
-                    <ul class="space-y-2 text-xs text-zinc-300">
-                        <li>Swimming &amp; adventuring</li>
-                        <li>Video games &amp; chess</li>
-                        <li>Novels, comics &amp; movies</li>
-                        <li>Painting &amp; eating out</li>
-                        <li>Making &amp; listening to music</li>
-                    </ul>
+                <div class="sm:col-span-2">
+                    <h3 class="font-mono text-zinc-400 mb-2">HOBBIES</h3>
+                    <p class="text-zinc-300 leading-relaxed">
+                        Playing drums, swimming, adventuring, video games, programming, eating, reading novels and comics, painting, watching movies, making and listening to music, chess, and designing clothes and hats.
+                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- Contact -->
-        <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-            <div class="card-surface rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+        <!-- Discord Contact -->
+        <section id="contact" class="max-w-5xl mx-auto px-5 sm:px-8 py-12">
+            <div class="box p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div class="max-w-xl">
-                    <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">06 // Contact</div>
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
-                        Want to collaborate, order custom wear, or talk music, bots, or nursing notes?
-                    </h2>
+                    <h2 class="text-xl font-bold text-white mb-2">Discord</h2>
                     <p class="text-sm text-zinc-400 leading-relaxed">
-                        Reach out for <span class="text-zinc-200 font-medium">Eclipse_Studio.ID</span> custom clothes, hats, or logos, <span class="text-zinc-200 font-medium">franssalim122</span> music and drum work, Discord bot and server setups, or study notes.
+                        Join the Discord server for <span class="text-zinc-200">Eclipse_Studio.ID</span> custom clothes, hats, or logos, <span class="text-zinc-200">franssalim122</span> music and drums, bots and servers, or study notes.
                     </p>
                 </div>
 
-                <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
-                    <a href="https://discord.gg/95ACNd3aQA" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-sm text-center hover:bg-sky-300 transition-colors">
-                        Join Discord Server
-                    </a>
-                </div>
+                <a href="https://discord.gg/95ACNd3aQA" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-sky-400 text-zinc-950 font-semibold text-xs text-center hover:bg-sky-300 shrink-0">
+                    Open Discord Server
+                </a>
             </div>
         </section>
     </main>
 
     <!-- VIEW 2: MUSIC & AUDIO -->
-    <section id="viewMusic" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+    <section id="viewMusic" class="pageView max-w-4xl mx-auto px-5 sm:px-8 py-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button type="button" onclick="switchView('portfolio')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">
                 &larr; Back to Portfolio
             </button>
-            <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadMusicFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
-                    Download PDF &darr;
-                </button>
-                <button type="button" onclick="downloadMusicFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download TXT &darr;
-                </button>
-                <button type="button" onclick="downloadMusicFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download MD &darr;
-                </button>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <button type="button" onclick="downloadMusicFile('pdf')" class="px-3 py-1.5 bg-sky-400 text-zinc-950 font-semibold hover:bg-sky-300 cursor-pointer">PDF</button>
+                <button type="button" onclick="downloadMusicFile('txt')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">TXT</button>
+                <button type="button" onclick="downloadMusicFile('md')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">MD</button>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-8">
-            <div class="border-b border-zinc-800 pb-6">
-                <div class="font-mono text-xs text-sky-400 mb-2">PERSONAL ACCOUNT: FRANSSALIM122 &bull; UIC COLLEGE BSD</div>
-                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
-                    franssalim122: rough music and drum notes
-                </h1>
-                <p class="text-sm text-zinc-400 leading-relaxed">
-                    Just rough notes from how I actually mess around with tracks, drums, microphones, and sound under my personal account <span class="font-mono text-xs text-zinc-200">franssalim122</span>. Not a textbook.
+        <article class="box p-6 sm:p-8 space-y-6">
+            <div class="border-b border-zinc-800 pb-4">
+                <div class="font-mono text-xs text-zinc-500 mb-1">FRANSSALIM122 &bull; UIC COLLEGE BSD</div>
+                <h1 class="text-2xl font-bold text-white">Rough Music and Drum Notes</h1>
+                <p class="text-sm text-zinc-400 mt-1">
+                    Notes from how I work on tracks, drums, mics, and sound under <span class="font-mono text-xs text-zinc-200">franssalim122</span>.
                 </p>
             </div>
 
-            <div class="space-y-6 text-sm text-zinc-300 leading-relaxed">
-                <section>
-                    <h2 class="text-lg font-semibold text-white mb-2">DAWs and arranging</h2>
-                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
-                        <li>Switch between Ableton Live and FL Studio depending on mood; FL is fast for drums and piano roll ideas, while Ableton is handy for warping audio and moving loops.</li>
-                        <li>Usually start with a messy drum loop or short idea, let it loop way too long, then chop it into parts so it does not get repetitive.</li>
-                        <li>Check transients early when warping or time-stretching instead of trying to rescue a whole take later.</li>
-                        <li>Sometimes chasing Janji or Major Lazer energy, sometimes just random.</li>
+            <div class="space-y-5 text-sm text-zinc-300 leading-relaxed">
+                <div>
+                    <h2 class="font-semibold text-white mb-1.5">DAWs and arranging</h2>
+                    <ul class="list-disc pl-5 space-y-1 text-zinc-400">
+                        <li>Use Ableton Live or FL Studio depending on mood; FL is quick for drums and piano roll, Ableton for warping and loops.</li>
+                        <li>Start with a short drum loop or idea, let it run, then split it into sections so it does not drag.</li>
+                        <li>Check transients early when warping or time-stretching.</li>
                     </ul>
-                </section>
+                </div>
 
-                <section>
-                    <h2 class="text-lg font-semibold text-white mb-2">Levels, EQ and compression</h2>
-                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
-                        <li>Keep channels from clipping before the master, leaving headroom around -12 to -6 dBFS before plugins.</li>
-                        <li>Use EQ to cut unnecessary low rumble and carve space between kick and bass; subtle cuts usually sound cleaner than heavy boosts.</li>
-                        <li>Use compression to steady dynamics without flattening punch, backing off if it pumps awkwardly.</li>
+                <div>
+                    <h2 class="font-semibold text-white mb-1.5">Levels, EQ and compression</h2>
+                    <ul class="list-disc pl-5 space-y-1 text-zinc-400">
+                        <li>Leave headroom around -12 to -6 dBFS on tracks before plugins.</li>
+                        <li>Cut low rumble and make room between kick and bass with EQ.</li>
+                        <li>Keep compression light enough that punch stays intact.</li>
                     </ul>
-                </section>
+                </div>
 
-                <section>
-                    <h2 class="text-lg font-semibold text-white mb-2">Mics, XY and drums</h2>
-                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
-                        <li>XY stereo uses two matched cardioid mics close together (capsules near each other) angled around 90 to 135 degrees so timing stays tight and mono folds down cleanly without hollow phasing.</li>
-                        <li>Cardioid patterns reduce some rear room pickup, while getting closer adds proximity low end.</li>
-                        <li>Practice drums, sticking, and covers to share under <span class="font-mono text-xs text-zinc-200">franssalim122</span>.</li>
+                <div>
+                    <h2 class="font-semibold text-white mb-1.5">XY mics, drums, Foley and room</h2>
+                    <ul class="list-disc pl-5 space-y-1 text-zinc-400">
+                        <li>XY stereo pairs two matched cardioid mics close together at around 90 to 135 degrees so phase stays tight in mono.</li>
+                        <li>Practice drums, sticking, and covers for franssalim122.</li>
+                        <li>Record everyday Foley sounds and line them up with picture.</li>
+                        <li>Use send effects for reverb/delay, check peaks/LUFS, and compare headphones with speakers.</li>
                     </ul>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-semibold text-white mb-2">Foley, loudness and AI</h2>
-                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
-                        <li>Record real Foley sounds (footsteps, clothes, tapping, everyday objects) and line them up with picture using pitch and layering.</li>
-                        <li>Check peaks and LUFS so tracks sit at a sensible loudness without being crushed flat.</li>
-                        <li>AI is fine for brainstorming, stems, or workflow experiments, but creative choices and taste stay mine.</li>
-                    </ul>
-                </section>
-
-                <section>
-                    <h2 class="text-lg font-semibold text-white mb-2">Busses, sends and room</h2>
-                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
-                        <li>Group drums or synths on a bus to balance and glue them together.</li>
-                        <li>Put reverb and delay on sends so dry sounds stay clear, and use light kick-to-bass sidechaining when low end needs room.</li>
-                        <li>Treat early reflections in the room, keep listening near ear level, and double-check mixes on both headphones and speakers.</li>
-                    </ul>
-                </section>
+                </div>
             </div>
         </article>
     </section>
 
     <!-- VIEW 3: BIOMEDICINE -->
-    <section id="viewBiomedik" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+    <section id="viewBiomedik" class="pageView max-w-4xl mx-auto px-5 sm:px-8 py-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button type="button" onclick="switchView('portfolio')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">
                 &larr; Back to Portfolio
             </button>
-            <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadBiomedikFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
-                    Download PDF &darr;
-                </button>
-                <button type="button" onclick="downloadBiomedikFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download TXT &darr;
-                </button>
-                <button type="button" onclick="downloadBiomedikFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download MD &darr;
-                </button>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <button type="button" onclick="downloadBiomedikFile('pdf')" class="px-3 py-1.5 bg-sky-400 text-zinc-950 font-semibold hover:bg-sky-300 cursor-pointer">PDF</button>
+                <button type="button" onclick="downloadBiomedikFile('txt')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">TXT</button>
+                <button type="button" onclick="downloadBiomedikFile('md')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">MD</button>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
-            <div class="border-b border-zinc-800 pb-6">
-                <div class="font-mono text-xs text-sky-400 mb-2">NURSING (DIPLOMA 3) &bull; STIKES ELISABETH SEMARANG &bull; NIM 202621009</div>
-                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
-                    Human Biomedicine Study Notes (15 Systems)
-                </h1>
-                <p class="text-sm text-zinc-400 leading-relaxed">
-                    Prepared by <span class="text-zinc-200 font-medium">Francesco Emanuel Ezekiel Benaiah Salim</span> as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang (Nov 2026).
+        <article class="box p-6 sm:p-8 space-y-5">
+            <div class="border-b border-zinc-800 pb-4">
+                <div class="font-mono text-xs text-zinc-500 mb-1">D3 NURSING &bull; STIKES ELISABETH SEMARANG &bull; NIM 202621009</div>
+                <h1 class="text-2xl font-bold text-white">Human Biomedicine Notes (15 Systems)</h1>
+                <p class="text-sm text-zinc-400 mt-1">
+                    Compiled by Francesco Emanuel Ezekiel Benaiah Salim (Nov 2026).
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-zinc-300">
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">01.</span> Cells &amp; biochemistry: homeostasis, planes/directions, organelles, tissues, metabolism, fluids/electrolytes.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">02.</span> Integumentary: epidermis, dermis, hypodermis, glands, hair, nails, thermoregulation, vitamin D.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">03.</span> Skeletal: 206 bones, axial vs. appendicular, bone cells, calcium regulation.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">04.</span> Muscular: skeletal, smooth, cardiac muscle, sarcomeres, excitation-contraction, fatigue/DOMS.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">05.</span> Joints: fibrous, cartilaginous, and synovial joints.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">06.</span> Nervous: neurons, glia, brain/spinal cord, cranial/spinal nerves, autonomic nervous system.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">07.</span> Special senses: vision, hearing/vestibular balance, smell, taste, somatosensation.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">08.</span> Endocrine: feedback loops, pituitary, thyroid/parathyroid, adrenals, pancreas, pineal, thymus, gonads.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">09.</span> Cardiovascular: heart chambers/valves, conduction, CO = HR &times; SV, vessels and circulation.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">10.</span> Hematologic: plasma, formed elements, hemostasis/clotting, ABO and Rh blood groups.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">11.</span> Lymphatic &amp; immune: lymphoid organs, innate vs. adaptive immunity.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">12.</span> Respiratory: airways, alveoli, ventilation/surfactant, gas exchange/transport, respiratory control.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">13.</span> Digestive: GI tract and accessory organs, digestion and absorption.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">14.</span> Urinary: kidneys/nephrons, filtration/reabsorption/secretion, RAAS, EPO, calcitriol.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80 md:col-span-2"><span class="font-mono text-sky-400">15.</span> Reproductive: male and female anatomy, gametogenesis, hormonal cycles, mammary glands.</div>
-            </div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-300">
+                <li>Cells &amp; biochemistry: homeostasis, planes/directions, organelles, tissues, metabolism, fluids/electrolytes.</li>
+                <li>Integumentary: epidermis, dermis, hypodermis, glands, hair, nails, thermoregulation, vitamin D.</li>
+                <li>Skeletal: 206 bones, axial vs. appendicular, bone cells, calcium regulation.</li>
+                <li>Muscular: skeletal, smooth, cardiac muscle, sarcomeres, excitation-contraction, fatigue/DOMS.</li>
+                <li>Joints: fibrous, cartilaginous, and synovial joints.</li>
+                <li>Nervous: neurons, glia, brain/spinal cord, cranial/spinal nerves, autonomic nervous system.</li>
+                <li>Special senses: vision, hearing/vestibular balance, smell, taste, somatosensation.</li>
+                <li>Endocrine: feedback loops, pituitary, thyroid/parathyroid, adrenals, pancreas, pineal, thymus, gonads.</li>
+                <li>Cardiovascular: heart chambers/valves, conduction, CO = HR &times; SV, vessels and circulation.</li>
+                <li>Hematologic: plasma, formed elements, hemostasis/clotting, ABO and Rh blood groups.</li>
+                <li>Lymphatic &amp; immune: lymphoid organs, innate vs. adaptive immunity.</li>
+                <li>Respiratory: airways, alveoli, ventilation/surfactant, gas exchange/transport, respiratory control.</li>
+                <li>Digestive: GI tract and accessory organs, digestion and absorption.</li>
+                <li>Urinary: kidneys/nephrons, filtration/reabsorption/secretion, RAAS, EPO, calcitriol.</li>
+                <li>Reproductive: male and female anatomy, gametogenesis, hormonal cycles, mammary glands.</li>
+            </ol>
         </article>
     </section>
 
     <!-- VIEW 4: PSYCHOLOGY -->
-    <section id="viewPsychology" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+    <section id="viewPsychology" class="pageView max-w-4xl mx-auto px-5 sm:px-8 py-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button type="button" onclick="switchView('portfolio')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">
                 &larr; Back to Portfolio
             </button>
-            <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadPsychologyFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
-                    Download PDF &darr;
-                </button>
-                <button type="button" onclick="downloadPsychologyFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download TXT &darr;
-                </button>
-                <button type="button" onclick="downloadPsychologyFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download MD &darr;
-                </button>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <button type="button" onclick="downloadPsychologyFile('pdf')" class="px-3 py-1.5 bg-sky-400 text-zinc-950 font-semibold hover:bg-sky-300 cursor-pointer">PDF</button>
+                <button type="button" onclick="downloadPsychologyFile('txt')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">TXT</button>
+                <button type="button" onclick="downloadPsychologyFile('md')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">MD</button>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
-            <div class="border-b border-zinc-800 pb-6">
-                <div class="font-mono text-xs text-sky-400 mb-2">12 CHAPTERS &bull; HOLISTIC NURSING CARE &bull; SEMARANG, DEC 2026</div>
-                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
-                    Complete Summary of Psychology
-                </h1>
-                <p class="text-sm text-zinc-400 leading-relaxed">
-                    Biological, cognitive, developmental, social, and clinical foundations integrated with holistic nursing care, prepared by <span class="text-zinc-200 font-medium">Francesco Emanuel Ezekiel Benaiah Salim</span> (NIM <span class="font-mono text-xs text-zinc-300">202621009</span>).
+        <article class="box p-6 sm:p-8 space-y-5">
+            <div class="border-b border-zinc-800 pb-4">
+                <div class="font-mono text-xs text-zinc-500 mb-1">12 CHAPTERS &bull; STIKES ELISABETH SEMARANG &bull; DEC 2026</div>
+                <h1 class="text-2xl font-bold text-white">Complete Summary of Psychology</h1>
+                <p class="text-sm text-zinc-400 mt-1">
+                    By Francesco Emanuel Ezekiel Benaiah Salim (NIM 202621009).
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-zinc-300">
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 01:</span> Foundational concepts, historical schools, research &amp; ethics, KKNI/UU levels, and clinical observation.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 02:</span> Biopsychology, neuropsychology, neurotransmission, SAM/HPA stress pathways, and endocrine care.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 03:</span> Sensation, perception, attention, consciousness, sleep stages, and ward/ICU care.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 04:</span> Classical conditioning, operant learning, observational learning, and clinical behavior applications.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 05:</span> Memory, thinking, biases, language, intelligence, EQ, and therapeutic communication.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 06:</span> Motivation, emotion, stress appraisal, GAS, coping, resilience, and nursing support.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 07:</span> Lifespan development, Piaget/Vygotsky, Erikson, attachment, Kohlberg, and geriatric care.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 08:</span> Personality, defense mechanisms, Big Five, humanistic/social-cognitive views, and care.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 09:</span> Social psychology, group dynamics, leadership, and SBAR/CUS team communication.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 10:</span> Psychopathology, 4D criteria, diagnostic frameworks, major conditions, and suicide safety.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 11:</span> MSE, psychometric tools, psychotherapies, multidisciplinary care, and a 54-year-old CHF case study.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 12:</span> Conclusion, glossary, and foundational references linking mind-body health and nursing.</div>
-            </div>
+            <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-zinc-300">
+                <li>Foundations, major schools, research ethics, KKNI/UU levels, and clinical observation.</li>
+                <li>Biopsychology, neuropsychology, neurotransmitters, SAM/HPA stress pathways, and care.</li>
+                <li>Sensation, perception, attention, consciousness, sleep stages, and ward/ICU care.</li>
+                <li>Classical conditioning, operant learning, observational learning, and clinical use.</li>
+                <li>Memory, thinking, biases, language, intelligence, EQ, and communication.</li>
+                <li>Motivation, emotion, stress appraisal, GAS, coping, resilience, and nursing support.</li>
+                <li>Lifespan development, Piaget/Vygotsky, Erikson, attachment, Kohlberg, and older adults.</li>
+                <li>Personality, defense mechanisms, Big Five, humanistic/social-cognitive views, and care.</li>
+                <li>Social psychology, group dynamics, leadership, and SBAR/CUS communication.</li>
+                <li>Psychopathology, 4D criteria, diagnostic systems, major disorders, and suicide safety.</li>
+                <li>MSE, psychometric tools, psychotherapies, team care, and a 54-year-old CHF case.</li>
+                <li>Conclusion, glossary, and references.</li>
+            </ol>
         </article>
     </section>
 
     <!-- VIEW 5: ADS & VIDEO -->
-    <section id="viewAds" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+    <section id="viewAds" class="pageView max-w-4xl mx-auto px-5 sm:px-8 py-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button type="button" onclick="switchView('portfolio')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">
                 &larr; Back to Portfolio
             </button>
-            <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadAdsFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
-                    Download PDF &darr;
-                </button>
-                <button type="button" onclick="downloadAdsFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download TXT &darr;
-                </button>
-                <button type="button" onclick="downloadAdsFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download MD &darr;
-                </button>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <button type="button" onclick="downloadAdsFile('pdf')" class="px-3 py-1.5 bg-sky-400 text-zinc-950 font-semibold hover:bg-sky-300 cursor-pointer">PDF</button>
+                <button type="button" onclick="downloadAdsFile('txt')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">TXT</button>
+                <button type="button" onclick="downloadAdsFile('md')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">MD</button>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
-            <div class="border-b border-zinc-800 pb-6">
-                <div class="font-mono text-xs text-sky-400 mb-2">FAMILY BUSINESSES &bull; DAILY VIDEO EDITS &amp; INSTAGRAM</div>
-                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
-                    Ads and Daily Video Editing Notes
-                </h1>
-                <p class="text-sm text-zinc-400 leading-relaxed">
-                    Working notes from helping with ads for family businesses during high school—making promotional visuals, editing company videos every day, and posting updates on Instagram.
+        <article class="box p-6 sm:p-8 space-y-4">
+            <div class="border-b border-zinc-800 pb-4">
+                <div class="font-mono text-xs text-zinc-500 mb-1">FAMILY BUSINESSES &bull; DAILY VIDEO EDITS &amp; INSTAGRAM</div>
+                <h1 class="text-2xl font-bold text-white">Ads &amp; Daily Video Editing Notes</h1>
+                <p class="text-sm text-zinc-400 mt-1">
+                    Notes from making ads, editing company videos daily, and posting on Instagram during high school.
                 </p>
             </div>
 
-            <ul class="list-disc pl-5 space-y-2 text-sm text-zinc-300 leading-relaxed">
-                <li>Keep a clean reusable base project and organized folders for daily company video edits.</li>
-                <li>Do the rough cut first and hook viewers in the first 2 to 3 seconds with one clear message.</li>
-                <li>Cut on movement or pauses, use relevant B-roll, keep text inside safe zones with captions, and check audio and aspect ratio before posting.</li>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-zinc-300">
+                <li>Keep a clean base project and folder structure for daily video edits.</li>
+                <li>Cut the rough assembly first and get to the point in the first few seconds.</li>
+                <li>Use relevant B-roll, keep captions inside safe zones, and check sound and format before posting.</li>
             </ul>
         </article>
     </section>
 
     <!-- VIEW 6: ECLIPSE_STUDIO.ID -->
-    <section id="viewApparel" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+    <section id="viewApparel" class="pageView max-w-4xl mx-auto px-5 sm:px-8 py-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <button type="button" onclick="switchView('portfolio')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">
                 &larr; Back to Portfolio
             </button>
-            <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadApparelFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
-                    Download PDF &darr;
-                </button>
-                <button type="button" onclick="downloadApparelFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download TXT &darr;
-                </button>
-                <button type="button" onclick="downloadApparelFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
-                    Download MD &darr;
-                </button>
+            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                <button type="button" onclick="downloadApparelFile('pdf')" class="px-3 py-1.5 bg-sky-400 text-zinc-950 font-semibold hover:bg-sky-300 cursor-pointer">PDF</button>
+                <button type="button" onclick="downloadApparelFile('txt')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">TXT</button>
+                <button type="button" onclick="downloadApparelFile('md')" class="px-3 py-1.5 border border-zinc-800 text-zinc-200 hover:border-zinc-600 cursor-pointer">MD</button>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
-            <div class="border-b border-zinc-800 pb-6">
-                <div class="font-mono text-xs text-sky-400 mb-2">ECLIPSE_STUDIO.ID &bull; STARTED JUNE 21, 2025 &bull; 13 CLIENTS</div>
-                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
-                    Custom Clothes, Hats, T-Shirts and Logos
-                </h1>
-                <p class="text-sm text-zinc-400 leading-relaxed">
-                    Started <span class="font-mono text-xs text-zinc-200">Eclipse_Studio.ID</span> on June 21, 2025 and have worked with 13 custom apparel clients so far on custom clothes, hats, front and back t-shirts, and logos, plus Discord bot builds when requested.
+        <article class="box p-6 sm:p-8 space-y-4">
+            <div class="border-b border-zinc-800 pb-4">
+                <div class="font-mono text-xs text-zinc-500 mb-1">ECLIPSE_STUDIO.ID &bull; SINCE JUNE 21, 2025 &bull; 13 CLIENTS</div>
+                <h1 class="text-2xl font-bold text-white">Clothes, Hats, T-Shirts &amp; Logos</h1>
+                <p class="text-sm text-zinc-400 mt-1">
+                    Started June 21, 2025 with 13 clients so far for custom clothes, hats, front and back t-shirts, and logos, plus occasional Discord bots.
                 </p>
             </div>
 
-            <ul class="list-disc pl-5 space-y-2 text-sm text-zinc-300 leading-relaxed">
-                <li>Test logo legibility at small sizes and check light/dark contrast.</li>
-                <li>Mind seams, folds, cap curvature, and fabric texture.</li>
-                <li>Confirm brief details upfront, batch revisions, and export ~300 DPI transparent PNGs with clear filenames.</li>
+            <ul class="list-disc pl-5 space-y-1.5 text-sm text-zinc-300">
+                <li>Check logo clarity at small sizes and test both light and dark backgrounds.</li>
+                <li>Account for seams, cap curve, folds, and fabric grain.</li>
+                <li>Confirm scope upfront, group revisions, and export ~300 DPI transparent PNGs with clear names.</li>
             </ul>
         </article>
     </section>
 
     <!-- Project Detail Modal -->
-    <div id="projectModal" class="modalBackdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-xs items-center justify-center p-4">
-        <div class="card-surface rounded-2xl max-w-lg w-full p-6 sm:p-7 space-y-4">
+    <div id="projectModal" class="modalBackdrop fixed inset-0 z-50 bg-black/75 items-center justify-center p-4">
+        <div class="box max-w-md w-full p-6 space-y-4">
             <div class="flex items-start justify-between gap-4">
                 <div>
-                    <div id="modalTag" class="font-mono text-xs text-sky-400 mb-1"></div>
-                    <h3 id="modalTitle" class="text-xl font-bold text-white"></h3>
+                    <div id="modalTag" class="font-mono text-[11px] text-zinc-500 mb-1"></div>
+                    <h3 id="modalTitle" class="text-lg font-bold text-white"></h3>
                 </div>
-                <button type="button" onclick="closeModal()" aria-label="Close modal" class="text-zinc-400 hover:text-white text-sm font-mono px-2 py-1 rounded bg-zinc-900 border border-zinc-800 cursor-pointer">
+                <button type="button" onclick="closeModal()" aria-label="Close modal" class="text-zinc-400 hover:text-white text-xs font-mono px-2 py-1 border border-zinc-800 cursor-pointer">
                     ESC
                 </button>
             </div>
             <p id="modalBody" class="text-sm text-zinc-300 leading-relaxed"></p>
-            <div class="pt-2 flex justify-end">
-                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+            <div class="pt-1 flex justify-end">
+                <button type="button" onclick="closeModal()" class="px-4 py-1.5 bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 cursor-pointer">
                     Close
                 </button>
             </div>
@@ -938,16 +654,16 @@
     </div>
 
     <!-- Footer -->
-    <footer class="border-t border-zinc-900 py-8 px-5 sm:px-8 text-xs text-zinc-500">
-        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="font-mono">&copy; <span id="yearSpan">2026</span> Francesco Emanuel Ezekiel Benaiah Salim &bull; Eclipse_Studio.ID &bull; franssalim122</div>
+    <footer class="border-t border-zinc-900 py-6 px-5 sm:px-8 text-xs text-zinc-500">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-mono">&copy; <span id="yearSpan">2026</span> Francesco Emanuel Ezekiel Benaiah Salim</div>
             <div class="flex flex-wrap items-center gap-4">
-                <button type="button" onclick="switchView('portfolio')" class="hover:text-zinc-300 transition-colors cursor-pointer">Portfolio</button>
-                <button type="button" onclick="switchView('music')" class="hover:text-zinc-300 transition-colors cursor-pointer">Music</button>
-                <button type="button" onclick="switchView('biomedik')" class="hover:text-zinc-300 transition-colors cursor-pointer">Biomedicine</button>
-                <button type="button" onclick="switchView('psychology')" class="hover:text-zinc-300 transition-colors cursor-pointer">Psychology</button>
-                <button type="button" onclick="switchView('ads')" class="hover:text-zinc-300 transition-colors cursor-pointer">Ads &amp; Video</button>
-                <button type="button" onclick="switchView('apparel')" class="hover:text-zinc-300 transition-colors cursor-pointer">Apparel</button>
+                <button type="button" onclick="switchView('portfolio')" class="hover:text-zinc-300 cursor-pointer">Portfolio</button>
+                <button type="button" onclick="switchView('music')" class="hover:text-zinc-300 cursor-pointer">Music</button>
+                <button type="button" onclick="switchView('biomedik')" class="hover:text-zinc-300 cursor-pointer">Biomedicine</button>
+                <button type="button" onclick="switchView('psychology')" class="hover:text-zinc-300 cursor-pointer">Psychology</button>
+                <button type="button" onclick="switchView('ads')" class="hover:text-zinc-300 cursor-pointer">Ads &amp; Video</button>
+                <button type="button" onclick="switchView('apparel')" class="hover:text-zinc-300 cursor-pointer">Eclipse_Studio.ID</button>
             </div>
         </div>
     </footer>
@@ -1000,44 +716,44 @@
 
             const projectDetails = {
                 musicprod: {
-                    tag: 'MUSIC PRODUCTION // PERSONAL ACCOUNT: FRANSSALIM122',
-                    title: 'DAW Arrangement, Mixing and Stereo XY',
-                    body: 'All music and audio work uses my personal account franssalim122. Built on my Music Production background at UIC College BSD using Ableton Live and FL Studio, covering arrangement, gain staging, EQ and dynamics, mashups, remixes, and coincident XY stereo microphone placement.'
+                    tag: 'MUSIC // FRANSSALIM122',
+                    title: 'DAW Arrangement, Mixing & XY Stereo',
+                    body: 'Music and audio under personal account franssalim122, drawing on UIC College BSD in Ableton Live and FL Studio: arrangement, gain staging, EQ/compression, mashups, remixes, and coincident XY stereo mic placement.'
                 },
                 tshirt: {
-                    tag: 'ECLIPSE_STUDIO.ID // APPAREL, HATS and LOGOS',
-                    title: 'Custom T-Shirts, Clothes, Hats and Logos',
-                    body: 'Started June 21, 2025 with 13 clients served so far. I make custom clothes, hats, front and back t-shirts, and logos using Canva Pro, 300 DPI exports, and transparent PNGs alongside painting.'
+                    tag: 'ECLIPSE_STUDIO.ID',
+                    title: 'Clothes, Hats, T-Shirts & Logos',
+                    body: 'Started June 21, 2025 with 13 clients so far for custom clothes, hats, front and back t-shirts, and logos, using Canva Pro, ~300 DPI exports, and transparent PNGs, plus painting.'
                 },
                 ads: {
-                    tag: 'ADVERTISING and VIDEO // BUSINESS MEDIA',
-                    title: 'Business Ads and Daily Video Editing',
-                    body: 'Helped with ads for family businesses in high school, putting together promotional visuals, editing company videos every day, and posting updates on Instagram.'
+                    tag: 'ADS & VIDEO',
+                    title: 'Daily Video Edits & Business Ads',
+                    body: 'Helped with ads for family businesses during high school—making promotional graphics, editing company videos every day, and posting on Instagram.'
                 },
                 servers: {
-                    tag: 'SYSTEMS and COMMUNITY // BOTS and SERVERS',
-                    title: 'AEGIS Bot and Community Servers',
-                    body: 'Worked on AEGIS Bot (moderation, anti raid, anti nuke, ticket flows in Python, Discord.py, and SQLite) as well as community servers and server configuration.'
+                    tag: 'BOTS & SERVERS',
+                    title: 'AEGIS Bot & Community Servers',
+                    body: 'Built and configured Discord bots (including AEGIS Bot in Python with discord.py and SQLite), moderation/anti-raid/anti-nuke/ticket flows, YAML configs, and community servers.'
                 },
                 audio: {
-                    tag: 'FOLEY, DRUMS and SONGWRITING // FRANSSALIM122',
-                    title: 'Foley Artistry and Drums',
-                    body: 'Shared under personal account franssalim122: Foley sound effects, drum covers and sticking tutorials, and songwriting.'
+                    tag: 'FOLEY, DRUMS & SONGS // FRANSSALIM122',
+                    title: 'Foley, Drums & Songs',
+                    body: 'Shared under franssalim122: everyday Foley sounds lined up with video, drum covers and sticking practice, and songwriting.'
                 },
                 aiweb: {
-                    tag: 'PROGRAMMING, ANALYTICS and ML // PROTOTYPES',
-                    title: 'Student Analytics, ML Experiments and AI Chat',
-                    body: 'Coding in Python, Java, HTML/CSS, and JavaScript in VS Code and IDLE, including student data charts with Pandas and Matplotlib, p5.js and ml5.js sketches, and an AI character chat web app.'
+                    tag: 'CODE & EXPERIMENTS',
+                    title: 'Data Plots, ML Sketches & Chat App',
+                    body: 'Python, Java, HTML/CSS, and JavaScript in VS Code and IDLE, including student charts with Pandas and Matplotlib, p5.js and ml5.js sketches, and a character chat web app.'
                 },
                 academic: {
-                    tag: 'BIOMEDICINE STUDY NOTES // STIKES ELISABETH',
-                    title: 'Human Biomedicine Study Notes (15 Systems)',
-                    body: 'My study notes as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang covering cells, biochemistry, and all 15 body systems. Open the Human Biomedicine tab to read or download the notes.'
+                    tag: 'STIKES ELISABETH SEMARANG',
+                    title: 'Human Biomedicine Notes (15 Systems)',
+                    body: 'Diploma 3 Nursing study notes covering cells, biochemistry, and all 15 body systems. Open the Biomedicine tab to read or download.'
                 },
                 psychology: {
-                    tag: 'PSYCHOLOGY STUDY NOTES // STIKES ELISABETH',
+                    tag: 'STIKES ELISABETH SEMARANG',
                     title: 'Complete Summary of Psychology',
-                    body: 'Comprehensive 12-chapter psychology summary integrated with holistic nursing care, including glossary and references. Open the Psychology Notes tab to read or download the notes.'
+                    body: 'Twelve-chapter psychology summary connected with nursing care, glossary, and references. Open the Psychology tab to read or download.'
                 }
             };
 
@@ -1054,8 +770,8 @@
 
             filterBtns.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => b.classList.remove('activeTab'));
-                    btn.classList.add('activeTab');
+                    filterBtns.forEach(b => b.classList.remove('filterActive'));
+                    btn.classList.add('filterActive');
                     const filterVal = btn.getAttribute('data-filter');
                     projectCards.forEach(card => {
                         if (filterVal === 'all' || card.getAttribute('data-category') === filterVal) {
@@ -1240,92 +956,42 @@
                 'franssalim122: rough music and drum notes',
                 'UIC College BSD',
                 '',
-                'just rough notes from how i actually mess around with tracks and drums. not a textbook.',
+                'Notes from working on tracks, drums, mics, and sound under franssalim122.',
                 '',
-                'daws and arranging',
-                '- i switch between ableton and fl studio depending on mood. fl is fast for drums and piano roll ideas, ableton is handy when warping audio or moving loops around.',
-                '- usually start with a messy drum loop or a short idea, let it loop way too long, then chop it into parts so it doesn\'t get repetitive.',
-                '- warping/time stretch gets annoying when vocals or timing drift, so i check transients early instead of fixing a whole take later.',
-                '- sometimes chasing Janji or Major Lazer energy, sometimes just random.',
+                'DAWs and arranging',
+                '- Use Ableton Live or FL Studio depending on mood; FL is quick for drums and piano roll, Ableton for warping and loops.',
+                '- Start with a short drum loop or idea, let it run, then split it into sections so it does not drag.',
+                '- Check transients early when warping or time-stretching.',
                 '',
-                'levels, eq and compression',
-                '- try not to clip channels before the master. around 12 to 6 dbfs gives enough breathing room before plugins.',
-                '- eq: cut low rumble where it isn\'t needed and carve space between kick and bass so they aren\'t fighting. cutting a little usually sounds cleaner than boosting everything.',
-                '- compression: keep things even without killing the punch. if it pumps weird or flattens drums too much, back off.',
+                'Levels, EQ and compression',
+                '- Leave headroom around -12 to -6 dBFS on tracks before plugins.',
+                '- Cut low rumble and make room between kick and bass with EQ.',
+                '- Keep compression light enough that punch stays intact.',
                 '',
-                'mics, xy and drums',
-                '- xy stereo: two matching cardioid mics close together (capsules near each other) at around 90 to 135 deg. since they\'re almost at the same spot, timing stays tight and mono sounds fine without hollow phasing.',
-                '- cardioid cuts down some room junk from behind, getting closer brings out low end (proximity), sometimes nice, sometimes boomy.',
-                '- drum practice, sticking, covers to post under franssalim122.',
-                '',
-                'foley, loudness and ai',
-                '- foley: recording real things (footsteps, clothes, tapping, random objects) and lining them up with video. pitching/layering helps it sit right.',
-                '- loudness/mastering: check peaks and lufs so it isn\'t way quieter than everything else or crushed flat.',
-                '- ai in music: okay for brainstorming, stems, or messing around with workflow, but taste and choices still have to be mine.',
-                '',
-                'busses, sends and room',
-                '- put drums or synths on a bus when i want to balance or glue them together.',
-                '- reverb/delay on sends so dry sounds stay clear. light sidechain from kick to bass helps low end breathe.',
-                '- room isn\'t treated like a big studio, just cutting early reflections, sitting in a triangle near ear level, and checking on headphones/speakers.',
-                '',
-                'links',
-                '- https://www.ableton.com/en/live-manual/',
-                '- https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/',
-                '- https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/',
-                '- https://www.soundonsound.com/',
-                '- https://www.aes.org/standards/'
+                'XY mics, drums, Foley and room',
+                '- XY stereo pairs two matched cardioid mics close together at around 90 to 135 degrees so phase stays tight in mono.',
+                '- Practice drums, sticking, and covers for franssalim122.',
+                '- Record everyday Foley sounds and line them up with picture.',
+                '- Use send effects for reverb/delay, check peaks/LUFS, and compare headphones with speakers.'
             ].join(NL);
 
             const psychologyDocumentContent = [
-                'Complete Summary of Psychology: Biological, Cognitive, Developmental, Social, and Clinical Foundations',
-                'Comprehensive Refinement Edition & Integration of Holistic Nursing Care',
-                'Prepared by: Francesco Emanuel Ezekiel Benaiah Salim | NIM: 202621009',
-                'Status: Nursing Student (Diploma 3) | Institution: Sekolah Tinggi Ilmu Kesehatan Elisabeth Semarang',
-                'Semarang, December 2026',
+                'Complete Summary of Psychology',
+                'Francesco Emanuel Ezekiel Benaiah Salim | NIM 202621009',
+                'STIKES Elisabeth Semarang | December 2026',
                 '',
-                'PREFACE',
-                'Compiled and refined as an academic reference bridging core psychological theory with holistic nursing care (biopsychosocial-spiritual model) for Diploma III in Nursing students and health learners.',
-                '',
-                'CHAPTER I: FOUNDATIONAL CONCEPTS, HISTORICAL SCHOOLS, RESEARCH METHODS, AND EDUCATIONAL LEVELS',
-                'A. Introduction & Holistic Model: From Greek psyche and logos, psychology empirically studies overt behavior and covert mental processes (perception, attention, thought, memory, emotion, motivation) within neurobiological and sociocultural contexts.',
-                'B. Seven Major Paradigms (since Wundt\'s 1879 Leipzig lab): (1) Structuralism, (2) Functionalism, (3) Psychoanalysis/Psychodynamics, (4) Behaviorism, (5) Humanistic, (6) Cognitive, and (7) Biopsychology & Sociocultural.',
-                'C. Branches: Clinical & Counseling, Health, Developmental, Biopsychology/Neuropsychology, Cognitive, Social, and Industrial & Organizational (I-O).',
-                'D. Research & Ethics: Observation, case study, survey, correlational, and experimental research with informed consent, confidentiality, harm protection, voluntary withdrawal, and debriefing.',
-                'E. Educational Levels & Authority (KKNI Perpres 8/2012 & UU 23/2022): D3 (Level 5), S1 (Level 6), S2 (Levels 7-8), and S3 (Level 9).',
-                'F. Clinical Application: Pair physical vital signs at admission with observation of facial expression, tone, anxiety, and family support.',
-                '',
-                'CHAPTER II: BIOPSYCHOLOGY, NEUROPSYCHOLOGY, AND THE BEHAVIORAL ENDOCRINE SYSTEM',
-                'Covers neurons and glia, action potentials and synaptic transmission, brain lobes and limbic/brainstem/cerebellar structures, key neurotransmitters (dopamine, serotonin, norepinephrine, GABA, glutamate, acetylcholine, endorphins), SAM and HPA stress pathways, and clinical care.',
-                '',
-                'CHAPTER III: SENSATION, PERCEPTION, ATTENTION, AND HUMAN CONSCIOUSNESS',
-                'Covers sensation, thresholds/adaptation, Gestalt perception, selective/inattentional attention, circadian rhythms, NREM/REM sleep stages, and ward/ICU sleep & safety care.',
-                '',
-                'CHAPTER IV: LEARNING PROCESSES AND BEHAVIOR FORMATION',
-                'Covers Pavlovian classical conditioning, Skinnerian operant reinforcement and punishment, Bandura observational learning, and clinical applications.',
-                '',
-                'CHAPTER V: MEMORY, THINKING, LANGUAGE, AND INTELLIGENCE',
-                'Covers sensory/working/long-term memory, forgetting, System 1/2 biases, language and aphasia, intelligence and EQ, and clinical communication.',
-                '',
-                'CHAPTER VI: MOTIVATION, EMOTION, AND STRESS MANAGEMENT',
-                'Covers motivation theories and Maslow\'s hierarchy, emotion theories, Lazarus stress appraisal, Selye\'s GAS, coping, resilience, and nursing care.',
-                '',
-                'CHAPTER VII: LIFESPAN DEVELOPMENTAL PSYCHOLOGY',
-                'Covers nature-nurture, Piaget and Vygotsky, Erikson\'s 8 stages, attachment, Kohlberg\'s moral stages, and geriatric nursing care.',
-                '',
-                'CHAPTER VIII: HUMAN PERSONALITY AND DEFENSE MECHANISMS',
-                'Covers Freud\'s structural model and defense mechanisms, Big Five traits, humanistic and social-cognitive views, and clinical care.',
-                '',
-                'CHAPTER IX: SOCIAL PSYCHOLOGY AND GROUP DYNAMICS',
-                'Covers attributions, cognitive dissonance, persuasion, bias, conformity, obedience, bystander effect, group dynamics, leadership, and SBAR/CUS safety.',
-                '',
-                'CHAPTER X: PSYCHOPATHOLOGY AND ABNORMAL PSYCHOLOGY',
-                'Covers 4D criteria, biopsychosocial and diathesis-stress models, DSM-5-TR/ICD-11/PPDGJ-III, neurodevelopmental/psychotic/mood/anxiety/OCD/trauma/personality/somatic conditions, and suicide safety.',
-                '',
-                'CHAPTER XI: PSYCHOLOGICAL ASSESSMENT, PSYCHOTHERAPY, AND CLINICAL COLLABORATION',
-                'Covers MSE, psychometric tests, evidence-based psychotherapies, multidisciplinary collaboration, and a 54-year-old CHF case study.',
-                '',
-                'CHAPTER XII: CONCLUSION, GLOSSARY & REFERENCES',
-                'Integrates mind-body nursing care with key glossary terms and foundational references.'
+                '01. Foundations, major schools, research ethics, KKNI/UU levels, and clinical observation.',
+                '02. Biopsychology, neuropsychology, neurotransmitters, SAM/HPA stress pathways, and care.',
+                '03. Sensation, perception, attention, consciousness, sleep stages, and ward/ICU care.',
+                '04. Classical conditioning, operant learning, observational learning, and clinical use.',
+                '05. Memory, thinking, biases, language, intelligence, EQ, and communication.',
+                '06. Motivation, emotion, stress appraisal, GAS, coping, resilience, and nursing support.',
+                '07. Lifespan development, Piaget/Vygotsky, Erikson, attachment, Kohlberg, and older adults.',
+                '08. Personality, defense mechanisms, Big Five, humanistic/social-cognitive views, and care.',
+                '09. Social psychology, group dynamics, leadership, and SBAR/CUS communication.',
+                '10. Psychopathology, 4D criteria, diagnostic systems, major disorders, and suicide safety.',
+                '11. MSE, psychometric tools, psychotherapies, team care, and a 54-year-old CHF case.',
+                '12. Conclusion, glossary, and references.'
             ].join(NL);
 
             const biomedikDocumentContent = [
@@ -1354,18 +1020,18 @@
                 'Ads and daily video editing notes',
                 'Francesco Salim',
                 '',
-                '- Keep a clean reusable base project and organized folders for daily company video edits.',
-                '- Do the rough cut first and hook viewers in the first 2 to 3 seconds with one clear message.',
-                '- Cut on movement/pauses, use relevant B-roll, keep text inside safe zones with captions, and check audio and aspect ratio before posting.'
+                '- Keep a clean base project and folder structure for daily video edits.',
+                '- Cut the rough assembly first and get to the point in the first few seconds.',
+                '- Use relevant B-roll, keep captions inside safe zones, and check sound and format before posting.'
             ].join(NL);
 
             const apparelDocumentContent = [
-                'Apparel, hats and logos studio notes',
+                'Clothes, hats, t-shirts and logos notes',
                 'Eclipse_Studio.ID (started June 21, 2025 - 13 clients)',
                 '',
-                '- Test logo legibility at small sizes and check light/dark contrast.',
-                '- Mind seams, folds, cap curvature, and fabric texture.',
-                '- Confirm brief details upfront, batch revisions, and export ~300 DPI transparent PNGs with clear filenames.'
+                '- Check logo clarity at small sizes and test both light and dark backgrounds.',
+                '- Account for seams, cap curve, folds, and fabric grain.',
+                '- Confirm scope upfront, group revisions, and export ~300 DPI transparent PNGs with clear names.'
             ].join(NL);
 
             window.downloadMusicFile = function (ext) {
@@ -1394,10 +1060,10 @@
 
             window.downloadApparelFile = function (ext) {
                 if (ext === 'pdf') {
-                    triggerBlobDownload(buildPdfBlob('Apparel, Hats and Logos Studio Notes: Eclipse_Studio.ID', apparelDocumentContent), 'Apparel_Hats_Logos_Notes_Eclipse_Studio.pdf');
+                    triggerBlobDownload(buildPdfBlob('Clothes, Hats, T-Shirts and Logos: Eclipse_Studio.ID', apparelDocumentContent), 'Eclipse_Studio_ID_Notes.pdf');
                     return;
                 }
-                triggerBlobDownload(new Blob([apparelDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Apparel_Hats_Logos_Notes_Eclipse_Studio.' + ext);
+                triggerBlobDownload(new Blob([apparelDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Eclipse_Studio_ID_Notes.' + ext);
             };
 
             window.downloadBiomedikFile = function (ext) {
