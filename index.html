@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Francesco Salim — Multidisciplinary Portfolio, Music & Biomedical Hub</title>
+    <title>Francesco Salim: Multidisciplinary Portfolio, Music and Biomedical Hub</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <!-- Google Fonts: Inter and JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -33,43 +33,58 @@
     </script>
     <style>
         body {
+            background-color: #0b0d12,
+            color: #e2e8f0,
+        }
+        body {
             background-color: #0b0d12;
             color: #e2e8f0;
         }
-        .glass-nav {
+        .glassNav {
             background: rgba(11, 13, 18, 0.88);
+            backdropFilter: blur(12px);
             backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
+            WebkitBackdropFilter: blur(12px);
+            webkitBackdropFilter: blur(12px);
+            borderBottom: 1px solid #242b38;
             border-bottom: 1px solid #242b38;
         }
-        .grid-bg {
+        .gridBg {
+            backgroundSize: 40px 40px;
             background-size: 40px 40px;
-            background-image: 
+            backgroundImage:
+                linear-gradient(to right, rgba(36, 43, 56, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(36, 43, 56, 0.25) 1px, transparent 1px);
+            background-image:
                 linear-gradient(to right, rgba(36, 43, 56, 0.25) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(36, 43, 56, 0.25) 1px, transparent 1px);
         }
-        .card-border {
+        .cardBorder {
             border: 1px solid #242b38;
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
         }
-        .card-border:hover {
+        .cardBorder:hover {
+            borderColor: #38bdf8;
             border-color: #38bdf8;
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px -15px rgba(56, 189, 248, 0.15);
+            boxShadow: 0 10px 30px 15px rgba(56, 189, 248, 0.15);
+            box-shadow: 0 10px 30px 15px rgba(56, 189, 248, 0.15);
         }
-        .card-amber:hover {
+        .cardAmber:hover {
+            borderColor: #f59e0b;
             border-color: #f59e0b;
             transform: translateY(-2px);
         }
-        .card-emerald:hover {
+        .cardEmerald:hover {
+            borderColor: #34d399;
             border-color: #34d399;
             transform: translateY(-2px);
         }
-        .page-view {
+        .pageView {
             display: none;
             animation: fadeIn 0.25s ease-out;
         }
-        .page-view.active {
+        .pageView.active {
             display: block;
         }
         @keyframes fadeIn {
@@ -81,7 +96,7 @@
 <body class="antialiased selection:bg-cyanAccent/20 selection:text-cyanAccent">
 
     <!-- Unified Navigation Bar with Separate Page Switcher -->
-    <nav class="glass-nav fixed top-0 w-full z-50">
+    <nav class="glassNav fixed top-0 w-full z-50">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <button type="button" onclick="switchView('portfolio')" class="font-mono font-semibold text-white tracking-tight flex items-center gap-2.5 text-sm sm:text-base text-left shrink-0">
                 <span class="w-2.5 h-2.5 rounded-full bg-cyanAccent animate-pulse"></span>
@@ -90,20 +105,20 @@
             
             <!-- Desktop Navigation -->
             <div class="hidden lg:flex items-center gap-1.5 text-xs font-mono">
-                <button type="button" onclick="switchView('portfolio')" id="nav-portfolio" class="nav-tab px-3 py-2 rounded-lg bg-cyanAccent text-obsidian font-semibold transition-colors">
+                <button type="button" onclick="switchView('portfolio')" id="nav-portfolio" class="navTab px-3 py-2 rounded-lg bg-cyanAccent text-obsidian font-semibold transition-colors">
                     01. Portfolio Home
                 </button>
-                <button type="button" onclick="switchView('music')" id="nav-music" class="nav-tab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-amberAccent hover:border-amberAccent transition-colors">
+                <button type="button" onclick="switchView('music')" id="nav-music" class="navTab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-amberAccent hover:border-amberAccent transition-colors">
                     02. Music Production (@franssalim122)
                 </button>
-                <button type="button" onclick="switchView('biomedik')" id="nav-biomedik" class="nav-tab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-emeraldAccent hover:border-emeraldAccent transition-colors">
+                <button type="button" onclick="switchView('biomedik')" id="nav-biomedik" class="navTab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-emeraldAccent hover:border-emeraldAccent transition-colors">
                     03. Human Biomedicine (15 Systems)
                 </button>
-                <button type="button" onclick="switchView('ads')" id="nav-ads" class="nav-tab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-cyanAccent hover:border-cyanAccent transition-colors">
-                    04. Ads &amp; Video Editing
+                <button type="button" onclick="switchView('ads')" id="nav-ads" class="navTab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-cyanAccent hover:border-cyanAccent transition-colors">
+                    04. Ads and Video Editing
                 </button>
-                <button type="button" onclick="switchView('apparel')" id="nav-apparel" class="nav-tab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-amberAccent hover:border-amberAccent transition-colors">
-                    05. Apparel &amp; Logos
+                <button type="button" onclick="switchView('apparel')" id="nav-apparel" class="navTab px-3 py-2 rounded-lg bg-slateCard border border-borderSubtle text-amberAccent hover:border-amberAccent transition-colors">
+                    05. Apparel and Logos
                 </button>
             </div>
 
@@ -120,17 +135,17 @@
             <button type="button" onclick="switchView('portfolio')" class="block w-full text-left py-2 text-cyanAccent font-semibold">01. Portfolio Home</button>
             <button type="button" onclick="switchView('music')" class="block w-full text-left py-2 text-amberAccent font-semibold">02. Music Production (@franssalim122)</button>
             <button type="button" onclick="switchView('biomedik')" class="block w-full text-left py-2 text-emeraldAccent font-semibold">03. Human Biomedicine (15 Systems)</button>
-            <button type="button" onclick="switchView('ads')" class="block w-full text-left py-2 text-cyanAccent font-semibold">04. Ads &amp; Video Editing</button>
-            <button type="button" onclick="switchView('apparel')" class="block w-full text-left py-2 text-amberAccent font-semibold">05. Apparel &amp; Logos</button>
+            <button type="button" onclick="switchView('ads')" class="block w-full text-left py-2 text-cyanAccent font-semibold">04. Ads and Video Editing</button>
+            <button type="button" onclick="switchView('apparel')" class="block w-full text-left py-2 text-amberAccent font-semibold">05. Apparel and Logos</button>
         </div>
     </nav>
 
     <!-- =====================================================================
          VIEW 1: MAIN PORTFOLIO PAGE
          ===================================================================== -->
-    <div id="view-portfolio" class="page-view active">
+    <div id="view-portfolio" class="pageView active">
         <!-- Hero Section -->
-        <header class="relative pt-32 pb-20 md:pt-40 md:pb-28 grid-bg overflow-hidden">
+        <header class="relative pt-32 pb-20 md:pt-40 md:pb-28 gridBg overflow-hidden">
             <div class="absolute inset-0 bg-gradient-to-b from-transparent via-obsidian/65 to-obsidian pointer-events-none"></div>
             <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
                 <div class="max-w-4xl">
@@ -160,10 +175,10 @@
                             Biomedicine →
                         </button>
                         <button type="button" onclick="switchView('ads')" class="px-5 py-3 rounded-lg bg-cyanAccent text-obsidian font-semibold text-sm hover:bg-sky-300 transition-colors">
-                            Ads &amp; Video →
+                            Ads and Video →
                         </button>
                         <button type="button" onclick="switchView('apparel')" class="px-5 py-3 rounded-lg bg-slateCard border border-amberAccent/60 text-amberAccent font-semibold text-sm hover:border-amberAccent transition-colors">
-                            Apparel &amp; Logos →
+                            Apparel and Logos →
                         </button>
                         <a href="#projects" class="px-5 py-3 rounded-lg bg-slateCard border border-borderSubtle text-white font-medium text-sm hover:border-cyanAccent transition-colors">
                             Explore Projects
@@ -179,7 +194,7 @@
                     </div>
                     <div>
                         <div class="font-mono text-2xl sm:text-3xl font-bold text-white">franssalim122</div>
-                        <div class="text-xs text-slate-400 mt-1">Personal Music • IG, TikTok &amp; Twitch</div>
+                        <div class="text-xs text-slate-400 mt-1">Personal Music • IG, TikTok and Twitch</div>
                     </div>
                     <div>
                         <div class="font-mono text-2xl sm:text-3xl font-bold text-white">15 Systems</div>
@@ -193,12 +208,12 @@
             </div>
         </header>
 
-        <!-- Dedicated Separate Views & Download Hubs Banner -->
+        <!-- Dedicated Separate Views and Download Hubs Banner -->
         <section class="py-16 border-t border-borderSubtle/60 bg-slateCard/30">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="mb-8">
                     <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">Separate Views Inside This Website</span>
-                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Notes, Workflows &amp; Studio Guides</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Notes, Workflows and Studio Guides</h2>
                     <p class="text-slate-400 mt-2 text-sm sm:text-base max-w-3xl">
                         Each topic has its own tab inside this page so the notes stay easy to read and can be downloaded as a PDF or plain text file whenever needed.
                     </p>
@@ -206,13 +221,13 @@
 
                 <div class="grid md:grid-cols-2 gap-6">
                     <!-- Music Production Hub Card -->
-                    <div class="bg-slateCard rounded-xl p-6 md:p-8 card-border card-amber flex flex-col justify-between">
+                    <div class="bg-slateCard rounded-xl p-6 md:p-8 cardBorder cardAmber flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-amberAccent mb-3">
                                 <span>DEDICATED VIEW 01</span>
                                 <span>@FRANSSALIM122</span>
                             </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Music Production Notes &amp; Studio Docs</h3>
+                            <h3 class="text-xl font-bold text-white mb-2">Music Production Notes and Studio Docs</h3>
                             <p class="text-sm text-slate-300 leading-relaxed mb-6">
                                 Notes from how I actually make tracks, mix, record XY stereo, mess with Foley, practice drums, and use AI tools without letting it take over my sound under franssalim122.
                             </p>
@@ -228,7 +243,7 @@
                     </div>
 
                     <!-- Biomedicine Hub Card -->
-                    <div class="bg-slateCard rounded-xl p-6 md:p-8 card-border card-emerald flex flex-col justify-between">
+                    <div class="bg-slateCard rounded-xl p-6 md:p-8 cardBorder cardEmerald flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-emeraldAccent mb-3">
                                 <span>DEDICATED VIEW 02</span>
@@ -249,21 +264,21 @@
                         </div>
                     </div>
 
-                    <!-- Business Ads & Daily Video Editing Hub Card -->
-                    <div class="bg-slateCard rounded-xl p-6 md:p-8 card-border flex flex-col justify-between">
+                    <!-- Business Ads and Daily Video Editing Hub Card -->
+                    <div class="bg-slateCard rounded-xl p-6 md:p-8 cardBorder flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-cyanAccent mb-3">
                                 <span>DEDICATED VIEW 03</span>
-                                <span>INSTAGRAM &amp; BUSINESS MEDIA</span>
+                                <span>INSTAGRAM and BUSINESS MEDIA</span>
                             </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Ads &amp; Daily Video Editing Notes</h3>
+                            <h3 class="text-xl font-bold text-white mb-2">Ads and Daily Video Editing Notes</h3>
                             <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                                Stuff I picked up editing company videos every day and running ads in high school—keeping timelines fast, hooking people in the first couple seconds, and getting Instagram posts out cleanly.
+                                Stuff I picked up editing company videos every day and running ads in high school, keeping timelines fast, hooking people in the first couple seconds, and getting Instagram posts out cleanly.
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-borderSubtle">
                             <button type="button" onclick="switchView('ads')" class="px-5 py-2.5 rounded-lg bg-cyanAccent text-obsidian font-semibold text-xs font-mono hover:bg-sky-300 transition-colors">
-                                Open Ads &amp; Video View →
+                                Open Ads and Video View →
                             </button>
                             <button type="button" onclick="downloadAdsFile('pdf')" class="px-4 py-2.5 rounded-lg bg-obsidian border border-borderSubtle text-xs font-mono text-slate-300 hover:border-cyanAccent transition-colors">
                                 Download Tips (.pdf) ↓
@@ -271,21 +286,21 @@
                         </div>
                     </div>
 
-                    <!-- Custom T-Shirts, Clothes, Hats & Logos Hub Card -->
-                    <div class="bg-slateCard rounded-xl p-6 md:p-8 card-border card-amber flex flex-col justify-between">
+                    <!-- Custom T-Shirts, Clothes, Hats and Logos Hub Card -->
+                    <div class="bg-slateCard rounded-xl p-6 md:p-8 cardBorder cardAmber flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-amberAccent mb-3">
                                 <span>DEDICATED VIEW 04</span>
                                 <span>ECLIPSE_STUDIO.ID • 13 CLIENTS</span>
                             </div>
-                            <h3 class="text-xl font-bold text-white mb-2">Apparel, Hats &amp; Logos Studio Notes</h3>
+                            <h3 class="text-xl font-bold text-white mb-2">Apparel, Hats and Logos Studio Notes</h3>
                             <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                                What actually matters when making custom shirts, hats, and logos at Eclipse_Studio.ID—keeping small marks readable, avoiding awkward seams, prepping 300 DPI transparent files, and handing off clean work without endless back-and-forth.
+                                What actually matters when making custom shirts, hats, and logos at Eclipse_Studio.ID, keeping small marks readable, avoiding awkward seams, prepping 300 DPI transparent files, and handing off clean work without endless back and forth.
                             </p>
                         </div>
                         <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-borderSubtle">
                             <button type="button" onclick="switchView('apparel')" class="px-5 py-2.5 rounded-lg bg-amberAccent text-obsidian font-semibold text-xs font-mono hover:bg-amber-300 transition-colors">
-                                Open Apparel &amp; Logos View →
+                                Open Apparel and Logos View →
                             </button>
                             <button type="button" onclick="downloadApparelFile('pdf')" class="px-4 py-2.5 rounded-lg bg-obsidian border border-borderSubtle text-xs font-mono text-slate-300 hover:border-amberAccent transition-colors">
                                 Download Tips (.pdf) ↓
@@ -302,7 +317,7 @@
                 <div class="grid md:grid-cols-12 gap-10 md:gap-12 items-start">
                     <div class="md:col-span-4">
                         <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">01 // Profile</span>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Who I Am &amp; How I Work</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Who I Am and How I Work</h2>
                         <div class="mt-6 bg-slateCard p-5 rounded-xl border border-borderSubtle space-y-2.5 text-xs font-mono">
                             <div class="flex justify-between gap-2">
                                 <span class="text-slate-500">FIRST / MIDDLE:</span>
@@ -331,7 +346,7 @@
                             I am <strong class="text-white font-medium">Francesco Emanuel Ezekiel Benaiah Salim</strong> (people call me <strong class="text-white font-medium">Francesco</strong> or <strong class="text-white font-medium">Frans</strong>, <strong class="text-white font-medium">He/Him</strong>). I study nursing at <strong class="text-white font-medium">STIKES Elisabeth Semarang</strong> and earned a degree in <strong class="text-white font-medium">Music Production at UIC College BSD</strong>. Most days I am pretty quiet, calm, and soft spoken, a good listener, loyal, affectionate through physical touch, and clingy with the people close to me, though I step up and make decisions when a group or project needs direction.
                         </p>
                         <p>
-                            All of my music work, drum covers, and audio experiments run through my personal account <strong class="text-white font-medium">franssalim122</strong> across Instagram, TikTok, and Twitch. In high school I helped with ads and edited company videos every day for family businesses (with housing development and psychological services in the background around me). On <strong class="text-white font-medium">June 21, 2025</strong> I started <strong class="text-white font-medium">Eclipse_Studio.ID</strong> and have worked with 13 custom apparel clients so far, alongside building <strong class="text-white font-medium">AEGIS Bot</strong>, <strong class="text-white font-medium">StellarNetwork / Galactic SMP</strong>, <strong class="text-white font-medium">The Venn Diagram</strong>, <strong class="text-white font-medium">Known's Cave</strong>, <strong class="text-white font-medium">Daydream &amp; Missing Piece</strong>.
+                            All of my music work, drum covers, and audio experiments run through my personal account <strong class="text-white font-medium">franssalim122</strong> across Instagram, TikTok, and Twitch. In high school I helped with ads and edited company videos every day for family businesses (with housing development and psychological services in the background around me). On <strong class="text-white font-medium">June 21, 2025</strong> I started <strong class="text-white font-medium">Eclipse_Studio.ID</strong> and have worked with 13 custom apparel clients so far, alongside building <strong class="text-white font-medium">AEGIS Bot</strong>, <strong class="text-white font-medium">StellarNetwork / Galactic SMP</strong>, <strong class="text-white font-medium">The Venn Diagram</strong>, <strong class="text-white font-medium">Known's Cave</strong>, <strong class="text-white font-medium">Daydream and Missing Piece</strong>.
                         </p>
                         <p>
                             Outside of school and commissions, I like playing drums, swimming, going on adventures, playing video games, coding, eating good food, reading novels and comics, painting, watching movies, making and listening to music, and playing chess. I speak Indonesian, English, and Chinese, and I want to work in elderly care nursing in Taiwan later on.
@@ -346,11 +361,11 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="mb-12">
                     <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">02 // Academic Background</span>
-                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Education &amp; Research</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Education and Research</h2>
                 </div>
 
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <div class="bg-slateCard rounded-xl p-6 card-border card-emerald">
+                    <div class="bg-slateCard rounded-xl p-6 cardBorder cardEmerald">
                         <div class="flex items-center justify-between text-xs font-mono text-emeraldAccent mb-3">
                             <span>COLLEGE • CURRENT</span>
                             <span>SEMARANG</span>
@@ -363,7 +378,7 @@
                         <button type="button" onclick="switchView('biomedik')" class="text-xs font-mono text-emeraldAccent hover:underline">Open Biomedicine Section →</button>
                     </div>
 
-                    <div class="bg-slateCard rounded-xl p-6 card-border card-amber">
+                    <div class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
                         <div class="flex items-center justify-between text-xs font-mono text-amberAccent mb-3">
                             <span>COLLEGE DEGREE</span>
                             <span>MUSIC PRODUCTION</span>
@@ -376,7 +391,7 @@
                         <button type="button" onclick="switchView('music')" class="text-xs font-mono text-amberAccent hover:underline">Open Music Production Section →</button>
                     </div>
 
-                    <div class="bg-slateCard rounded-xl p-6 card-border">
+                    <div class="bg-slateCard rounded-xl p-6 cardBorder">
                         <div class="flex items-center justify-between text-xs font-mono text-cyanAccent mb-3">
                             <span>HIGH SCHOOL</span>
                             <span>BOGOR</span>
@@ -388,19 +403,19 @@
                         </p>
                     </div>
 
-                    <div class="bg-slateCard rounded-xl p-6 card-border">
+                    <div class="bg-slateCard rounded-xl p-6 cardBorder">
                         <div class="flex items-center justify-between text-xs font-mono text-cyanAccent mb-3">
                             <span>ELEMENTARY</span>
                             <span>INTERNATIONAL CURRICULUM</span>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-1">Laurel Springs School &amp; Abeka Academy</h3>
+                        <h3 class="text-lg font-bold text-white mb-1">Laurel Springs School and Abeka Academy</h3>
                         <p class="text-xs font-mono text-slate-400 mb-3">Elementary Education</p>
                         <p class="text-sm text-slate-300 leading-relaxed">
                             Built my English reading and writing habits along with working at my own pace.
                         </p>
                     </div>
 
-                    <div class="bg-slateCard rounded-xl p-6 card-border">
+                    <div class="bg-slateCard rounded-xl p-6 cardBorder">
                         <div class="flex items-center justify-between text-xs font-mono text-cyanAccent mb-3">
                             <span>ELEMENTARY</span>
                             <span>FOUNDATION</span>
@@ -412,15 +427,15 @@
                         </p>
                     </div>
 
-                    <div class="bg-slateCard rounded-xl p-6 card-border">
+                    <div class="bg-slateCard rounded-xl p-6 cardBorder">
                         <div class="flex items-center justify-between text-xs font-mono text-slate-400 mb-3">
                             <span>EARLY CHILDHOOD</span>
-                            <span>KINDERGARTEN &amp; PRESCHOOL</span>
+                            <span>KINDERGARTEN and PRESCHOOL</span>
                         </div>
-                        <h3 class="text-lg font-bold text-white mb-1">Fli &amp; Flo Kidz Club &amp; Montessori School</h3>
+                        <h3 class="text-lg font-bold text-white mb-1">Fli and Flo Kidz Club and Montessori School</h3>
                         <p class="text-xs font-mono text-slate-400 mb-3">Kindergarten • Preschool</p>
                         <p class="text-sm text-slate-300 leading-relaxed">
-                            Kindergarten at Fli &amp; Flo Kidz Club after starting out at Montessori School for preschool.
+                            Kindergarten at Fli and Flo Kidz Club after starting out at Montessori School for preschool.
                         </p>
                     </div>
                 </div>
@@ -432,18 +447,18 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="mb-14">
                     <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">03 // Track Record</span>
-                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Experience &amp; Milestones</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Experience and Milestones</h2>
                 </div>
 
                 <div class="space-y-6">
-                    <div class="bg-slateCard rounded-xl p-6 md:p-8 card-border">
+                    <div class="bg-slateCard rounded-xl p-6 md:p-8 cardBorder">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 class="text-xl font-bold text-white">Advertising Team Member &amp; Multimedia Content Editor</h3>
-                                <p class="text-sm text-cyanAccent font-medium mt-0.5">Family Businesses (Housing Development &amp; Psychology Context)</p>
+                                <h3 class="text-xl font-bold text-white">Advertising Team Member and Multimedia Content Editor</h3>
+                                <p class="text-sm text-cyanAccent font-medium mt-0.5">Family Businesses (Housing Development and Psychology Context)</p>
                             </div>
                             <button type="button" onclick="switchView('ads')" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-obsidian border border-cyanAccent/50 text-cyanAccent hover:border-cyanAccent w-fit">
-                                Open Ads &amp; Video Notes →
+                                Open Ads and Video Notes →
                             </button>
                         </div>
                         <p class="text-slate-300 text-sm leading-relaxed mb-5">
@@ -457,31 +472,31 @@
                         </ul>
                     </div>
 
-                    <div class="bg-slateCard rounded-xl p-6 md:p-8 card-border card-amber">
+                    <div class="bg-slateCard rounded-xl p-6 md:p-8 cardBorder cardAmber">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 class="text-xl font-bold text-white">Founder &amp; Designer at Eclipse_Studio.ID</h3>
-                                <p class="text-sm text-amberAccent font-medium mt-0.5">Custom T-Shirts, Clothes, Hats, Logos &amp; Discord Bots</p>
+                                <h3 class="text-xl font-bold text-white">Founder and Designer at Eclipse_Studio.ID</h3>
+                                <p class="text-sm text-amberAccent font-medium mt-0.5">Custom T-Shirts, Clothes, Hats, Logos and Discord Bots</p>
                             </div>
                             <button type="button" onclick="switchView('apparel')" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-obsidian border border-amberAccent/50 text-amberAccent hover:border-amberAccent w-fit">
-                                Open Apparel &amp; Logos Notes →
+                                Open Apparel and Logos Notes →
                             </button>
                         </div>
                         <p class="text-slate-300 text-sm leading-relaxed mb-5">
                             Started Eclipse_Studio.ID on June 21, 2025 and have worked with 13 clients so far on custom clothes, hats, t-shirts, and logos, plus Discord bot builds when clients ask for them.
                         </p>
                         <ul class="grid sm:grid-cols-2 gap-2.5 text-xs text-slate-400 font-mono">
-                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> 13 clients served on custom wear &amp; hats</li>
-                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Front and back shirt layouts &amp; logos</li>
-                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> 300 DPI exports, transparent PNGs &amp; Canva Pro</li>
+                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> 13 clients served on custom wear and hats</li>
+                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Front and back shirt layouts and logos</li>
+                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> 300 DPI exports, transparent PNGs and Canva Pro</li>
                             <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Discord bots and client briefs</li>
                         </ul>
                     </div>
 
-                    <div class="bg-slateCard rounded-xl p-6 md:p-8 card-border card-amber">
+                    <div class="bg-slateCard rounded-xl p-6 md:p-8 cardBorder cardAmber">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 class="text-xl font-bold text-white">Music Producer, Drummer &amp; Sound Designer</h3>
+                                <h3 class="text-xl font-bold text-white">Music Producer, Drummer and Sound Designer</h3>
                                 <p class="text-sm text-amberAccent font-medium mt-0.5">Personal Account franssalim122 • UIC College BSD</p>
                             </div>
                             <button type="button" onclick="switchView('music')" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-obsidian border border-amberAccent/50 text-amberAccent hover:border-amberAccent w-fit">
@@ -493,16 +508,16 @@
                         </p>
                         <ul class="grid sm:grid-cols-2 gap-2.5 text-xs text-slate-400 font-mono">
                             <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Personal music account: franssalim122</li>
-                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Ableton Live &amp; FL Studio arrangement/mixing</li>
-                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Coincident XY stereo mic &amp; Foley sound work</li>
-                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Drum covers &amp; sticking clips</li>
+                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Ableton Live and FL Studio arrangement/mixing</li>
+                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Coincident XY stereo mic and Foley sound work</li>
+                            <li class="flex items-center gap-2"><span class="text-amberAccent">▸</span> Drum covers and sticking clips</li>
                         </ul>
                     </div>
 
-                    <div class="bg-slateCard rounded-xl p-6 md:p-8 card-border">
+                    <div class="bg-slateCard rounded-xl p-6 md:p-8 cardBorder">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 class="text-xl font-bold text-white">Server Builder, Bot Maker &amp; Community Admin</h3>
+                                <h3 class="text-xl font-bold text-white">Server Builder, Bot Maker and Community Admin</h3>
                                 <p class="text-sm text-cyanAccent font-medium mt-0.5">AEGIS Bot • StellarNetwork • Galactic SMP • The Venn Diagram • Known's Cave</p>
                             </div>
                             <span class="font-mono text-xs px-3 py-1.5 rounded-lg bg-obsidian border border-borderSubtle text-slate-400 w-fit">
@@ -513,17 +528,17 @@
                             Set up and ran Discord bots, anti raid and moderation tools, YAML and SQLite configs, and servers like StellarNetwork, Galactic SMP, Blackout Realms, Known's Place, Known's Cave, and The Venn Diagram.
                         </p>
                         <ul class="grid sm:grid-cols-2 gap-2.5 text-xs text-slate-400 font-mono">
-                            <li class="flex items-center gap-2"><span class="text-cyanAccent">▸</span> AEGIS Bot in Python, Discord.py &amp; SQLite</li>
-                            <li class="flex items-center gap-2"><span class="text-cyanAccent">▸</span> YAML configs, RPG/bounty/PvP &amp; hosts</li>
+                            <li class="flex items-center gap-2"><span class="text-cyanAccent">▸</span> AEGIS Bot in Python, Discord.py and SQLite</li>
+                            <li class="flex items-center gap-2"><span class="text-cyanAccent">▸</span> YAML configs, RPG/bounty/PvP and hosts</li>
                             <li class="flex items-center gap-2"><span class="text-cyanAccent">▸</span> Server layout and calm moderation</li>
                             <li class="flex items-center gap-2"><span class="text-cyanAccent">▸</span> Stepping in to call shots when needed</li>
                         </ul>
                     </div>
 
-                    <div class="bg-slateCard rounded-xl p-6 md:p-8 card-border card-emerald">
+                    <div class="bg-slateCard rounded-xl p-6 md:p-8 cardBorder cardEmerald">
                         <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
                             <div>
-                                <h3 class="text-xl font-bold text-white">Nursing Student (Diploma 3) &amp; Evening Shift Worker</h3>
+                                <h3 class="text-xl font-bold text-white">Nursing Student (Diploma 3) and Evening Shift Worker</h3>
                                 <p class="text-sm text-emeraldAccent font-medium mt-0.5">STIKES Elisabeth Semarang • Elderly Care Goal</p>
                             </div>
                             <button type="button" onclick="switchView('biomedik')" class="font-mono text-xs px-3 py-1.5 rounded-lg bg-obsidian border border-emeraldAccent/50 text-emeraldAccent hover:border-emeraldAccent w-fit">
@@ -538,131 +553,131 @@
             </div>
         </section>
 
-        <!-- Selected Projects & Creations -->
+        <!-- Selected Projects and Creations -->
         <section id="projects" class="py-20 border-t border-borderSubtle/60 bg-slateCard/20">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
                     <div>
                         <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">04 // Portfolio</span>
-                        <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Selected Projects &amp; Creations</h2>
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Selected Projects and Creations</h2>
                     </div>
                     
                     <div class="flex flex-wrap gap-2" id="filter-container">
-                        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-mono bg-cyanAccent text-obsidian font-semibold transition-all">All</button>
-                        <button data-filter="music" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono bg-slateCard border border-borderSubtle text-slate-300 hover:border-cyanAccent transition-all">Music Production</button>
-                        <button data-filter="design" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono bg-slateCard border border-borderSubtle text-slate-300 hover:border-cyanAccent transition-all">Design &amp; Media</button>
-                        <button data-filter="tech" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono bg-slateCard border border-borderSubtle text-slate-300 hover:border-cyanAccent transition-all">Systems &amp; Tech</button>
-                        <button data-filter="academic" class="filter-btn px-4 py-2 rounded-lg text-xs font-mono bg-slateCard border border-borderSubtle text-slate-300 hover:border-cyanAccent transition-all">Biomedicine &amp; Research</button>
+                        <button data-filter="all" class="filterBtn active px-4 py-2 rounded-lg text-xs font-mono bg-cyanAccent text-obsidian font-semibold transition-all">All</button>
+                        <button data-filter="music" class="filterBtn px-4 py-2 rounded-lg text-xs font-mono bg-slateCard border border-borderSubtle text-slate-300 hover:border-cyanAccent transition-all">Music Production</button>
+                        <button data-filter="design" class="filterBtn px-4 py-2 rounded-lg text-xs font-mono bg-slateCard border border-borderSubtle text-slate-300 hover:border-cyanAccent transition-all">Design and Media</button>
+                        <button data-filter="tech" class="filterBtn px-4 py-2 rounded-lg text-xs font-mono bg-slateCard border border-borderSubtle text-slate-300 hover:border-cyanAccent transition-all">Systems and Tech</button>
+                        <button data-filter="academic" class="filterBtn px-4 py-2 rounded-lg text-xs font-mono bg-slateCard border border-borderSubtle text-slate-300 hover:border-cyanAccent transition-all">Biomedicine and Research</button>
                     </div>
                 </div>
 
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="projects-grid">
-                    <article class="project-card bg-slateCard rounded-xl p-6 card-border card-amber flex flex-col justify-between" data-category="music">
+                    <article class="projectCard bg-slateCard rounded-xl p-6 cardBorder cardAmber flex flex-col justify-between" data-category="music">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-amberAccent mb-3">
                                 <span>MUSIC PRODUCTION</span>
                                 <span>@FRANSSALIM122</span>
                             </div>
-                            <h3 class="text-lg font-bold text-white mb-2">DAW Arrangement, Mixing &amp; Stereo XY</h3>
+                            <h3 class="text-lg font-bold text-white mb-2">DAW Arrangement, Mixing and Stereo XY</h3>
                             <p class="text-sm text-slate-400 leading-relaxed mb-6">
                                 Personal music projects under franssalim122 using Ableton Live and FL Studio, covering arrangement, gain staging, EQ and compression, mashups, remixes, and XY stereo mic placement.
                             </p>
                         </div>
                         <div class="pt-4 border-t border-borderSubtle flex items-center justify-between">
                             <button type="button" onclick="switchView('music')" class="text-xs font-mono text-amberAccent hover:underline">Open Full Section →</button>
-                            <button type="button" data-project="musicprod" class="modal-trigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
+                            <button type="button" data-project="musicprod" class="modalTrigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
                         </div>
                     </article>
 
-                    <article class="project-card bg-slateCard rounded-xl p-6 card-border card-amber flex flex-col justify-between" data-category="music">
+                    <article class="projectCard bg-slateCard rounded-xl p-6 cardBorder cardAmber flex flex-col justify-between" data-category="music">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-amberAccent mb-3">
-                                <span>FOLEY &amp; PERCUSSION</span>
+                                <span>FOLEY and PERCUSSION</span>
                                 <span>@FRANSSALIM122</span>
                             </div>
-                            <h3 class="text-lg font-bold text-white mb-2">Foley Artistry &amp; Drums</h3>
+                            <h3 class="text-lg font-bold text-white mb-2">Foley Artistry and Drums</h3>
                             <p class="text-sm text-slate-400 leading-relaxed mb-6">
                                 Shared via personal account franssalim122: Foley sound effects, drum covers and sticking tutorials, Daydream, and Missing Piece.
                             </p>
                         </div>
                         <div class="pt-4 border-t border-borderSubtle flex items-center justify-between">
                             <button type="button" onclick="downloadMusicFile('pdf')" class="text-xs font-mono text-amberAccent hover:underline">Download PDF ↓</button>
-                            <button type="button" data-project="audio" class="modal-trigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
+                            <button type="button" data-project="audio" class="modalTrigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
                         </div>
                     </article>
 
-                    <article class="project-card bg-slateCard rounded-xl p-6 card-border card-amber flex flex-col justify-between" data-category="design">
+                    <article class="projectCard bg-slateCard rounded-xl p-6 cardBorder cardAmber flex flex-col justify-between" data-category="design">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-amberAccent mb-3">
                                 <span>ECLIPSE_STUDIO.ID</span>
                                 <span>13 CLIENTS</span>
                             </div>
-                            <h3 class="text-lg font-bold text-white mb-2">Custom T-Shirts, Clothes, Hats &amp; Logos</h3>
+                            <h3 class="text-lg font-bold text-white mb-2">Custom T-Shirts, Clothes, Hats and Logos</h3>
                             <p class="text-sm text-slate-400 leading-relaxed mb-6">
                                 Apparel and branding shop started June 21, 2025 with 13 clients so far, making custom clothes, hats, front and back t-shirts, and logos.
                             </p>
                         </div>
                         <div class="pt-4 border-t border-borderSubtle flex items-center justify-between">
                             <button type="button" onclick="switchView('apparel')" class="text-xs font-mono text-amberAccent hover:underline">Open Full Section →</button>
-                            <button type="button" data-project="tshirt" class="modal-trigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
+                            <button type="button" data-project="tshirt" class="modalTrigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
                         </div>
                     </article>
 
-                    <article class="project-card bg-slateCard rounded-xl p-6 card-border flex flex-col justify-between" data-category="tech">
+                    <article class="projectCard bg-slateCard rounded-xl p-6 cardBorder flex flex-col justify-between" data-category="tech">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-cyanAccent mb-3">
-                                <span>AEGIS BOT &amp; SERVERS</span>
-                                <span>SECURITY &amp; SMP</span>
+                                <span>AEGIS BOT and SERVERS</span>
+                                <span>SECURITY and SMP</span>
                             </div>
-                            <h3 class="text-lg font-bold text-white mb-2">AEGIS Bot, StellarNetwork &amp; Communities</h3>
+                            <h3 class="text-lg font-bold text-white mb-2">AEGIS Bot, StellarNetwork and Communities</h3>
                             <p class="text-sm text-slate-400 leading-relaxed mb-6">
                                 Moderation, anti raid, anti nuke, and ticket bot work on AEGIS Bot alongside StellarNetwork, Galactic SMP, Blackout Realms, The Venn Diagram, and Known's Cave.
                             </p>
                         </div>
                         <div class="pt-4 border-t border-borderSubtle flex items-center justify-between">
                             <span class="text-xs font-mono text-slate-500">Python • Discord.py • SQLite</span>
-                            <button type="button" data-project="servers" class="modal-trigger text-xs font-mono text-cyanAccent hover:underline py-1">Details →</button>
+                            <button type="button" data-project="servers" class="modalTrigger text-xs font-mono text-cyanAccent hover:underline py-1">Details →</button>
                         </div>
                     </article>
 
-                    <article class="project-card bg-slateCard rounded-xl p-6 card-border flex flex-col justify-between" data-category="tech">
+                    <article class="projectCard bg-slateCard rounded-xl p-6 cardBorder flex flex-col justify-between" data-category="tech">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-cyanAccent mb-3">
-                                <span>PROGRAMMING &amp; ML</span>
-                                <span>ANALYTICS &amp; AI</span>
+                                <span>PROGRAMMING and ML</span>
+                                <span>ANALYTICS and AI</span>
                             </div>
-                            <h3 class="text-lg font-bold text-white mb-2">Student Analytics, ML Experiments &amp; AI Chat</h3>
+                            <h3 class="text-lg font-bold text-white mb-2">Student Analytics, ML Experiments and AI Chat</h3>
                             <p class="text-sm text-slate-400 leading-relaxed mb-6">
                                 Python, Pandas, and Matplotlib student data work, p5.js and ml5.js sketches like sentiment picks, SketchRNN, and object detection, plus an AI character chat web app.
                             </p>
                         </div>
                         <div class="pt-4 border-t border-borderSubtle flex items-center justify-between">
                             <span class="text-xs font-mono text-slate-500">Python • JS • p5.js/ml5.js</span>
-                            <button type="button" data-project="aiweb" class="modal-trigger text-xs font-mono text-cyanAccent hover:underline py-1">Details →</button>
+                            <button type="button" data-project="aiweb" class="modalTrigger text-xs font-mono text-cyanAccent hover:underline py-1">Details →</button>
                         </div>
                     </article>
 
-                    <article class="project-card bg-slateCard rounded-xl p-6 card-border card-amber flex flex-col justify-between" data-category="design">
+                    <article class="projectCard bg-slateCard rounded-xl p-6 cardBorder cardAmber flex flex-col justify-between" data-category="design">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-amberAccent mb-3">
-                                <span>ADVERTISING &amp; VIDEO</span>
+                                <span>ADVERTISING and VIDEO</span>
                                 <span>INSTAGRAM MEDIA</span>
                             </div>
-                            <h3 class="text-lg font-bold text-white mb-2">Business Ads &amp; Daily Video Editing</h3>
+                            <h3 class="text-lg font-bold text-white mb-2">Business Ads and Daily Video Editing</h3>
                             <p class="text-sm text-slate-400 leading-relaxed mb-6">
                                 Made ads, edited company videos daily, and posted promotional clips on Instagram for family businesses.
                             </p>
                         </div>
                         <div class="pt-4 border-t border-borderSubtle flex items-center justify-between">
                             <button type="button" onclick="switchView('ads')" class="text-xs font-mono text-cyanAccent hover:underline">Open Full Section →</button>
-                            <button type="button" data-project="ads" class="modal-trigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
+                            <button type="button" data-project="ads" class="modalTrigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
                         </div>
                     </article>
 
-                    <article class="project-card bg-slateCard rounded-xl p-6 card-border card-emerald flex flex-col justify-between" data-category="academic">
+                    <article class="projectCard bg-slateCard rounded-xl p-6 cardBorder cardEmerald flex flex-col justify-between" data-category="academic">
                         <div>
                             <div class="flex items-center justify-between text-xs font-mono text-emeraldAccent mb-3">
-                                <span>BIOMEDICINE &amp; RESEARCH</span>
+                                <span>BIOMEDICINE and RESEARCH</span>
                                 <span>STIKES ELISABETH</span>
                             </div>
                             <h3 class="text-lg font-bold text-white mb-2">Human Biomedicine Notes (15 Systems)</h3>
@@ -671,8 +686,8 @@
                             </p>
                         </div>
                         <div class="pt-4 border-t border-borderSubtle flex items-center justify-between">
-                            <button type="button" onclick="switchView('biomedik')" class="text-xs font-mono text-emeraldAccent hover:underline">Open &amp; Download →</button>
-                            <button type="button" data-project="academic" class="modal-trigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
+                            <button type="button" onclick="switchView('biomedik')" class="text-xs font-mono text-emeraldAccent hover:underline">Open and Download →</button>
+                            <button type="button" data-project="academic" class="modalTrigger text-xs font-mono text-cyanAccent hover:underline py-1">Quick Info</button>
                         </div>
                     </article>
                 </div>
@@ -684,61 +699,61 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="mb-12">
                     <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">05 // Capabilities</span>
-                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Skills, Hobbies, Interests &amp; Traits</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold text-white mt-2">Skills, Hobbies, Interests and Traits</h2>
                 </div>
 
                 <div class="grid md:grid-cols-3 gap-6">
                     <div class="bg-slateCard p-6 rounded-xl border border-borderSubtle">
-                        <h3 class="font-mono text-sm font-semibold text-amberAccent uppercase tracking-wider mb-4">Music (@franssalim122), Art &amp; Design</h3>
+                        <h3 class="font-mono text-sm font-semibold text-amberAccent uppercase tracking-wider mb-4">Music (@franssalim122), Art and Design</h3>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Ableton Live &amp; FL Studio</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Gain Staging, EQ &amp; Compression</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Ableton Live and FL Studio</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Gain Staging, EQ and Compression</span>
                             <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Coincident XY Stereo Imaging</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Foley Artistry &amp; Sound Design</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Drums, Singing &amp; Concerts</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Electronic, EDM, Techno, Hip-Hop, Rap, Rock, Metal, Punk, Pop, R&amp;B, Jazz, Blues, Classical, Indie &amp; Latin</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Eclipse_Studio.ID (Clothes, Hats &amp; Logos)</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Drawing, Painting, Crafts, Photography, Filmmaking &amp; Video Editing</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Foley Artistry and Sound Design</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Drums, Singing and Concerts</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Electronic, EDM, Techno, Hip-Hop, Rap, Rock, Metal, Punk, Pop, R and B, Jazz, Blues, Classical, Indie and Latin</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Eclipse_Studio.ID (Clothes, Hats and Logos)</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Drawing, Painting, Crafts, Photography, Filmmaking and Video Editing</span>
                         </div>
                     </div>
 
                     <div class="bg-slateCard p-6 rounded-xl border border-borderSubtle">
-                        <h3 class="font-mono text-sm font-semibold text-cyanAccent uppercase tracking-wider mb-4">Tech, Media, Sports &amp; Lifestyle</h3>
+                        <h3 class="font-mono text-sm font-semibold text-cyanAccent uppercase tracking-wider mb-4">Tech, Media, Sports and Lifestyle</h3>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Python, Java, HTML/CSS &amp; JS</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Technology, Gadgets &amp; Discord Bots (AEGIS)</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Gaming, Minecraft &amp; Server Ops</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Movies, TV, Anime, Animation, K-Drama, Cosplay, Sci-Fi, Fantasy, Horror, Mystery, Crime &amp; Action</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Books, Writing, Comedy, Stand-up, Memes, Funny &amp; Shower Thoughts</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Food, Cooking, Baking, Gardening, Travel, Outdoors, Hiking, Museums, Festivals &amp; Partying</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Chess, Board Games, Cats, Dogs, Animals, Birds &amp; Fish</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Sports, Swimming, Scuba Diving, Surfing, Cycling, Gym, Weightlifting, Boxing, Gymnastics, Badminton, Pingpong, Tennis, Volleyball, Basketball &amp; Baseball</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Python, Java, HTML/CSS and JS</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Technology, Gadgets and Discord Bots (AEGIS)</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Gaming, Minecraft and Server Ops</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Movies, TV, Anime, Animation, K-Drama, Cosplay, Sci-Fi, Fantasy, Horror, Mystery, Crime and Action</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Books, Writing, Comedy, Stand-up, Memes, Funny and Shower Thoughts</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Food, Cooking, Baking, Gardening, Travel, Outdoors, Hiking, Museums, Festivals and Partying</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Chess, Board Games, Cats, Dogs, Animals, Birds and Fish</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Sports, Swimming, Scuba Diving, Surfing, Cycling, Gym, Weightlifting, Boxing, Gymnastics, Badminton, Pingpong, Tennis, Volleyball, Basketball and Baseball</span>
                         </div>
                     </div>
 
                     <div class="bg-slateCard p-6 rounded-xl border border-borderSubtle">
-                        <h3 class="font-mono text-sm font-semibold text-emeraldAccent uppercase tracking-wider mb-4">16 Type, Zodiac, Ideas &amp; Biomedicine</h3>
+                        <h3 class="font-mono text-sm font-semibold text-emeraldAccent uppercase tracking-wider mb-4">16 Type, Zodiac, Ideas and Biomedicine</h3>
                         <div class="flex flex-wrap gap-2">
                             <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-emeraldAccent font-medium">16 Type: INFJ</span>
                             <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-emeraldAccent font-medium">Zodiac: Aquarius</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Cognitive Functions &amp; Psychology</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Philosophy, Universe, History, Culture, Debates, Life Advice &amp; Relationship Advice</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Learning, Languages, News, World News, Human Rights, Environmentalism, Volunteering &amp; Stop Asian Hate</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Basic Biomedicine (15 Body Systems) &amp; STIKES Elisabeth Nursing</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Leadership, Good Listener, Loyal, Calm &amp; Physical Touch</span>
-                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Indonesian, English &amp; Chinese</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Cognitive Functions and Psychology</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Philosophy, Universe, History, Culture, Debates, Life Advice and Relationship Advice</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Learning, Languages, News, World News, Human Rights, Environmentalism, Volunteering and Stop Asian Hate</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Basic Biomedicine (15 Body Systems) and STIKES Elisabeth Nursing</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Leadership, Good Listener, Loyal, Calm and Physical Touch</span>
+                            <span class="px-3 py-1.5 bg-obsidian border border-borderSubtle rounded-lg text-xs text-slate-300">Indonesian, English and Chinese</span>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Contact & Social Media Section -->
+        <!-- Contact and Social Media Section -->
         <footer id="contact" class="py-20 border-t border-borderSubtle">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="grid md:grid-cols-2 gap-12 items-start">
                     <div>
-                        <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">06 // Social Media &amp; Contact</span>
+                        <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">06 // Social Media and Contact</span>
                         <h2 class="text-3xl font-bold text-white mt-2">Let's Make Something Cool</h2>
                         <p class="text-slate-400 mt-4 text-sm leading-relaxed max-w-md">
                             Follow my personal music and drum account franssalim122 across Instagram, TikTok, and Twitch, or reach out for Eclipse_Studio.ID custom clothes, hats, t-shirts, and logos, ads and daily video edits, coding, and servers.
@@ -785,11 +800,11 @@
                         <div>
                             <label for="inquiry-type" class="block font-mono text-xs text-slate-400 mb-1.5">INQUIRY TYPE</label>
                             <select id="inquiry-type" class="w-full px-3.5 py-2.5 rounded-lg bg-obsidian border border-borderSubtle text-sm text-white focus:outline-none focus:border-cyanAccent">
-                                <option>Music &amp; Drums (franssalim122): Production, Foley &amp; Collabs</option>
-                                <option>Eclipse_Studio.ID: Custom Clothes, Hats, T-Shirts &amp; Logos</option>
-                                <option>Commercial Advertising &amp; Daily Video Editing</option>
-                                <option>Programming, Server Config &amp; Discord Bots (AEGIS)</option>
-                                <option>Data Analytics, ML &amp; AI Chat Prototypes</option>
+                                <option>Music and Drums (franssalim122): Production, Foley and Collabs</option>
+                                <option>Eclipse_Studio.ID: Custom Clothes, Hats, T-Shirts and Logos</option>
+                                <option>Commercial Advertising and Daily Video Editing</option>
+                                <option>Programming, Server Config and Discord Bots (AEGIS)</option>
+                                <option>Data Analytics, ML and AI Chat Prototypes</option>
                                 <option>General Inquiry</option>
                             </select>
                         </div>
@@ -814,8 +829,8 @@
     <!-- =====================================================================
          VIEW 2: DEDICATED MUSIC PRODUCTION SECTION (@franssalim122)
          ===================================================================== -->
-    <div id="view-music" class="page-view">
-        <header class="pt-32 pb-14 border-b border-borderSubtle/60 grid-bg">
+    <div id="view-music" class="pageView">
+        <header class="pt-32 pb-14 border-b border-borderSubtle/60 gridBg">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                     <button type="button" onclick="switchView('portfolio')" class="px-4 py-2 rounded-lg bg-slateCard border border-borderSubtle text-xs font-mono text-slate-300 hover:border-cyanAccent transition-colors">
@@ -834,10 +849,10 @@
                     <span>ROUGH STUDIO NOTES</span>
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-4xl">
-                    Music, Drums &amp; Audio Notes (@franssalim122)
+                    Music, Drums and Audio Notes (@franssalim122)
                 </h1>
                 <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
-                    Just notes from how I actually put tracks together, mix, set up XY stereo mics, mess with Foley, practice drums, and use AI tools under <strong class="text-white">franssalim122</strong>—nothing fancy or overly formal.
+                    Just notes from how I actually put tracks together, mix, set up XY stereo mics, mess with Foley, practice drums, and use AI tools under <strong class="text-white">franssalim122</strong>, nothing fancy or overly formal.
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-3">
@@ -859,7 +874,7 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">Direct File Download</span>
-                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Music &amp; Drum Notes (@franssalim122)</h2>
+                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Music and Drum Notes (@franssalim122)</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
                         Grab my rough notes on DAWs, levels, EQ/compression, XY mics, Foley, drums, and links.
                     </p>
@@ -879,60 +894,60 @@
         <section class="py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
                 <div class="grid md:grid-cols-2 gap-6">
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">01 • DAWS &amp; ARRANGING</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Ableton, FL Studio &amp; Rough Ideas</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
+                        <div class="font-mono text-xs text-amberAccent mb-2">01 • DAWS and ARRANGING</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Ableton, FL Studio and Rough Ideas</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>I switch between Ableton Live and FL Studio depending on what I'm doing. FL feels fast for drums and piano roll ideas; Ableton is handy when warping audio or moving clips around.</li>
+                            <li>I switch between Ableton Live and FL Studio depending on what I'm doing. FL feels fast for drums and piano roll ideas. Ableton is handy when warping audio or moving clips around.</li>
                             <li>Usually I start with a messy drum loop or a short idea, let it loop way too long, then chop and arrange it into actual sections so it doesn't get stale.</li>
                             <li>Warping and time stretching can get weird fast on vocals or timing, so I check transients early instead of fighting a whole take later.</li>
                             <li>Some ideas/tracks I've messed around with include <strong class="text-white">Daydream</strong> and <strong class="text-white">Missing Piece</strong>, sometimes chasing Janji or Major Lazer energy and sometimes just going wherever the loop leads.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">02 • LEVELS, EQ &amp; COMPRESSION</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Keeping Room &amp; Not Over-Squashing</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
+                        <div class="font-mono text-xs text-amberAccent mb-2">02 • LEVELS, EQ and COMPRESSION</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Keeping Room and Not Over-Squashing</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>I try not to slam channels into the red before the master—peaking roughly around -12 to -6 dBFS gives enough breathing room before hitting plugins.</li>
+                            <li>I try not to slam channels into the red before the master, peaking roughly around 12 to 6 dBFS gives enough breathing room before hitting plugins.</li>
                             <li>On EQ, I roll off low junk where it isn't needed and carve space between kick and bass so they aren't fighting each other. Cutting a little usually sounds cleaner than boosting everything.</li>
                             <li>For compression, I want things to sit more evenly without killing the punch. If drums start feeling lifeless or pumping weirdly, I back off.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">03 • MICS, XY &amp; DRUMS</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Coincident XY Pair &amp; Playing Drums</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
+                        <div class="font-mono text-xs text-amberAccent mb-2">03 • MICS, XY and DRUMS</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Coincident XY Pair and Playing Drums</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>XY stereo: two matched cardioid mics with capsules right next to each other angled around 90°–135°. Because the distance to both capsules is almost the same, timing stays tight and mono folds down cleanly without hollow phasing.</li>
-                            <li>Cardioid patterns help cut down some room spill from behind, and moving closer brings out proximity low end—sometimes great, sometimes way too boomy.</li>
+                            <li>XY stereo: two matched cardioid mics with capsules right next to each other angled around 90° to 135°. Because the distance to both capsules is almost the same, timing stays tight and mono folds down cleanly without hollow phasing.</li>
+                            <li>Cardioid patterns help cut down some room spill from behind, and moving closer brings out proximity low end, sometimes great, sometimes way too boomy.</li>
                             <li>A lot of my practice is drums, sticking, and covers, posted under <strong class="text-white">franssalim122</strong>.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">04 • FOLEY, LOUDNESS &amp; AI</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Real Sounds, Mastering &amp; AI Tools</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
+                        <div class="font-mono text-xs text-amberAccent mb-2">04 • FOLEY, LOUDNESS and AI</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Real Sounds, Mastering and AI Tools</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>Foley is fun when you record real everyday things—footsteps, cloth, tapping, objects—and line them up to visuals, layering and pitching until it fits.</li>
+                            <li>Foley is fun when you record real everyday things, footsteps, cloth, tapping, objects, and line them up to visuals, layering and pitching until it fits.</li>
                             <li>For loudness and export, I check peaks and LUFS so a track isn't way quieter than everything else or crushed flat.</li>
                             <li>With AI in music (something I looked into at UIC College BSD), it can be useful for brainstorming or stems, but the actual choices and taste still have to come from me.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">05 • BUSSES, SENDS &amp; SIDECHAIN</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Routing &amp; Space</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
+                        <div class="font-mono text-xs text-amberAccent mb-2">05 • BUSSES, SENDS and SIDECHAIN</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Routing and Space</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
                             <li>Grouping drums or synths onto a bus makes it easier to balance them together and add subtle glue.</li>
                             <li>Putting reverb and delay on send tracks keeps dry sounds clearer instead of washing everything out.</li>
-                            <li>Light sidechain ducking from the kick onto bass or pads helps low end stay clean without feeling too heavy-handed.</li>
+                            <li>Light sidechain ducking from the kick onto bass or pads helps low end stay clean without feeling too heavy handed.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">06 • ROOM &amp; CHECKING MIXES</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Space &amp; Translation</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
+                        <div class="font-mono text-xs text-amberAccent mb-2">06 • ROOM and CHECKING MIXES</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Space and Translation</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
                             <li>Not every room is a pro control room, so cutting early reflections and keeping speakers/ears roughly in a triangle helps.</li>
                             <li>I always check how something translates on headphones and normal speakers before calling a bounce done.</li>
@@ -943,7 +958,7 @@
                 <!-- Reference Links -->
                 <div class="bg-slateCard rounded-xl p-6 md:p-8 border border-borderSubtle">
                     <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">Reference Links</span>
-                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Manuals &amp; Technical Pages</h2>
+                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Manuals and Technical Pages</h2>
                     <ul class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
                         <li>
                             <strong class="text-white">Ableton Live Manual:</strong>
@@ -954,7 +969,7 @@
                             <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/" target="_blank" rel="noopener noreferrer" class="text-cyanAccent hover:underline font-mono ml-1">https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/ ↗</a>
                         </li>
                         <li>
-                            <strong class="text-white">DPA Microphones — Stereo Recording Techniques:</strong>
+                            <strong class="text-white">DPA Microphones: Stereo Recording Techniques:</strong>
                             <a href="https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/" target="_blank" rel="noopener noreferrer" class="text-cyanAccent hover:underline font-mono ml-1">https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/ ↗</a>
                         </li>
                         <li>
@@ -978,8 +993,8 @@
     <!-- =====================================================================
          VIEW 3: DEDICATED HUMAN BIOMEDICINE SECTION (15 BODY SYSTEMS)
          ===================================================================== -->
-    <div id="view-biomedik" class="page-view">
-        <header class="pt-32 pb-14 border-b border-borderSubtle/60 grid-bg">
+    <div id="view-biomedik" class="pageView">
+        <header class="pt-32 pb-14 border-b border-borderSubtle/60 gridBg">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                     <button type="button" onclick="switchView('portfolio')" class="px-4 py-2 rounded-lg bg-slateCard border border-borderSubtle text-xs font-mono text-slate-300 hover:border-cyanAccent transition-colors">
@@ -1001,7 +1016,7 @@
                     Human Biomedicine Study Notes (15 Systems)
                 </h1>
                 <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
-                    My condensed study notes from D3 Nursing at STIKES Elisabeth Semarang (NIM 202621009, Nov 2026) covering cells, biochemistry, and the 15 body systems—written so I can review fast before exams and clinicals.
+                    My condensed study notes from D3 Nursing at STIKES Elisabeth Semarang (NIM 202621009, Nov 2026) covering cells, biochemistry, and the 15 body systems, written so I can review fast before exams and clinicals.
                 </p>
             </div>
         </header>
@@ -1031,123 +1046,123 @@
         <section class="py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-10">
                 <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
-                        <div class="font-mono text-xs text-emeraldAccent mb-2">01 • CELLS &amp; BIOCHEMISTRY</div>
-                        <h2 class="text-base font-bold text-white mb-2">Homeostasis, Organelles &amp; ATP</h2>
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
+                        <div class="font-mono text-xs text-emeraldAccent mb-2">01 • CELLS and BIOCHEMISTRY</div>
+                        <h2 class="text-base font-bold text-white mb-2">Homeostasis, Organelles and ATP</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Homeostasis (blood pH around 7.35–7.45), planes/directions, cell parts (nucleus, mitochondria making ~30–32 ATP, ribosomes, ER, Golgi, lysosomes), membrane transport, four basic tissues, enzymes, glycolysis/Krebs/ETC, and fluids/electrolytes (Na+, K+, Ca2+, Cl-).
+                            Homeostasis (blood pH around 7.35 to 7.45), planes/directions, cell parts (nucleus, mitochondria making ~30 to 32 ATP, ribosomes, ER, Golgi, lysosomes), membrane transport, four basic tissues, enzymes, glycolysis/Krebs/ETC, and fluids/electrolytes (Na+, K+, Ca2+, Cl).
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">02 • INTEGUMENTARY</div>
-                        <h2 class="text-base font-bold text-white mb-2">Skin, Hair, Nails &amp; Glands</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Skin, Hair, Nails and Glands</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Epidermis layers (corneum, lucidum in thick skin, granulosum, spinosum, basale) with keratinocytes, melanocytes, Langerhans, and Merkel cells; dermis (papillary &amp; reticular); hypodermis; sweat and sebaceous glands; temperature control and vitamin D.
+                            Epidermis layers (corneum, lucidum in thick skin, granulosum, spinosum, basale) with keratinocytes, melanocytes, Langerhans, and Merkel cells, dermis (papillary and reticular), hypodermis, sweat and sebaceous glands, temperature control and vitamin D.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">03 • SKELETAL</div>
-                        <h2 class="text-base font-bold text-white mb-2">206 Bones &amp; Bone Cells</h2>
+                        <h2 class="text-base font-bold text-white mb-2">206 Bones and Bone Cells</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Long, short, flat, irregular, and sesamoid bones; osteoblasts, osteocytes, and osteoclasts; calcium balance via PTH, calcitonin, and vitamin D; axial (80 bones) vs. appendicular (126 bones).
+                            Long, short, flat, irregular, and sesamoid bones, osteoblasts, osteocytes, and osteoclasts, calcium balance via PTH, calcitonin, and vitamin D, axial (80 bones) vs. appendicular (126 bones).
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">04 • MUSCULAR</div>
-                        <h2 class="text-base font-bold text-white mb-2">Muscle Types &amp; Contraction</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Muscle Types and Contraction</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Skeletal (voluntary, striated), smooth (involuntary, non-striated), and cardiac (intercalated discs); sarcomeres, actin/myosin, Ca2+ release from SR, ATP cross-bridge cycle, muscle fatigue, and DOMS.
+                            Skeletal (voluntary, striated), smooth (involuntary, non striated), and cardiac (intercalated discs), sarcomeres, actin/myosin, Ca2+ release from SR, ATP cross bridge cycle, muscle fatigue, and DOMS.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">05 • JOINTS</div>
-                        <h2 class="text-base font-bold text-white mb-2">Fibrous, Cartilaginous &amp; Synovial</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Fibrous, Cartilaginous and Synovial</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Fibrous/synarthroses (sutures, gomphoses), cartilaginous/amphiarthroses (pubic symphysis, discs), and synovial/diarthroses (hinge, ball-and-socket, pivot, saddle, condyloid, plane) with joint capsule and synovial fluid.
+                            Fibrous/synarthroses (sutures, gomphoses), cartilaginous/amphiarthroses (pubic symphysis, discs), and synovial/diarthroses (hinge, ball and socket, pivot, saddle, condyloid, plane) with joint capsule and synovial fluid.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">06 • NERVOUS</div>
-                        <h2 class="text-base font-bold text-white mb-2">CNS, PNS &amp; Autonomic</h2>
+                        <h2 class="text-base font-bold text-white mb-2">CNS, PNS and Autonomic</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Neurons, myelin (Schwann cells in PNS, oligodendrocytes in CNS), glia (astrocytes/BBB, microglia, ependymal), brain areas, meninges &amp; CSF, spinal cord reflexes, 12 cranial + 31 spinal nerves, sympathetic vs. parasympathetic.
+                            Neurons, myelin (Schwann cells in PNS, oligodendrocytes in CNS), glia (astrocytes/BBB, microglia, ependymal), brain areas, meninges and CSF, spinal cord reflexes, 12 cranial + 31 spinal nerves, sympathetic vs. parasympathetic.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">07 • SPECIAL SENSES</div>
-                        <h2 class="text-base font-bold text-white mb-2">Eye, Ear, Smell, Taste &amp; Touch</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Eye, Ear, Smell, Taste and Touch</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Eye (cornea, iris/pupil, retina rods &amp; cones, fovea); ear (pinna, eardrum, ossicles, cochlea/organ of Corti, semicircular canals &amp; vestibule); smell, taste buds, and skin receptors (touch, pressure, temperature, pain).
+                            Eye (cornea, iris/pupil, retina rods and cones, fovea), ear (pinna, eardrum, ossicles, cochlea/organ of Corti, semicircular canals and vestibule), smell, taste buds, and skin receptors (touch, pressure, temperature, pain).
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">08 • ENDOCRINE</div>
-                        <h2 class="text-base font-bold text-white mb-2">Glands, Hormones &amp; Feedback</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Glands, Hormones and Feedback</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Negative/positive feedback; hypothalamus &amp; pituitary (GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin), thyroid/parathyroid (T3/T4, calcitonin, PTH), adrenals (aldosterone, cortisol, epi/norepinephrine), pancreas (insulin, glucagon), pineal, thymus, gonads.
+                            Negative/positive feedback, hypothalamus and pituitary (GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin), thyroid/parathyroid (T3/T4, calcitonin, PTH), adrenals (aldosterone, cortisol, epi/norepinephrine), pancreas (insulin, glucagon), pineal, thymus, gonads.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">09 • CARDIOVASCULAR</div>
-                        <h2 class="text-base font-bold text-white mb-2">Heart, Conduction &amp; Vessels</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Heart, Conduction and Vessels</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Pericardium, 4 chambers, AV &amp; semilunar valves, SA node -> AV node -> bundle of His -> branches -> Purkinje fibers, S1/S2 sounds, CO = HR × SV, arteries, capillaries/veins, and pulmonary vs. systemic flow.
+                            Pericardium, 4 chambers, AV and semilunar valves, SA node -> AV node -> bundle of His -> branches -> Purkinje fibers, S1/S2 sounds, CO = HR × SV, arteries, capillaries/veins, and pulmonary vs. systemic flow.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">10 • HEMATOLOGIC</div>
-                        <h2 class="text-base font-bold text-white mb-2">Blood, Clotting &amp; Blood Types</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Blood, Clotting and Blood Types</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Plasma (~55%: water, albumin, globulins, fibrinogen) and cells (~45%: RBCs with hemoglobin, WBCs, platelets); clotting steps (vessel spasm, platelet plug, fibrin clot) and ABO / Rh matching.
+                            Plasma (~55%: water, albumin, globulins, fibrinogen) and cells (~45%: RBCs with hemoglobin, WBCs, platelets), clotting steps (vessel spasm, platelet plug, fibrin clot) and ABO / Rh matching.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
-                        <div class="font-mono text-xs text-emeraldAccent mb-2">11 • LYMPHATIC &amp; IMMUNE</div>
-                        <h2 class="text-base font-bold text-white mb-2">Lymph, Innate &amp; Adaptive</h2>
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
+                        <div class="font-mono text-xs text-emeraldAccent mb-2">11 • LYMPHATIC and IMMUNE</div>
+                        <h2 class="text-base font-bold text-white mb-2">Lymph, Innate and Adaptive</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Lymph ducts, marrow/thymus, lymph nodes/spleen/tonsils; innate defenses (barriers, phagocytes, NK cells, complement, inflammation, fever) and adaptive immunity (B cells/antibodies, CD4+ &amp; CD8+ T cells).
+                            Lymph ducts, marrow/thymus, lymph nodes/spleen/tonsils, innate defenses (barriers, phagocytes, NK cells, complement, inflammation, fever) and adaptive immunity (B cells/antibodies, CD4+ and CD8+ T cells).
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">12 • RESPIRATORY</div>
-                        <h2 class="text-base font-bold text-white mb-2">Airways, Breathing &amp; Gas Exchange</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Airways, Breathing and Gas Exchange</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Upper/lower airways, alveoli, right (3 lobes) vs. left (2 lobes) lung, pleura; breathing pressure changes &amp; surfactant (type II cells); lung volumes; O2 on hemoglobin &amp; CO2 mostly as HCO3-; brainstem control.
+                            Upper/lower airways, alveoli, right (3 lobes) vs. left (2 lobes) lung, pleura, breathing pressure changes and surfactant (type II cells), lung volumes, O2 on hemoglobin and CO2 mostly as HCO3, brainstem control.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">13 • DIGESTIVE</div>
-                        <h2 class="text-base font-bold text-white mb-2">GI Tract, Organs &amp; Absorption</h2>
+                        <h2 class="text-base font-bold text-white mb-2">GI Tract, Organs and Absorption</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Mouth, esophagus, stomach, small intestine (duodenum, jejunum, ileum with villi/microvilli), large intestine, rectum/anus; salivary glands, liver/bile, gallbladder, pancreas; carbs/proteins to portal blood, fats via chylomicrons to lacteals.
+                            Mouth, esophagus, stomach, small intestine (duodenum, jejunum, ileum with villi/microvilli), large intestine, rectum/anus, salivary glands, liver/bile, gallbladder, pancreas, carbs/proteins to portal blood, fats via chylomicrons to lacteals.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">14 • URINARY</div>
-                        <h2 class="text-base font-bold text-white mb-2">Kidneys, Nephrons &amp; RAAS</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Kidneys, Nephrons and RAAS</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Kidneys, ureters, bladder, urethra; filtration (GFR ~125 mL/min), reabsorption (PCT, loop of Henle, DCT/collecting duct with ADH &amp; aldosterone), secretion; RAAS blood pressure control, EPO, and active vitamin D.
+                            Kidneys, ureters, bladder, urethra, filtration (GFR ~125 mL/min), reabsorption (PCT, loop of Henle, DCT/collecting duct with ADH and aldosterone), secretion, RAAS blood pressure control, EPO, and active vitamin D.
                         </p>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-5 card-border card-emerald">
+                    <article class="bg-slateCard rounded-xl p-5 cardBorder cardEmerald">
                         <div class="font-mono text-xs text-emeraldAccent mb-2">15 • REPRODUCTIVE</div>
-                        <h2 class="text-base font-bold text-white mb-2">Male &amp; Female Systems</h2>
+                        <h2 class="text-base font-bold text-white mb-2">Male and Female Systems</h2>
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Male: testes (sperm &amp; testosterone, ~32–34 °C in scrotum), epididymis, vas deferens, seminal vesicles, prostate, bulbourethral glands. Female: ovaries, tubes, uterus, vagina, FSH/LH ovarian &amp; menstrual cycles, mammary glands.
+                            Male: testes (sperm and testosterone, ~32 to 34 °C in scrotum), epididymis, vas deferens, seminal vesicles, prostate, bulbourethral glands. Female: ovaries, tubes, uterus, vagina, FSH/LH ovarian and menstrual cycles, mammary glands.
                         </p>
                     </article>
                 </div>
@@ -1158,10 +1173,10 @@
                     <h2 class="text-xl font-bold text-white mt-1 mb-4">Where These Notes Come From</h2>
                     <ul class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
                         <li>
-                            <strong class="text-white">Personal Study Doc:</strong> <em>Rangkuman Ilmu Biomedik Dasar: Anatomi, Fisiologi, dan Biokimia Tubuh Manusia</em> — Francesco Emanuel Ezekiel Benaiah Salim (NIM 202621009, D3 Keperawatan, STIKES Elisabeth Semarang, Nov 2026).
+                            <strong class="text-white">Personal Study Doc:</strong> <em>Rangkuman Ilmu Biomedik Dasar: Anatomi, Fisiologi, dan Biokimia Tubuh Manusia</em>, Francesco Emanuel Ezekiel Benaiah Salim (NIM 202621009, D3 Keperawatan, STIKES Elisabeth Semarang, Nov 2026).
                         </li>
                         <li>
-                            <strong class="text-white">Class &amp; Standard Textbooks:</strong> Semester 1 Basic Biomedicine lectures at STIKES Elisabeth Semarang alongside standard references like Guyton &amp; Hall, Tortora, and Ethel Sloane.
+                            <strong class="text-white">Class and Standard Textbooks:</strong> Semester 1 Basic Biomedicine lectures at STIKES Elisabeth Semarang alongside standard references like Guyton and Hall, Tortora, and Ethel Sloane.
                         </li>
                     </ul>
                 </div>
@@ -1174,32 +1189,32 @@
     </div>
 
     <!-- =====================================================================
-         VIEW 4: DEDICATED BUSINESS ADS & DAILY VIDEO EDITING SECTION
+         VIEW 4: DEDICATED BUSINESS ADS AND DAILY VIDEO EDITING SECTION
          ===================================================================== -->
-    <div id="view-ads" class="page-view">
-        <header class="pt-32 pb-14 border-b border-borderSubtle/60 grid-bg">
+    <div id="view-ads" class="pageView">
+        <header class="pt-32 pb-14 border-b border-borderSubtle/60 gridBg">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                     <button type="button" onclick="switchView('portfolio')" class="px-4 py-2 rounded-lg bg-slateCard border border-borderSubtle text-xs font-mono text-slate-300 hover:border-cyanAccent transition-colors">
                         ← Back to Main Portfolio
                     </button>
                     <button type="button" onclick="switchView('apparel')" class="px-4 py-2 rounded-lg bg-slateCard border border-borderSubtle text-xs font-mono text-amberAccent hover:border-amberAccent transition-colors">
-                        Switch to Custom Apparel &amp; Logos →
+                        Switch to Custom Apparel and Logos →
                     </button>
                 </div>
 
                 <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-slateCard border border-borderSubtle text-xs font-mono text-cyanAccent mb-5">
-                    <span>BUSINESS ADS &amp; DAILY VIDEO EDITING</span>
+                    <span>BUSINESS ADS and DAILY VIDEO EDITING</span>
                     <span class="text-slate-600">/</span>
-                    <span>INSTAGRAM &amp; COMPANY CLIPS</span>
+                    <span>INSTAGRAM and COMPANY CLIPS</span>
                     <span class="text-slate-600">/</span>
                     <span>ROUGH EDITING NOTES</span>
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-4xl">
-                    Ads &amp; Daily Video Editing Notes
+                    Ads and Daily Video Editing Notes
                 </h1>
                 <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
-                    Things I picked up making ads and editing company videos every day for family businesses in high school—keeping daily cuts fast, hooking scrollers early, and getting Instagram posts out cleanly.
+                    Things I picked up making ads and editing company videos every day for family businesses in high school, keeping daily cuts fast, hooking scrollers early, and getting Instagram posts out cleanly.
                 </p>
             </div>
         </header>
@@ -1209,7 +1224,7 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">Direct File Download</span>
-                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Ads &amp; Video Editing Notes</h2>
+                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Ads and Video Editing Notes</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
                         Grab the short notes on templates, rough cuts, hooks, captions, safe zones, and Instagram checks.
                     </p>
@@ -1225,45 +1240,45 @@
             </div>
         </section>
 
-        <!-- Ads & Video Notes -->
+        <!-- Ads and Video Notes -->
         <section class="py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
                 <div class="grid md:grid-cols-2 gap-6">
-                    <article class="bg-slateCard rounded-xl p-6 card-border">
-                        <div class="font-mono text-xs text-cyanAccent mb-2">01 • DAILY EDITS &amp; TEMPLATES</div>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder">
+                        <div class="font-mono text-xs text-cyanAccent mb-2">01 • DAILY EDITS and TEMPLATES</div>
                         <h2 class="text-lg font-bold text-white mb-3">Not Starting From Zero Every Day</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
                             <li>When you have to put out company videos daily, rebuilding fonts, colors, and audio tracks from scratch eats way too much time. Keep one clean base project ready to duplicate.</li>
-                            <li>Do the rough cut first—chop out dead air, pauses, and clips that drag before messing with transitions or color tweaks.</li>
-                            <li>Drop raw footage, B-roll, voiceovers, music/SFX, and exports into labeled folders before touching the timeline so you aren't hunting for files mid-edit.</li>
+                            <li>Do the rough cut first, chop out dead air, pauses, and clips that drag before messing with transitions or color tweaks.</li>
+                            <li>Drop raw footage, B roll, voiceovers, music/SFX, and exports into labeled folders before touching the timeline so you aren't hunting for files mid edit.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border">
-                        <div class="font-mono text-xs text-cyanAccent mb-2">02 • HOOKS &amp; KEEPING IT SIMPLE</div>
-                        <h2 class="text-lg font-bold text-white mb-3">First Few Seconds &amp; One Main Point</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder">
+                        <div class="font-mono text-xs text-cyanAccent mb-2">02 • HOOKS and KEEPING IT SIMPLE</div>
+                        <h2 class="text-lg font-bold text-white mb-3">First Few Seconds and One Main Point</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>People scroll fast on Instagram—open right away with the actual subject, problem, or strongest visual in the first 2–3 seconds instead of a slow logo fade-in.</li>
+                            <li>People scroll fast on Instagram, open right away with the actual subject, problem, or strongest visual in the first 2 to 3 seconds instead of a slow logo fade in.</li>
                             <li>Stick to one main message or offer per clip. Trying to cram five different points into one short ad usually makes people tune out.</li>
                             <li>End with one clear next step (where to look, what to check, or how to message) that actually matches what the video showed.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border">
-                        <div class="font-mono text-xs text-cyanAccent mb-2">03 • CUTS, B-ROLL &amp; ON-SCREEN TEXT</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Pacing &amp; Keeping Text Readable</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder">
+                        <div class="font-mono text-xs text-cyanAccent mb-2">03 • CUTS, B ROLL and ON SCREEN TEXT</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Pacing and Keeping Text Readable</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
                             <li>Cut on movement, beat changes, or natural pauses in speech instead of throwing random flashy transitions everywhere.</li>
-                            <li>Show the actual space, product details, or real use case in B-roll while talking about it—seeing it works way better than just talking at the camera.</li>
+                            <li>Show the actual space, product details, or real use case in B roll while talking about it, seeing it works way better than just talking at the camera.</li>
                             <li>Keep text and faces out of the bottom and right edges where Reels/Stories buttons sit, and add a subtle backing or contrast so words stay readable over busy clips.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border">
-                        <div class="font-mono text-xs text-cyanAccent mb-2">04 • AUDIO, CAPTIONS &amp; FINAL CHECK</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Sound Balance &amp; Before Posting</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder">
+                        <div class="font-mono text-xs text-cyanAccent mb-2">04 • AUDIO, CAPTIONS and FINAL CHECK</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Sound Balance and Before Posting</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>Keep voices clear and front-and-center, with background music tucked low enough that you never have to strain to hear what's being said.</li>
+                            <li>Keep voices clear and front and center, with background music tucked low enough that you never have to strain to hear what's being said.</li>
                             <li>Add short, clean captions because plenty of people watch Instagram feeds and Reels on mute.</li>
                             <li>Match the aspect ratio before exporting (9:16 for Reels/Stories, 4:5 or 1:1 for standard feed posts) and watch the exported file once all the way through at 1x speed to catch typos or audio spikes.</li>
                         </ul>
@@ -1273,7 +1288,7 @@
                 <!-- References Block -->
                 <div class="bg-slateCard rounded-xl p-6 md:p-8 border border-borderSubtle">
                     <span class="font-mono text-xs uppercase tracking-widest text-cyanAccent">Reference Links</span>
-                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Platform Specs &amp; Guidelines</h2>
+                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Platform Specs and Guidelines</h2>
                     <ul class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
                         <li>
                             <strong class="text-white">Instagram Business:</strong>
@@ -1289,22 +1304,22 @@
         </section>
 
         <footer class="py-10 border-t border-borderSubtle text-center font-mono text-xs text-slate-500">
-            FRANCESCO SALIM • BUSINESS ADS &amp; DAILY VIDEO EDITING • <button type="button" onclick="switchView('portfolio')" class="text-cyanAccent hover:underline">RETURN TO MAIN PORTFOLIO</button>
+            FRANCESCO SALIM • BUSINESS ADS and DAILY VIDEO EDITING • <button type="button" onclick="switchView('portfolio')" class="text-cyanAccent hover:underline">RETURN TO MAIN PORTFOLIO</button>
         </footer>
     </div>
 
     <!-- =====================================================================
-         VIEW 5: DEDICATED CUSTOM T-SHIRTS, CLOTHES, HATS & LOGOS SECTION
+         VIEW 5: DEDICATED CUSTOM T-SHIRTS, CLOTHES, HATS and LOGOS SECTION
          ===================================================================== -->
-    <div id="view-apparel" class="page-view">
-        <header class="pt-32 pb-14 border-b border-borderSubtle/60 grid-bg">
+    <div id="view-apparel" class="pageView">
+        <header class="pt-32 pb-14 border-b border-borderSubtle/60 gridBg">
             <div class="max-w-6xl mx-auto px-4 sm:px-6">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
                     <button type="button" onclick="switchView('portfolio')" class="px-4 py-2 rounded-lg bg-slateCard border border-borderSubtle text-xs font-mono text-slate-300 hover:border-cyanAccent transition-colors">
                         ← Back to Main Portfolio
                     </button>
                     <button type="button" onclick="switchView('ads')" class="px-4 py-2 rounded-lg bg-slateCard border border-borderSubtle text-xs font-mono text-cyanAccent hover:border-cyanAccent transition-colors">
-                        Switch to Ads &amp; Video Editing →
+                        Switch to Ads and Video Editing →
                     </button>
                 </div>
 
@@ -1316,10 +1331,10 @@
                     <span>13 CLIENTS SERVED</span>
                 </div>
                 <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight max-w-4xl">
-                    Apparel, Hats &amp; Logos Studio Notes
+                    Apparel, Hats and Logos Studio Notes
                 </h1>
                 <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
-                    Notes from running <strong class="text-white">Eclipse_Studio.ID</strong> (started June 21, 2025; 13 clients so far)—what actually holds up when making custom shirts, clothes, hats, and logos instead of designs that only look good zoomed in on a screen.
+                    Notes from running <strong class="text-white">Eclipse_Studio.ID</strong> (started June 21, 2025, 13 clients so far), what actually holds up when making custom shirts, clothes, hats, and logos instead of designs that only look good zoomed in on a screen.
                 </p>
 
                 <div class="mt-8 flex flex-wrap gap-3">
@@ -1335,7 +1350,7 @@
             <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
                     <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">Direct File Download</span>
-                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Apparel &amp; Logos Studio Notes</h2>
+                    <h2 class="text-xl md:text-2xl font-bold text-white mt-1">Download Apparel and Logos Studio Notes</h2>
                     <p class="text-xs sm:text-sm text-slate-400 mt-1">
                         Grab the notes on logo scaling, front/back shirt placement, hat textures, 300 DPI transparent PNGs, and client file prep.
                     </p>
@@ -1351,47 +1366,47 @@
             </div>
         </section>
 
-        <!-- Apparel & Logos Notes -->
+        <!-- Apparel and Logos Notes -->
         <section class="py-16">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
                 <div class="grid md:grid-cols-2 gap-6">
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
                         <div class="font-mono text-xs text-amberAccent mb-2">01 • LOGOS THAT ACTUALLY SCALE</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Keep Marks Clean Small &amp; Large</h2>
+                        <h2 class="text-lg font-bold text-white mb-3">Keep Marks Clean Small and Large</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>Zoom out until the logo is tiny—if the main shape and text still read like a chest badge, cap front, or profile icon, it's solid.</li>
-                            <li>Skip super-thin hairlines and tiny micro-text; they look sharp on a monitor but blur, bleed, or disappear once printed or stitched onto fabric.</li>
+                            <li>Zoom out until the logo is tiny, if the main shape and text still read like a chest badge, cap front, or profile icon, it's solid.</li>
+                            <li>Skip super thin hairlines and tiny micro text. They look sharp on a monitor but blur, bleed, or disappear once printed or stitched onto fabric.</li>
                             <li>Check light and dark versions early so contrast doesn't fall apart when a client wants both black and white blanks.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">02 • FRONT &amp; BACK SHIRT LAYOUTS</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Placement, Seams &amp; Breathing Room</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
+                        <div class="font-mono text-xs text-amberAccent mb-2">02 • FRONT and BACK SHIRT LAYOUTS</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Placement, Seams and Breathing Room</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>Decide the balance upfront: either a clean left-chest mark up front with the big artwork on the back, or one strong front centerpiece without both sides fighting for attention.</li>
+                            <li>Decide the balance upfront: either a clean left chest mark up front with the big artwork on the back, or one strong front centerpiece without both sides fighting for attention.</li>
                             <li>Watch out for shoulder seams, collars, pockets, and underarm folds so important lettering or faces don't get cut in half when worn.</li>
                             <li>Use the shirt color as part of the design instead of trapping every graphic inside a stiff box.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">03 • HATS &amp; FABRIC TEXTURE</div>
-                        <h2 class="text-lg font-bold text-white mb-3">Designing for Caps &amp; Rougher Weaves</h2>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
+                        <div class="font-mono text-xs text-amberAccent mb-2">03 • HATS and FABRIC TEXTURE</div>
+                        <h2 class="text-lg font-bold text-white mb-3">Designing for Caps and Rougher Weaves</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
-                            <li>Hat crowns curve and have limited vertical room—keep cap graphics compact, centered, and bold so the edges don't warp awkwardly.</li>
-                            <li>Twill, canvas, and heavy cotton texture eat delicate gradients and tiny details; cleaner shapes and solid edges hold up way better.</li>
+                            <li>Hat crowns curve and have limited vertical room, keep cap graphics compact, centered, and bold so the edges don't warp awkwardly.</li>
+                            <li>Twill, canvas, and heavy cotton texture eat delicate gradients and tiny details. Cleaner shapes and solid edges hold up way better.</li>
                             <li>Test artwork on realistic shirt and cap mockups so sizing looks right on a body, not just floating on a flat artboard.</li>
                         </ul>
                     </article>
 
-                    <article class="bg-slateCard rounded-xl p-6 card-border card-amber">
-                        <div class="font-mono text-xs text-amberAccent mb-2">04 • CLIENT REVISIONS &amp; EXPORT FILES</div>
+                    <article class="bg-slateCard rounded-xl p-6 cardBorder cardAmber">
+                        <div class="font-mono text-xs text-amberAccent mb-2">04 • CLIENT REVISIONS and EXPORT FILES</div>
                         <h2 class="text-lg font-bold text-white mb-3">Smooth Commissions From Brief to Print</h2>
                         <ul class="space-y-2.5 text-sm text-slate-300 leading-relaxed list-disc pl-5">
                             <li>Lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts so you don't redo the whole layout later.</li>
                             <li>Ask clients to send revision notes together in one batch instead of ten separate messages changing one tiny thing at a time.</li>
-                            <li>Export crisp, high-resolution files (aiming for ~300 DPI for print) with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.</li>
+                            <li>Export crisp, high resolution files (aiming for ~300 DPI for print) with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.</li>
                         </ul>
                     </article>
                 </div>
@@ -1399,7 +1414,7 @@
                 <!-- References Block -->
                 <div class="bg-slateCard rounded-xl p-6 md:p-8 border border-borderSubtle">
                     <span class="font-mono text-xs uppercase tracking-widest text-amberAccent">Reference Links</span>
-                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Studio &amp; Layout Resources</h2>
+                    <h2 class="text-xl font-bold text-white mt-1 mb-4">Studio and Layout Resources</h2>
                     <ul class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
                         <li>
                             <strong class="text-white">Eclipse_Studio.ID (Instagram):</strong>
@@ -1415,7 +1430,7 @@
         </section>
 
         <footer class="py-10 border-t border-borderSubtle text-center font-mono text-xs text-slate-500">
-            FRANCESCO SALIM • ECLIPSE_STUDIO.ID (CUSTOM CLOTHES, HATS, T-SHIRTS &amp; LOGOS) • <button type="button" onclick="switchView('portfolio')" class="text-cyanAccent hover:underline">RETURN TO MAIN PORTFOLIO</button>
+            FRANCESCO SALIM • ECLIPSE_STUDIO.ID (CUSTOM CLOTHES, HATS, T-SHIRTS and LOGOS) • <button type="button" onclick="switchView('portfolio')" class="text-cyanAccent hover:underline">RETURN TO MAIN PORTFOLIO</button>
         </footer>
     </div>
 
@@ -1435,10 +1450,10 @@
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
 
-        // Single-File Multi-View Router
+        // Single File Multi View Router
         function switchView(viewName) {
-            document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
-            const target = document.getElementById('view-' + viewName);
+            document.querySelectorAll('.pageView').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById('view' + viewName.charAt(0).toUpperCase() + viewName.slice(1));
             if (target) target.classList.add('active');
 
             const tabs = {
@@ -1477,32 +1492,32 @@
         const projectDetails = {
             musicprod: {
                 tag: 'Music Production // Personal Account: franssalim122',
-                title: 'DAW Arrangement, Mixing & Stereo XY',
+                title: 'DAW Arrangement, Mixing and Stereo XY',
                 body: 'All music and audio work uses my personal account franssalim122. Built on my Music Production background at UIC College BSD using Ableton Live and FL Studio, covering arrangement, gain staging, EQ and dynamics, mashups, remixes, and coincident XY stereo microphone placement.'
             },
             tshirt: {
-                tag: 'Eclipse_Studio.ID // Apparel, Hats & Logos',
-                title: 'Custom T-Shirts, Clothes, Hats & Logos',
+                tag: 'Eclipse_Studio.ID // Apparel, Hats and Logos',
+                title: 'Custom T-Shirts, Clothes, Hats and Logos',
                 body: 'Started June 21, 2025 with 13 clients served so far. I make custom clothes, hats, front and back t-shirts, and logos using Canva Pro, 300 DPI exports, and transparent PNGs alongside painting.'
             },
             ads: {
-                tag: 'Advertising & Video // Business Media',
-                title: 'Business Ads & Daily Video Editing',
+                tag: 'Advertising and Video // Business Media',
+                title: 'Business Ads and Daily Video Editing',
                 body: 'Helped with ads for family businesses in high school, putting together promotional visuals, editing company videos every day, and posting updates on Instagram.'
             },
             servers: {
-                tag: 'Systems & Community // Bots & Servers',
-                title: 'AEGIS Bot, StellarNetwork & Communities',
-                body: "Worked on AEGIS Bot (moderation, anti-raid, anti-nuke, ticket flows in Python, Discord.py, and SQLite) as well as StellarNetwork, Galactic SMP, Blackout Realms, Known's Place, Known's Cave, and The Venn Diagram."
+                tag: 'Systems and Community // Bots and Servers',
+                title: 'AEGIS Bot, StellarNetwork and Communities',
+                body: "Worked on AEGIS Bot (moderation, anti raid, anti nuke, ticket flows in Python, Discord.py, and SQLite) as well as StellarNetwork, Galactic SMP, Blackout Realms, Known's Place, Known's Cave, and The Venn Diagram."
             },
             audio: {
-                tag: 'Foley, Drums & Songwriting // franssalim122',
-                title: 'Foley Artistry & Drums',
+                tag: 'Foley, Drums and Songwriting // franssalim122',
+                title: 'Foley Artistry and Drums',
                 body: 'Shared under personal account franssalim122: Foley sound effects, drum covers and sticking tutorials, songwriting, and concepts like Daydream and Missing Piece.'
             },
             aiweb: {
-                tag: 'Programming, Analytics & ML // Prototypes',
-                title: 'Student Analytics, ML Experiments & AI Chat',
+                tag: 'Programming, Analytics and ML // Prototypes',
+                title: 'Student Analytics, ML Experiments and AI Chat',
                 body: 'Coding in Python, Java, HTML/CSS, and JavaScript in VS Code and IDLE, including student data charts with Pandas and Matplotlib, p5.js and ml5.js sketches, and an AI character chat web app.'
             },
             academic: {
@@ -1520,8 +1535,8 @@
             });
         }
 
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const projectCards = document.querySelectorAll('.project-card');
+        const filterBtns = document.querySelectorAll('.filterBtn');
+        const projectCards = document.querySelectorAll('.projectCard');
 
         filterBtns.forEach(btn => {
             btn.addEventListener('click', () => {
@@ -1548,7 +1563,7 @@
         const modalTitle = document.getElementById('modal-title');
         const modalBody = document.getElementById('modal-body');
 
-        document.querySelectorAll('.modal-trigger').forEach(trigger => {
+        document.querySelectorAll('.modalTrigger').forEach(trigger => {
             trigger.addEventListener('click', () => {
                 const key = trigger.getAttribute('data-project');
                 const data = projectDetails[key];
@@ -1609,54 +1624,54 @@
             }, 2500);
         }
 
-        // Downloadable Content 1: Music & Drum Notes (@franssalim122)
-        const musicDocumentContent = `franssalim122 - rough music & drum notes
+        // Downloadable Content 1: Music and Drum Notes (@franssalim122)
+        const musicDocumentContent = `franssalim122: rough music and drum notes
 UIC College BSD
 
 just rough notes from how i actually mess around with tracks and drums. not a textbook.
 
-daws & arranging
-- i switch between ableton and fl studio depending on mood. fl is fast for drums and piano roll ideas, ableton is handy when warping audio or moving loops around.
-- usually start with a messy drum loop or a short idea, let it loop way too long, then chop it into parts so it doesn't get repetitive.
-- warping/time stretch gets annoying when vocals or timing drift, so i check transients early instead of fixing a whole take later.
-- some ideas/tracks i've messed around with: Daydream, Missing Piece. sometimes chasing Janji or Major Lazer energy, sometimes just random.
+daws and arranging
+* i switch between ableton and fl studio depending on mood. fl is fast for drums and piano roll ideas, ableton is handy when warping audio or moving loops around.
+* usually start with a messy drum loop or a short idea, let it loop way too long, then chop it into parts so it doesn't get repetitive.
+* warping/time stretch gets annoying when vocals or timing drift, so i check transients early instead of fixing a whole take later.
+* some ideas/tracks i've messed around with: Daydream, Missing Piece. sometimes chasing Janji or Major Lazer energy, sometimes just random.
 
-levels, eq & compression
-- try not to clip channels before the master. around -12 to -6 dbfs gives enough breathing room before plugins.
-- eq: cut low rumble where it isn't needed and carve space between kick and bass so they aren't fighting. cutting a little usually sounds cleaner than boosting everything.
-- compression: keep things even without killing the punch. if it pumps weird or flattens drums too much, back off.
+levels, eq and compression
+* try not to clip channels before the master. around 12 to 6 dbfs gives enough breathing room before plugins.
+* eq: cut low rumble where it isn't needed and carve space between kick and bass so they aren't fighting. cutting a little usually sounds cleaner than boosting everything.
+* compression: keep things even without killing the punch. if it pumps weird or flattens drums too much, back off.
 
-mics, xy & drums
-- xy stereo: two matching cardioid mics close together (capsules near each other) at around 90-135 deg. since they're almost at the same spot, timing stays tight and mono sounds fine without hollow phasing.
-- cardioid cuts down some room junk from behind; getting closer brings out low end (proximity), sometimes nice, sometimes boomy.
-- drum practice, sticking, covers -> post under franssalim122.
+mics, xy and drums
+* xy stereo: two matching cardioid mics close together (capsules near each other) at around 90 to 135 deg. since they're almost at the same spot, timing stays tight and mono sounds fine without hollow phasing.
+* cardioid cuts down some room junk from behind, getting closer brings out low end (proximity), sometimes nice, sometimes boomy.
+* drum practice, sticking, covers -> post under franssalim122.
 
-foley, loudness & ai
-- foley: recording real things (footsteps, clothes, tapping, random objects) and lining them up with video. pitching/layering helps it sit right.
-- loudness/mastering: check peaks and lufs so it isn't way quieter than everything else or crushed flat.
-- ai in music: okay for brainstorming, stems, or messing around with workflow, but taste and choices still have to be mine.
+foley, loudness and ai
+* foley: recording real things (footsteps, clothes, tapping, random objects) and lining them up with video. pitching/layering helps it sit right.
+* loudness/mastering: check peaks and lufs so it isn't way quieter than everything else or crushed flat.
+* ai in music: okay for brainstorming, stems, or messing around with workflow, but taste and choices still have to be mine.
 
-busses, sends & room
-- put drums or synths on a bus when i want to balance or glue them together.
-- reverb/delay on sends so dry sounds stay clear. light sidechain from kick to bass helps low end breathe.
-- room isn't treated like a big studio, just cutting early reflections, sitting in a triangle near ear level, and checking on headphones/speakers.
+busses, sends and room
+* put drums or synths on a bus when i want to balance or glue them together.
+* reverb/delay on sends so dry sounds stay clear. light sidechain from kick to bass helps low end breathe.
+* room isn't treated like a big studio, just cutting early reflections, sitting in a triangle near ear level, and checking on headphones/speakers.
 
 links
-- https://www.ableton.com/en/live-manual/
-- https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/
-- https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/
-- https://www.soundonsound.com/
-- https://www.aes.org/standards/
+* https://www.ableton.com/en/live-manual/
+* https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/
+* https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/
+* https://www.soundonsound.com/
+* https://www.aes.org/standards/
 `;
 
-        // Pure client-side PDF generator (PDF 1.4, A4 portrait, clean wrapped lines & pagination)
+        // Pure client side PDF generator (PDF 1.4, A4 portrait, clean wrapped lines and pagination)
         function buildPdfBlob(titleText, bodyText) {
             function sanitizePdfText(str) {
                 return str
-                    .replace(/\u2014|\u2013/g, '-')
-                    .replace(/\u2018|\u2019/g, "'")
-                    .replace(/\u201c|\u201d/g, '"')
-                    .replace(/\u2192/g, '->')
+                    .replace(/[\u2014\u2013]/g, ' ')
+                    .replace(/[\u2018\u2019]/g, "'")
+                    .replace(/[\u201c\u201d]/g, '"')
+                    .replace(/\u2192/g, 'to')
                     .replace(/\u2248/g, '~')
                     .replace(/\u00b0/g, ' deg')
                     .replace(/\u2026/g, '...')
@@ -1721,7 +1736,7 @@ links
                 let y = startY;
 
                 pageLines.forEach((l, idx) => {
-                    const isHeading = (pIdx === 0 && idx === 0) || /^[0-9]{2}\.\s+[A-Z]/.test(l) || /^[A-Z][A-Z0-9\s&()/-]{5,}$/.test(l.trim());
+                    const isHeading = (pIdx === 0 && idx === 0) || /^[0-9]{2}\.\s+[A-Z]/.test(l) || /^[A-Z][A-Z0-9\s&()/,]{5,}$/.test(l.trim());
                     const fontAlias = isHeading ? '/F2' : '/F1';
                     const fontSize = (pIdx === 0 && idx === 0) ? 13 : (isHeading ? 10.5 : 9.5);
                     cmds.push(`${fontAlias} ${fontSize} Tf`);
@@ -1738,7 +1753,7 @@ links
                 objects[contentObjId] = `${contentObjId} 0 obj\n<< /Length ${byteLen} >>\nstream\n${streamData}\nendstream\nendobj`;
             });
 
-            let pdf = '%PDF-1.4\n';
+            let pdf = '%PDF 1.4\n';
             const offsets = [0];
             for (let id = 1; id < objects.length; id++) {
                 offsets[id] = new TextEncoder().encode(pdf).length;
@@ -1769,7 +1784,7 @@ links
 
         function downloadMusicFile(ext) {
             if (ext === 'pdf') {
-                const pdfBlob = buildPdfBlob('Music & Drum Notes — @franssalim122', musicDocumentContent);
+                const pdfBlob = buildPdfBlob('Music and Drum Notes: @franssalim122', musicDocumentContent);
                 triggerBlobDownload(pdfBlob, 'Music_Drum_Notes_franssalim122.pdf');
                 return;
             }
@@ -1780,136 +1795,136 @@ links
         // Downloadable Content 2: Human Biomedicine Study Notes (15 Systems)
         const biomedikDocumentContent = `Human Biomedicine Study Notes (15 Systems)
 Francesco Emanuel Ezekiel Benaiah Salim | NIM 202621009
-D3 Keperawatan — STIKES Elisabeth Semarang (Nov 2026)
+D3 Keperawatan: STIKES Elisabeth Semarang (Nov 2026)
 
-quick review notes from class & my summary doc.
+quick review notes from class and my summary doc.
 
-1. cells & biochemistry
-- homeostasis keeps internal stuff steady (blood pH around 7.35-7.45).
-- planes/directions: sagittal, frontal/coronal, transverse; superior/inferior, anterior/posterior, medial/lateral, proximal/distal.
-- cell parts: membrane (phospholipid bilayer), nucleus, mitochondria (~30-32 ATP), ribosomes, rough/smooth ER, golgi, lysosomes.
-- 4 tissues: epithelial, connective, muscle, nervous.
-- metabolism: glycolysis, pyruvate -> acetyl-CoA, krebs cycle, electron transport/oxidative phosphorylation. watch ICF/ECF fluids, Na+, K+, Ca2+, Cl-, and acid-base balance.
+1. cells and biochemistry
+* homeostasis keeps internal stuff steady (blood pH around 7.35 to 7.45).
+* planes/directions: sagittal, frontal/coronal, transverse, superior/inferior, anterior/posterior, medial/lateral, proximal/distal.
+* cell parts: membrane (phospholipid bilayer), nucleus, mitochondria (~30 to 32 ATP), ribosomes, rough/smooth ER, golgi, lysosomes.
+* 4 tissues: epithelial, connective, muscle, nervous.
+* metabolism: glycolysis, pyruvate to acetyl CoA, krebs cycle, electron transport/oxidative phosphorylation. watch ICF/ECF fluids, Na+, K+, Ca2+, Cl, and acid base balance.
 
 02. integumentary
-- epidermis (avascular): corneum, lucidum (thick skin), granulosum, spinosum, basale. cells: keratinocytes, melanocytes, langerhans, merkel.
-- dermis (papillary & reticular) + hypodermis (fat/insulation).
-- eccrine/apocrine sweat glands, sebaceous glands, hair, nails; temperature control & vitamin D.
+* epidermis (avascular): corneum, lucidum (thick skin), granulosum, spinosum, basale. cells: keratinocytes, melanocytes, langerhans, merkel.
+* dermis (papillary and reticular) + hypodermis (fat/insulation).
+* eccrine/apocrine sweat glands, sebaceous glands, hair, nails, temperature control and vitamin D.
 
 03. skeletal
-- 206 bones total: axial (80: skull, ear ossicles/hyoid, spine, ribcage) & appendicular (126: arms/shoulders, legs/pelvis).
-- bone shapes: long, short, flat, irregular, sesamoid.
-- osteoblasts build, osteocytes maintain, osteoclasts break down; PTH, calcitonin, and vitamin D help regulate calcium.
+* 206 bones total: axial (80: skull, ear ossicles/hyoid, spine, ribcage) and appendicular (126: arms/shoulders, legs/pelvis).
+* bone shapes: long, short, flat, irregular, sesamoid.
+* osteoblasts build, osteocytes maintain, osteoclasts break down, PTH, calcitonin, and vitamin D help regulate calcium.
 
 04. muscular
-- skeletal (voluntary, striated), smooth (involuntary, non-striated), cardiac (heart, intercalated discs).
-- sarcomeres, actin & myosin; nerve signal -> Ca2+ release -> cross-bridge pull using ATP.
-- metabolic fatigue vs DOMS (soreness after tough/eccentric work).
+* skeletal (voluntary, striated), smooth (involuntary, non striated), cardiac (heart, intercalated discs).
+* sarcomeres, actin and myosin, nerve signal to Ca2+ release to cross bridge pull using ATP.
+* metabolic fatigue vs DOMS (soreness after tough/eccentric work).
 
 05. joints
-- fibrous/synarthroses (sutures, gomphoses), cartilaginous/amphiarthroses (pubic symphysis, discs), synovial/diarthroses (hinge, ball-and-socket, pivot, saddle, condyloid, plane).
+* fibrous/synarthroses (sutures, gomphoses), cartilaginous/amphiarthroses (pubic symphysis, discs), synovial/diarthroses (hinge, ball and socket, pivot, saddle, condyloid, plane).
 
 06. nervous
-- neurons + myelin (schwann cells in PNS, oligodendrocytes in CNS) + glia (astrocytes/BBB, microglia, ependymal).
-- brain (cerebrum, diencephalon, brainstem, cerebellum), meninges & CSF, spinal cord & reflexes.
-- 12 cranial nerves, 31 spinal nerves; sympathetic vs parasympathetic.
+* neurons + myelin (schwann cells in PNS, oligodendrocytes in CNS) + glia (astrocytes/BBB, microglia, ependymal).
+* brain (cerebrum, diencephalon, brainstem, cerebellum), meninges and CSF, spinal cord and reflexes.
+* 12 cranial nerves, 31 spinal nerves, sympathetic vs parasympathetic.
 
 07. special senses
-- eye: cornea, iris/pupil, retina (rods & cones, fovea).
-- ear: pinna, eardrum, ossicles, cochlea/organ of corti, semicircular canals & vestibule.
-- smell, taste buds, and skin receptors (touch, pressure, temp, pain).
+* eye: cornea, iris/pupil, retina (rods and cones, fovea).
+* ear: pinna, eardrum, ossicles, cochlea/organ of corti, semicircular canals and vestibule.
+* smell, taste buds, and skin receptors (touch, pressure, temp, pain).
 
 08. endocrine
-- mostly negative feedback; hypothalamus & pituitary (GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin), thyroid/parathyroid (T3/T4, calcitonin, PTH), adrenals (aldosterone, cortisol, epi/norepi), pancreas (insulin, glucagon), pineal, thymus, gonads.
+* mostly negative feedback, hypothalamus and pituitary (GH, TSH, ACTH, FSH, LH, prolactin, ADH, oxytocin), thyroid/parathyroid (T3/T4, calcitonin, PTH), adrenals (aldosterone, cortisol, epi/norepi), pancreas (insulin, glucagon), pineal, thymus, gonads.
 
 09. cardiovascular
-- 4 heart chambers, AV & semilunar valves, electrical path (SA node -> AV node -> bundle of his -> branches -> purkinje), S1/S2 sounds.
-- CO = HR x SV; arteries, capillaries, veins; pulmonary vs systemic circulation.
+* 4 heart chambers, AV and semilunar valves, electrical path (SA node to AV node to bundle of his to branches to purkinje), S1/S2 sounds.
+* CO = HR x SV, arteries, capillaries, veins, pulmonary vs systemic circulation.
 
 10. hematologic
-- plasma (~55%: water, albumin, globulins, fibrinogen) & cells (~45%: RBCs/hemoglobin, WBCs, platelets).
-- clotting: vessel spasm, platelet plug, fibrin clot; ABO & Rh typing.
+* plasma (~55%: water, albumin, globulins, fibrinogen) and cells (~45%: RBCs/hemoglobin, WBCs, platelets).
+* clotting: vessel spasm, platelet plug, fibrin clot, ABO and Rh typing.
 
-11. lymphatic & immune
-- lymph ducts, bone marrow & thymus, nodes/spleen/tonsils.
-- innate (barriers, phagocytes, NK, complement, inflammation, fever) vs adaptive (B cells/antibodies, CD4+ & CD8+ T cells).
+11. lymphatic and immune
+* lymph ducts, bone marrow and thymus, nodes/spleen/tonsils.
+* innate (barriers, phagocytes, NK, complement, inflammation, fever) vs adaptive (B cells/antibodies, CD4+ and CD8+ T cells).
 
 12. respiratory
-- airways, alveoli, right lung (3 lobes) vs left lung (2 lobes), pleura.
-- breathing pressure & surfactant (type II cells); lung volumes; O2 on hemoglobin & CO2 mostly as HCO3-; brainstem control.
+* airways, alveoli, right lung (3 lobes) vs left lung (2 lobes), pleura.
+* breathing pressure and surfactant (type II cells), lung volumes, O2 on hemoglobin and CO2 mostly as HCO3, brainstem control.
 
 13. digestive
-- mouth, esophagus, stomach, small intestine (duodenum, jejunum, ileum with villi/microvilli), large intestine, rectum/anus.
-- salivary glands, liver/bile, gallbladder, pancreas; carbs/proteins -> portal blood, fats -> chylomicrons/lacteals.
+* mouth, esophagus, stomach, small intestine (duodenum, jejunum, ileum with villi/microvilli), large intestine, rectum/anus.
+* salivary glands, liver/bile, gallbladder, pancreas, carbs/proteins to portal blood, fats to chylomicrons/lacteals.
 
 14. urinary
-- kidneys, ureters, bladder, urethra.
-- filtration (GFR ~125 mL/min), reabsorption (PCT, loop, DCT/collecting duct with ADH & aldosterone), secretion; RAAS, EPO, calcitriol.
+* kidneys, ureters, bladder, urethra.
+* filtration (GFR ~125 mL/min), reabsorption (PCT, loop, DCT/collecting duct with ADH and aldosterone), secretion, RAAS, EPO, calcitriol.
 
 15. reproductive
-- male: testes (sperm & testosterone, ~32-34 C in scrotum), epididymis, vas deferens, seminal vesicles, prostate, bulbourethral glands.
-- female: ovaries, fallopian tubes, uterus, vagina, FSH/LH ovarian & menstrual cycles, mammary glands.
+* male: testes (sperm and testosterone, ~32 to 34 C in scrotum), epididymis, vas deferens, seminal vesicles, prostate, bulbourethral glands.
+* female: ovaries, fallopian tubes, uterus, vagina, FSH/LH ovarian and menstrual cycles, mammary glands.
 `;
 
-        const adsDocumentContent = `ads & daily video editing notes
+        const adsDocumentContent = `ads and daily video editing notes
 francesco salim
 
 things i picked up making ads and editing company videos every day in high school.
 
-daily edits & templates
-- when you have to put out company videos daily, rebuilding fonts, colors, and audio tracks from scratch eats way too much time. keep one clean base project ready to duplicate.
-- do the rough cut first: chop out dead air, pauses, and clips that drag before messing with transitions or color tweaks.
-- drop raw footage, b-roll, voiceovers, music/sfx, and exports into labeled folders before touching the timeline.
+daily edits and templates
+* when you have to put out company videos daily, rebuilding fonts, colors, and audio tracks from scratch eats way too much time. keep one clean base project ready to duplicate.
+* do the rough cut first: chop out dead air, pauses, and clips that drag before messing with transitions or color tweaks.
+* drop raw footage, b roll, voiceovers, music/sfx, and exports into labeled folders before touching the timeline.
 
-hooks & keeping it simple
-- people scroll fast on instagram - open right away with the actual subject, problem, or strongest visual in the first 2-3 seconds instead of a slow logo fade-in.
-- stick to one main message or offer per clip so viewers don't tune out.
-- end with one clear next step (where to look, what to check, or how to message) that matches what the video showed.
+hooks and keeping it simple
+* people scroll fast on instagram, open right away with the actual subject, problem, or strongest visual in the first 2 to 3 seconds instead of a slow logo fade in.
+* stick to one main message or offer per clip so viewers don't tune out.
+* end with one clear next step (where to look, what to check, or how to message) that matches what the video showed.
 
-cuts, b-roll, captions & checks
-- cut on movement, beat changes, or natural pauses instead of throwing random flashy transitions everywhere.
-- show the actual space, product details, or real use case in b-roll while talking about it.
-- keep text and faces away from the bottom and right edges where reels/stories buttons sit, and add short captions since plenty of people watch on mute.
-- keep voices clear with music tucked underneath, match the aspect ratio (9:16 for reels/stories, 4:5 or 1:1 for feed), and watch the exported video once at 1x speed before posting.
+cuts, b roll, captions and checks
+* cut on movement, beat changes, or natural pauses instead of throwing random flashy transitions everywhere.
+* show the actual space, product details, or real use case in b roll while talking about it.
+* keep text and faces away from the bottom and right edges where reels/stories buttons sit, and add short captions since plenty of people watch on mute.
+* keep voices clear with music tucked underneath, match the aspect ratio (9:16 for reels/stories, 4:5 or 1:1 for feed), and watch the exported video once at 1x speed before posting.
 
 links
-- https://business.instagram.com/
-- https://www.facebook.com/business/help
+* https://business.instagram.com/
+* https://www.facebook.com/business/help
 `;
 
-        const apparelDocumentContent = `apparel, hats & logos studio notes
+        const apparelDocumentContent = `apparel, hats and logos studio notes
 Eclipse_Studio.ID (started june 21, 2025 • 13 clients)
 
 what actually holds up when making custom shirts, clothes, hats, and logos.
 
 logos that scale
-- zoom out until the logo is tiny - if the main shape and text still read like a chest badge, cap front, or profile icon, it's solid.
-- skip super-thin hairlines and tiny micro-text; they look sharp on a monitor but blur, bleed, or disappear once printed or stitched onto fabric.
-- check light and dark versions early so contrast doesn't fall apart across different blank colors.
+* zoom out until the logo is tiny, if the main shape and text still read like a chest badge, cap front, or profile icon, it's solid.
+* skip super thin hairlines and tiny micro text. they look sharp on a monitor but blur, bleed, or disappear once printed or stitched onto fabric.
+* check light and dark versions early so contrast doesn't fall apart across different blank colors.
 
-front & back shirt layouts
-- decide the balance upfront: either a clean left-chest mark up front with the big artwork on the back, or one strong front centerpiece without both sides fighting.
-- watch out for shoulder seams, collars, pockets, and underarm folds so important lettering or faces don't get cut in half when worn.
-- use the shirt color as part of the design instead of trapping every graphic inside a stiff box.
+front and back shirt layouts
+* decide the balance upfront: either a clean left chest mark up front with the big artwork on the back, or one strong front centerpiece without both sides fighting.
+* watch out for shoulder seams, collars, pockets, and underarm folds so important lettering or faces don't get cut in half when worn.
+* use the shirt color as part of the design instead of trapping every graphic inside a stiff box.
 
-hats & fabric texture
-- hat crowns curve and have limited vertical room - keep cap graphics compact, centered, and bold so the edges don't warp awkwardly.
-- twill, canvas, and heavy cotton texture eat delicate gradients and tiny details; cleaner shapes and solid edges hold up way better.
-- test artwork on realistic shirt and cap mockups so sizing looks right on a body, not just floating on a flat artboard.
+hats and fabric texture
+* hat crowns curve and have limited vertical room, keep cap graphics compact, centered, and bold so the edges don't warp awkwardly.
+* twill, canvas, and heavy cotton texture eat delicate gradients and tiny details. cleaner shapes and solid edges hold up way better.
+* test artwork on realistic shirt and cap mockups so sizing looks right on a body, not just floating on a flat artboard.
 
-client revisions & export files
-- lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts.
-- ask clients to send revision notes together in one batch instead of ten separate messages changing one tiny thing at a time.
-- export high-res pngs (~300 dpi for print) with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.
+client revisions and export files
+* lock down garment/hat type, base color, placement (front, back, cap), exact text, and rough vibe before starting concepts.
+* ask clients to send revision notes together in one batch instead of ten separate messages changing one tiny thing at a time.
+* export high res pngs (~300 dpi for print) with transparent backgrounds and clear filenames (front, back, light/dark) so print prep is straightforward.
 
 links
-- https://www.instagram.com/eclipse_studio.id/
-- https://www.canva.com/designschool/
+* https://www.instagram.com/eclipse_studio.id/
+* https://www.canva.com/designschool/
 `;
 
         function downloadAdsFile(ext) {
             if (ext === 'pdf') {
-                const pdfBlob = buildPdfBlob('Ads & Daily Video Editing Notes', adsDocumentContent);
+                const pdfBlob = buildPdfBlob('Ads and Daily Video Editing Notes', adsDocumentContent);
                 triggerBlobDownload(pdfBlob, 'Ads_Daily_Video_Editing_Notes.pdf');
                 return;
             }
@@ -1919,7 +1934,7 @@ links
 
         function downloadApparelFile(ext) {
             if (ext === 'pdf') {
-                const pdfBlob = buildPdfBlob('Apparel, Hats & Logos Studio Notes — Eclipse_Studio.ID', apparelDocumentContent);
+                const pdfBlob = buildPdfBlob('Apparel, Hats and Logos Studio Notes: Eclipse_Studio.ID', apparelDocumentContent);
                 triggerBlobDownload(pdfBlob, 'Apparel_Hats_Logos_Notes_Eclipse_Studio.pdf');
                 return;
             }
