@@ -1,1128 +1,1438 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Francesco Salim: Multidisciplinary Portfolio, Music and Biomedical Hub</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Francesco Emanuel Ezekiel Benaiah Salim | Portfolio &amp; Notes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    },
+                    colors: {
+                        obsidian: '#09090b',
+                        surface: '#111114',
+                        surfaceHover: '#18181d',
+                        borderSubtle: '#27272a',
+                        accent: '#38bdf8',
+                        accentMuted: 'rgba(56, 189, 248, 0.12)'
+                    }
+                }
+            }
+        };
+    </script>
     <style>
-        * {
-            box-sizing: border-box;
-        }
-        html {
-            scroll-behavior: smooth;
-            -webkit-text-size-adjust: 100%;
-        }
         body {
-            margin: 0;
-            padding: 0;
-            background-color: #0b0d12;
-            color: #e2e8f0;
+            background-color: #09090b;
+            color: #f4f4f5;
             font-family: 'Inter', sans-serif;
-            line-height: 1.55;
-            overflow-x: hidden;
-            overflow-wrap: anywhere;
         }
-        a {
-            color: inherit;
-            text-decoration: none;
+        .glass-nav {
+            background: rgba(9, 9, 11, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(39, 39, 42, 0.75);
         }
-        button, input, select, textarea {
-            font-family: inherit;
-            max-width: 100%;
+        .card-surface {
+            background-color: #111114;
+            border: 1px solid #27272a;
+            transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
         }
-        button {
-            cursor: pointer;
-            border: 0;
-            background: transparent;
-            touch-action: manipulation;
+        .card-surface:hover {
+            border-color: #3f3f46;
+            background-color: #151519;
         }
-        .mono {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .wrap {
-            max-width: 1180px;
-            margin-left: auto;
-            margin-right: auto;
-            padding-left: max(18px, env(safe-area-inset-left));
-            padding-right: max(18px, env(safe-area-inset-right));
-        }
-        .glassNav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 50;
-            background: rgba(11, 13, 18, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid #242b38;
-        }
-        .navInner {
-            min-height: 64px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            flex-wrap: wrap;
-            padding-top: 6px;
-            padding-bottom: 6px;
-        }
-        .brandBtn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            color: #ffffff;
-            font-weight: 600;
-            font-size: 15px;
-            letter-spacing: 0.02em;
-            min-height: 40px;
-        }
-        .pulseDot {
-            width: 10px;
-            height: 10px;
-            border-radius: 9999px;
-            background-color: #38bdf8;
-            display: inline-block;
-            flex-shrink: 0;
-        }
-        .desktopNav {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-        .navTab {
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-size: 12px;
-            background-color: #141821;
-            border: 1px solid #242b38;
-            transition: all 0.2s ease;
-            white-space: nowrap;
-        }
-        .tabPortfolio { color: #38bdf8; }
-        .tabPortfolio.activeTab { background-color: #38bdf8; color: #0b0d12; font-weight: 600; border-color: #38bdf8; }
-        .tabMusic { color: #f59e0b; }
-        .tabMusic.activeTab { background-color: #f59e0b; color: #0b0d12; font-weight: 600; border-color: #f59e0b; }
-        .tabBiomedik { color: #34d399; }
-        .tabBiomedik.activeTab { background-color: #34d399; color: #0b0d12; font-weight: 600; border-color: #34d399; }
-        .tabAds { color: #38bdf8; }
-        .tabAds.activeTab { background-color: #38bdf8; color: #0b0d12; font-weight: 600; border-color: #38bdf8; }
-        .tabApparel { color: #f59e0b; }
-        .tabApparel.activeTab { background-color: #f59e0b; color: #0b0d12; font-weight: 600; border-color: #f59e0b; }
-        .tabPsychology { color: #c084fc; }
-        .tabPsychology.activeTab { background-color: #c084fc; color: #0b0d12; font-weight: 600; border-color: #c084fc; }
-        .mobileToggle {
+        .pageView {
             display: none;
-            padding: 9px 14px;
-            min-height: 40px;
-            border-radius: 8px;
-            background-color: #141821;
-            border: 1px solid #242b38;
-            color: #cbd5e1;
-            font-size: 12px;
-            align-items: center;
         }
-        .mobileMenu {
-            background-color: #0b0d12;
-            border-bottom: 1px solid #242b38;
-            padding: 14px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
+        .pageView.active {
+            display: block;
+            animation: fadeIn 0.22s ease-out;
         }
-        .mobileMenu button {
-            min-height: 42px;
-            font-size: 13px;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .hiddenBox { display: none; }
-        .pageView { display: none; }
-        .pageView.active { display: block; }
-        .gridBg {
-            background-size: 40px 40px;
-            background-image: linear-gradient(to right, rgba(36, 43, 56, 0.25) 1px, transparent 1px), linear-gradient(to bottom, rgba(36, 43, 56, 0.25) 1px, transparent 1px);
-        }
-        .heroHeader {
-            padding-top: 118px;
-            padding-bottom: 68px;
-            border-bottom: 1px solid rgba(36, 43, 56, 0.65);
-        }
-        .subHeader {
-            padding-top: 110px;
-            padding-bottom: 50px;
-            border-bottom: 1px solid rgba(36, 43, 56, 0.65);
-        }
-        .sectionPad {
-            padding-top: 64px;
-            padding-bottom: 64px;
-            border-bottom: 1px solid rgba(36, 43, 56, 0.6);
-        }
-        .surfaceAlt { background-color: rgba(20, 24, 33, 0.35); }
-        .surfaceBand { background-color: rgba(20, 24, 33, 0.55); }
-        .pillBadge {
-            display: inline-flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 14px;
-            border-radius: 9999px;
-            background-color: #141821;
-            border: 1px solid #242b38;
-            font-size: 12px;
-            margin-bottom: 20px;
-            max-width: 100%;
-        }
-        .heroTitle {
-            margin: 0;
-            font-size: 42px;
-            line-height: 1.14;
-            font-weight: 800;
-            color: #ffffff;
-            letter-spacing: 0.015em;
-        }
-        .pageTitle {
-            margin: 0;
-            font-size: 36px;
-            line-height: 1.16;
-            font-weight: 800;
-            color: #ffffff;
-        }
-        .secTitle {
-            margin: 8px 0 0 0;
-            font-size: 28px;
-            line-height: 1.22;
-            font-weight: 700;
-            color: #ffffff;
-        }
-        .leadCopy {
-            margin-top: 18px;
-            font-size: 16px;
-            line-height: 1.65;
-            color: #94a3b8;
-            max-width: 800px;
-        }
-        .btnRow {
-            margin-top: 28px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            align-items: center;
-        }
-        .btnPrimary {
-            padding: 11px 18px;
-            min-height: 42px;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 13px;
-            color: #0b0d12;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-        .btnAmber { background-color: #f59e0b; }
-        .btnEmerald { background-color: #34d399; }
-        .btnCyan { background-color: #38bdf8; }
-        .btnViolet { background-color: #c084fc; }
-        .btnGhost {
-            padding: 11px 16px;
-            min-height: 42px;
-            border-radius: 8px;
-            font-weight: 500;
-            font-size: 13px;
-            background-color: #141821;
-            border: 1px solid #242b38;
-            color: #ffffff;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-        .metricsGrid {
-            margin-top: 52px;
-            padding-top: 28px;
-            border-top: 1px solid rgba(36, 43, 56, 0.8);
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 20px;
-        }
-        .grid2 {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
-        }
-        .grid3 {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 22px;
-        }
-        .grid5 {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 20px;
-        }
-        .aboutGrid {
-            display: grid;
-            grid-template-columns: 5fr 7fr;
-            gap: 36px;
-            align-items: start;
-        }
-        .cardBox {
-            background-color: #141821;
-            border: 1px solid #242b38;
-            border-radius: 12px;
-            padding: 24px;
-            transition: all 0.22s ease;
-            min-width: 0;
-        }
-        .cardBox:hover { border-color: #38bdf8; transform: translateY(-2px); }
-        .cardAmber:hover { border-color: #f59e0b; }
-        .cardEmerald:hover { border-color: #34d399; }
-        .cardViolet:hover { border-color: #c084fc; }
-        .cardTitle { margin: 10px 0 10px 0; font-size: 19px; font-weight: 700; color: #ffffff; }
-        .cardCopy { margin: 0; font-size: 14px; line-height: 1.65; color: #cbd5e1; }
-        .mutedCopy { color: #94a3b8; }
-        .cyanText { color: #38bdf8; }
-        .amberText { color: #f59e0b; }
-        .emeraldText { color: #34d399; }
-        .violetText { color: #c084fc; }
-        .slateText { color: #64748b; }
-        .cardEyebrow {
-            font-size: 12px;
-            line-height: 1.45;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px 14px;
-        }
-        .metaRow {
-            display: flex;
-            justify-content: space-between;
-            gap: 12px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(36, 43, 56, 0.65);
-            font-size: 12px;
-        }
-        .metaRowFirst { padding-top: 0; border-top: 0; }
-        .tagChip {
-            display: inline-block;
-            padding: 6px 12px;
-            border-radius: 8px;
-            background-color: #0b0d12;
-            border: 1px solid #242b38;
-            font-size: 12px;
-            line-height: 1.45;
-            color: #cbd5e1;
-            margin: 0 6px 8px 0;
-        }
-        .listClean {
-            margin: 0;
-            padding-left: 18px;
-            color: #cbd5e1;
-            font-size: 14px;
-            line-height: 1.65;
-        }
-        .listClean li { margin-bottom: 10px; }
-        .formField {
-            width: 100%;
-            min-height: 42px;
-            padding: 10px 14px;
-            border-radius: 8px;
-            background-color: #0b0d12;
-            border: 1px solid #242b38;
-            color: #ffffff;
-            font-size: 14px;
-        }
-        .tableWrap {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin-top: 14px;
-            margin-bottom: 14px;
-            border: 1px solid #242b38;
-            border-radius: 10px;
-            background-color: #0b0d12;
-        }
-        .dataTable {
-            width: 100%;
-            min-width: 620px;
-            border-collapse: collapse;
-            font-size: 13px;
-            line-height: 1.5;
-        }
-        .dataTable th, .dataTable td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #242b38;
-            text-align: left;
-            vertical-align: top;
-            color: #cbd5e1;
-        }
-        .dataTable th {
-            background-color: rgba(20, 24, 33, 0.9);
-            color: #ffffff;
-            font-weight: 600;
-        }
-        .dataTable tr:last-child td {
-            border-bottom: 0;
+        .activeTab {
+            background-color: rgba(56, 189, 248, 0.14) !important;
+            color: #38bdf8 !important;
+            border-color: rgba(56, 189, 248, 0.45) !important;
         }
         .modalBackdrop {
-            position: fixed;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.82);
-            z-index: 60;
             display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
         }
-        .modalBackdrop.openModal { display: flex; }
-        .modalCard {
-            background-color: #141821;
-            border: 1px solid #242b38;
-            border-radius: 12px;
-            max-width: 540px;
-            width: 100%;
-            max-height: 88vh;
-            overflow-y: auto;
-            padding: 26px;
-            position: relative;
+        .modalBackdrop.openModal {
+            display: flex;
         }
-        .footerBase {
-            padding-top: 44px;
-            padding-bottom: max(44px, env(safe-area-inset-bottom));
-            border-top: 1px solid #242b38;
-        }
-
-        /* Tablet / smaller desktop */
-        @media (max-width: 1024px) {
-            .desktopNav { display: none; }
-            .mobileToggle { display: inline-flex; }
-            .metricsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .grid3, .grid5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            .aboutGrid { grid-template-columns: 1fr; }
-        }
-
-        /* Mobile / Android / small screens */
-        @media (max-width: 640px) {
-            .heroHeader { padding-top: 96px; padding-bottom: 48px; }
-            .subHeader { padding-top: 92px; padding-bottom: 38px; }
-            .sectionPad { padding-top: 46px; padding-bottom: 46px; }
-            .heroTitle { font-size: 28px; line-height: 1.18; }
-            .pageTitle { font-size: 26px; line-height: 1.2; }
-            .secTitle { font-size: 22px; }
-            .leadCopy { font-size: 15px; line-height: 1.6; }
-            .cardBox { padding: 18px; }
-            .metricsGrid, .grid2, .grid3, .grid5 { grid-template-columns: 1fr; gap: 16px; }
-            .btnRow { flex-direction: column; align-items: stretch; }
-            .btnRow .btnPrimary, .btnRow .btnGhost { width: 100%; }
-            .navTab { padding: 7px 10px; font-size: 11px; }
+        .hiddenBox {
+            display: none;
         }
     </style>
 </head>
-<body>
-    <nav class="glassNav">
-        <div class="wrap navInner">
-            <button type="button" onclick="switchView('portfolio')" class="brandBtn mono">
-                <span class="pulseDot"></span>
-                <span>FRANCESCO.SALIM</span>
+<body class="antialiased selection:bg-sky-400/20 selection:text-sky-300">
+
+    <!-- Top Navigation -->
+    <header class="glass-nav sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#portfolio" onclick="switchView('portfolio'); return false;" class="flex items-center gap-2.5 group shrink-0">
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 group-hover:scale-125 transition-transform"></span>
+                <span class="font-mono text-sm font-semibold tracking-tight text-zinc-100">frans<span class="text-sky-400">.salim</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-1 lg:gap-1.5 text-xs font-medium text-zinc-400">
+                <button id="navPortfolio" type="button" onclick="switchView('portfolio')" class="activeTab px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Portfolio</button>
+                <button id="navMusic" type="button" onclick="switchView('music')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Music &amp; Audio</button>
+                <button id="navBiomedik" type="button" onclick="switchView('biomedik')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Biomedicine</button>
+                <button id="navPsychology" type="button" onclick="switchView('psychology')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Psychology</button>
+                <button id="navAds" type="button" onclick="switchView('ads')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Ads &amp; Video</button>
+                <button id="navApparel" type="button" onclick="switchView('apparel')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Eclipse_Studio.ID</button>
+                <a href="#contact" onclick="switchView('portfolio'); setTimeout(() => { const c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 60); return false;" class="ml-1 px-3.5 py-1.5 rounded-md bg-zinc-100 text-zinc-950 font-semibold hover:bg-sky-400 transition-colors">Contact</a>
+            </nav>
+
+            <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-md border border-zinc-800 text-zinc-300 hover:bg-zinc-900">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
             </button>
-
-            <div class="desktopNav mono">
-                <button type="button" onclick="switchView('portfolio')" id="navPortfolio" class="navTab tabPortfolio activeTab">01. Portfolio Home</button>
-                <button type="button" onclick="switchView('music')" id="navMusic" class="navTab tabMusic">02. Music (@franssalim122)</button>
-                <button type="button" onclick="switchView('biomedik')" id="navBiomedik" class="navTab tabBiomedik">03. Biomedicine (15)</button>
-                <button type="button" onclick="switchView('ads')" id="navAds" class="navTab tabAds">04. Ads &amp; Video</button>
-                <button type="button" onclick="switchView('apparel')" id="navApparel" class="navTab tabApparel">05. Apparel &amp; Logos</button>
-                <button type="button" onclick="switchView('psychology')" id="navPsychology" class="navTab tabPsychology">06. Psychology</button>
-            </div>
-
-            <button type="button" id="mobileMenuBtn" class="mobileToggle mono" aria-label="Toggle Menu">Menu</button>
         </div>
 
-        <div id="mobileMenu" class="mobileMenu hiddenBox mono">
-            <button type="button" onclick="switchView('portfolio')" class="cyanText" style="text-align:left;padding:6px 0;">01. Portfolio Home</button>
-            <button type="button" onclick="switchView('music')" class="amberText" style="text-align:left;padding:6px 0;">02. Music Production (@franssalim122)</button>
-            <button type="button" onclick="switchView('biomedik')" class="emeraldText" style="text-align:left;padding:6px 0;">03. Human Biomedicine (15 Systems)</button>
-            <button type="button" onclick="switchView('ads')" class="cyanText" style="text-align:left;padding:6px 0;">04. Ads and Video Editing</button>
-            <button type="button" onclick="switchView('apparel')" class="amberText" style="text-align:left;padding:6px 0;">05. Apparel and Logos</button>
-            <button type="button" onclick="switchView('psychology')" class="violetText" style="text-align:left;padding:6px 0;">06. Psychology Notes</button>
+        <div id="mobileMenu" class="hiddenBox md:hidden border-t border-zinc-800/80 bg-zinc-950/95 px-5 py-4 space-y-2 text-sm">
+            <button type="button" onclick="switchView('portfolio')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Portfolio</button>
+            <button type="button" onclick="switchView('music')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Music &amp; Audio (@franssalim122)</button>
+            <button type="button" onclick="switchView('biomedik')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Human Biomedicine Notes (15 Systems)</button>
+            <button type="button" onclick="switchView('psychology')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Complete Summary of Psychology</button>
+            <button type="button" onclick="switchView('ads')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Ads &amp; Daily Video Editing</button>
+            <button type="button" onclick="switchView('apparel')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Eclipse_Studio.ID (Apparel &amp; Logos)</button>
+            <a href="#contact" onclick="switchView('portfolio')" class="block py-2 text-sky-400 font-medium">Contact</a>
         </div>
-    </nav>
+    </header>
 
-    <div id="viewPortfolio" class="pageView active">
-        <header class="heroHeader gridBg">
-            <div class="wrap">
-                <div class="pillBadge mono">
-                    <span class="cyanText">SEMARANG, CENTRAL JAVA, ID</span>
-                    <span class="slateText">/</span>
-                    <span>HE/HIM • MALE</span>
-                    <span class="slateText">/</span>
-                    <span class="amberText">MUSIC: @FRANSSALIM122</span>
-                    <span class="slateText">/</span>
-                    <span class="cyanText">ECLIPSE_STUDIO.ID</span>
+    <!-- VIEW 1: PORTFOLIO -->
+    <main id="viewPortfolio" class="pageView active">
+        <!-- Hero -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-zinc-900">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 font-mono text-xs mb-6">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                    Nursing Student (D3) &bull; Music, Design &amp; Community Systems
                 </div>
 
-                <h1 class="heroTitle">Francesco Emanuel Ezekiel Benaiah Salim</h1>
+                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12] mb-5">
+                    Francesco Emanuel Ezekiel Benaiah Salim
+                </h1>
 
-                <p class="leadCopy">
-                    Ideas into real work. I am a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang, hold a Music Production degree from UIC College BSD, publish music and drumming under my personal account franssalim122, and build across custom clothing, hats, and logos, Foley sound design, video editing, and programming.
+                <p class="text-base sm:text-lg text-zinc-400 leading-relaxed mb-8">
+                    Known as <span class="text-zinc-200 font-medium">Francesco</span> or <span class="text-zinc-200 font-medium">Frans</span>. Diploma 3 Nursing student at <span class="text-zinc-200 font-medium">STIKES Elisabeth Semarang</span> (NIM <span class="font-mono text-xs text-zinc-300">202621009</span>), preparing for elderly care work in Taiwan later on while creating music and drums under <span class="font-mono text-xs text-sky-400">franssalim122</span>, designing clothes, hats, and logos with <span class="font-mono text-xs text-sky-400">Eclipse_Studio.ID</span>, and running Discord bots and community servers.
                 </p>
 
-                <div class="btnRow">
-                    <button type="button" onclick="switchView('music')" class="btnPrimary btnAmber">Music Notes →</button>
-                    <button type="button" onclick="switchView('biomedik')" class="btnPrimary btnEmerald">Biomedicine →</button>
-                    <button type="button" onclick="switchView('psychology')" class="btnPrimary btnViolet">Psychology Notes →</button>
-                    <button type="button" onclick="switchView('ads')" class="btnPrimary btnCyan">Ads and Video →</button>
-                    <button type="button" onclick="switchView('apparel')" class="btnGhost amberText" style="border-color:rgba(245,158,11,0.5);">Apparel and Logos →</button>
-                    <a href="#projectsSection" class="btnGhost">Explore Projects</a>
-                </div>
-
-                <div class="metricsGrid">
-                    <div>
-                        <div class="mono" style="font-size:28px;font-weight:700;color:#ffffff;">13 Clients</div>
-                        <div class="mutedCopy" style="font-size:12px;margin-top:4px;">Eclipse_Studio.ID (Jun 2025)</div>
-                    </div>
-                    <div>
-                        <div class="mono" style="font-size:28px;font-weight:700;color:#ffffff;">franssalim122</div>
-                        <div class="mutedCopy" style="font-size:12px;margin-top:4px;">Personal Music • IG, TikTok and Twitch</div>
-                    </div>
-                    <div>
-                        <div class="mono" style="font-size:28px;font-weight:700;color:#ffffff;">15 Systems</div>
-                        <div class="mutedCopy" style="font-size:12px;margin-top:4px;">Basic Biomedicine Study Notes</div>
-                    </div>
-                    <div>
-                        <div class="mono" style="font-size:28px;font-weight:700;color:#ffffff;">Trilingual</div>
-                        <div class="mutedCopy" style="font-size:12px;margin-top:4px;">Indonesian • English • Chinese</div>
-                    </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })" class="px-5 py-2.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-sm hover:bg-sky-300 transition-colors cursor-pointer">
+                        View Projects &amp; Notes
+                    </button>
+                    <button type="button" onclick="switchView('biomedik')" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-colors cursor-pointer">
+                        Biomedicine Notes (15 Systems)
+                    </button>
+                    <button type="button" onclick="switchView('psychology')" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-colors cursor-pointer">
+                        Psychology Summary
+                    </button>
                 </div>
             </div>
-        </header>
 
-        <section class="sectionPad surfaceAlt">
-            <div class="wrap">
-                <div style="margin-bottom:28px;">
-                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">SEPARATE VIEWS INSIDE THIS WEBSITE</span>
-                    <h2 class="secTitle">Notes, Workflows and Studio Guides</h2>
-                    <p class="leadCopy" style="margin-top:10px;font-size:15px;">
-                        Each topic has its own tab inside this page so the notes stay easy to read on PC, laptop, phone, or Android and can be downloaded as a PDF or plain text file whenever needed.
-                    </p>
-                </div>
-
-                <div class="grid2">
-                    <div class="cardBox cardAmber">
-                        <div class="cardEyebrow mono amberText">
-                            <span>DEDICATED VIEW 01</span>
-                            <span>• @FRANSSALIM122</span>
-                        </div>
-                        <h3 class="cardTitle">Music Production Notes and Studio Docs</h3>
-                        <p class="cardCopy" style="margin-bottom:20px;">
-                            Notes from how I actually make tracks, mix, record XY stereo, mess with Foley, practice drums, and use AI tools without letting it take over my sound under franssalim122.
-                        </p>
-                        <div class="btnRow" style="margin-top:0;">
-                            <button type="button" onclick="switchView('music')" class="btnPrimary btnAmber mono" style="font-size:12px;padding:10px 16px;">Open Music Production View →</button>
-                            <button type="button" onclick="downloadMusicFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Notes (.pdf) ↓</button>
-                        </div>
-                    </div>
-
-                    <div class="cardBox cardEmerald">
-                        <div class="cardEyebrow mono emeraldText">
-                            <span>DEDICATED VIEW 02</span>
-                            <span>• STIKES ELISABETH SEMARANG</span>
-                        </div>
-                        <h3 class="cardTitle">Human Biomedicine Notes (15 Systems)</h3>
-                        <p class="cardCopy" style="margin-bottom:20px;">
-                            My own study notes as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang (NIM 202621009) covering cells, biochemistry, and all 15 body systems in plain study language.
-                        </p>
-                        <div class="btnRow" style="margin-top:0;">
-                            <button type="button" onclick="switchView('biomedik')" class="btnPrimary btnEmerald mono" style="font-size:12px;padding:10px 16px;">Open Biomedicine View →</button>
-                            <button type="button" onclick="downloadBiomedikFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Notes (.pdf) ↓</button>
-                        </div>
-                    </div>
-
-                    <div class="cardBox">
-                        <div class="cardEyebrow mono cyanText">
-                            <span>DEDICATED VIEW 03</span>
-                            <span>• INSTAGRAM &amp; BUSINESS MEDIA</span>
-                        </div>
-                        <h3 class="cardTitle">Ads and Daily Video Editing Notes</h3>
-                        <p class="cardCopy" style="margin-bottom:20px;">
-                            Stuff I picked up editing company videos every day and running ads in high school, keeping timelines fast, hooking people in the first couple seconds, and getting Instagram posts out cleanly.
-                        </p>
-                        <div class="btnRow" style="margin-top:0;">
-                            <button type="button" onclick="switchView('ads')" class="btnPrimary btnCyan mono" style="font-size:12px;padding:10px 16px;">Open Ads and Video View →</button>
-                            <button type="button" onclick="downloadAdsFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Tips (.pdf) ↓</button>
-                        </div>
-                    </div>
-
-                    <div class="cardBox cardAmber">
-                        <div class="cardEyebrow mono amberText">
-                            <span>DEDICATED VIEW 04</span>
-                            <span>• ECLIPSE_STUDIO.ID • 13 CLIENTS</span>
-                        </div>
-                        <h3 class="cardTitle">Apparel, Hats and Logos Studio Notes</h3>
-                        <p class="cardCopy" style="margin-bottom:20px;">
-                            What actually matters when making custom shirts, hats, and logos at Eclipse_Studio.ID, keeping small marks readable, avoiding awkward seams, prepping 300 DPI transparent files, and handing off clean work without endless back and forth.
-                        </p>
-                        <div class="btnRow" style="margin-top:0;">
-                            <button type="button" onclick="switchView('apparel')" class="btnPrimary btnAmber mono" style="font-size:12px;padding:10px 16px;">Open Apparel and Logos View →</button>
-                            <button type="button" onclick="downloadApparelFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Tips (.pdf) ↓</button>
-                        </div>
-                    </div>
-
-                    <div class="cardBox cardViolet">
-                        <div class="cardEyebrow mono violetText">
-                            <span>DEDICATED VIEW 05</span>
-                            <span>• PSYCHOLOGY &amp; HOLISTIC NURSING</span>
-                        </div>
-                        <h3 class="cardTitle">Complete Summary of Psychology</h3>
-                        <p class="cardCopy" style="margin-bottom:20px;">
-                            Full 12-chapter summary plus glossary and references covering neurobiology, sensation and perception, learning, memory, motivation and emotion, lifespan development, personality, social psychology, psychopathology, clinical assessment, and holistic nursing care.
-                        </p>
-                        <div class="btnRow" style="margin-top:0;">
-                            <button type="button" onclick="switchView('psychology')" class="btnPrimary btnViolet mono" style="font-size:12px;padding:10px 16px;">Open Psychology View →</button>
-                            <button type="button" onclick="downloadPsychologyFile('pdf')" class="btnGhost mono" style="font-size:12px;padding:10px 14px;">Download Notes (.pdf) ↓</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="aboutSection" class="sectionPad">
-            <div class="wrap aboutGrid">
+            <!-- Quick Summary Metrics -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-10 border-t border-zinc-900/90">
                 <div>
-                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">01 // PROFILE</span>
-                    <h2 class="secTitle">Who I Am and How I Work</h2>
-                    <div class="cardBox mono" style="margin-top:20px;padding:18px;">
-                        <div class="metaRow metaRowFirst"><span class="slateText">FIRST / MIDDLE:</span><span>Francesco / Ezekiel</span></div>
-                        <div class="metaRow"><span class="slateText">LAST / NICKNAME:</span><span>Salim • Frans</span></div>
-                        <div class="metaRow"><span class="slateText">SEX / PRONOUNS:</span><span class="cyanText">Male • He/Him</span></div>
-                        <div class="metaRow"><span class="slateText">MUSIC ACCOUNT:</span><span class="amberText">franssalim122</span></div>
-                        <div class="metaRow"><span class="slateText">16 TYPE / ZODIAC:</span><span>INFJ • Aquarius</span></div>
-                    </div>
+                    <div class="font-mono text-xs text-zinc-500 mb-1">APPAREL &amp; LOGOS</div>
+                    <div class="text-xl sm:text-2xl font-bold text-white">13 Clients</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Eclipse_Studio.ID (since Jun 21, 2025)</div>
                 </div>
-                <div style="display:flex;flex-direction:column;gap:18px;font-size:15px;line-height:1.7;color:#cbd5e1;">
-                    <p style="margin:0;">
-                        I am <strong style="color:#ffffff;">Francesco Emanuel Ezekiel Benaiah Salim</strong> (people call me <strong style="color:#ffffff;">Francesco</strong> or <strong style="color:#ffffff;">Frans</strong>, <strong style="color:#ffffff;">He/Him</strong>). I am a <strong style="color:#ffffff;">Nursing Student (Diploma 3)</strong> at <strong style="color:#ffffff;">STIKES Elisabeth Semarang</strong> and earned a degree in <strong style="color:#ffffff;">Music Production at UIC College BSD</strong>. Most days I am pretty quiet, calm, and soft spoken, a good listener, loyal, affectionate through physical touch, and clingy with the people close to me, though I step up and make decisions when a group or project needs direction.
-                    </p>
-                    <p style="margin:0;">
-                        All of my music work, drum covers, and audio experiments run through my personal account <strong style="color:#ffffff;">franssalim122</strong> across Instagram, TikTok, and Twitch. In high school I helped with ads and edited company videos every day for family businesses (with housing development and psychological services in the background around me). On <strong style="color:#ffffff;">June 21, 2025</strong> I started <strong style="color:#ffffff;">Eclipse_Studio.ID</strong> and have worked with 13 custom apparel clients so far, alongside building <strong style="color:#ffffff;">AEGIS Bot</strong>.
-                    </p>
-                    <p style="margin:0;">
-                        Outside of school and commissions, I like playing drums, swimming, going on adventures, playing video games, coding, eating good food, reading novels and comics, painting, watching movies, making and listening to music, and playing chess. I speak Indonesian, English, and Chinese, and I want to work in elderly care nursing in Taiwan later on.
-                    </p>
-                </div>
-            </div>
-        </section>
-
-        <section id="educationSection" class="sectionPad surfaceAlt">
-            <div class="wrap">
-                <div style="margin-bottom:32px;">
-                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">02 // ACADEMIC BACKGROUND</span>
-                    <h2 class="secTitle">Education and Research</h2>
-                </div>
-
-                <div class="grid3">
-                    <div class="cardBox cardEmerald">
-                        <div class="cardEyebrow mono emeraldText"><span>COLLEGE • CURRENT</span><span>SEMARANG</span></div>
-                        <h3 class="cardTitle">STIKES Elisabeth Semarang</h3>
-                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Nursing Student (Diploma 3 / D3 Keperawatan)</div>
-                        <p class="cardCopy" style="margin-bottom:14px;">Studying basic nursing care, biomedicine, anatomy, physiology, biochemistry, psychology, health anthropology, Pancasila, Indonesian, and nursing English with an eye toward elderly care in Taiwan.</p>
-                        <button type="button" onclick="switchView('biomedik')" class="mono emeraldText" style="font-size:12px;">Open Biomedicine Section →</button>
-                    </div>
-
-                    <div class="cardBox cardAmber">
-                        <div class="cardEyebrow mono amberText"><span>COLLEGE DEGREE</span><span>MUSIC PRODUCTION</span></div>
-                        <h3 class="cardTitle">UIC College BSD</h3>
-                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Music Production • Personal Account franssalim122</div>
-                        <p class="cardCopy" style="margin-bottom:14px;">Earned my Music Production degree and publish musical work under my personal handle franssalim122, working on DAW arrangement, mixing, stereo recording, Foley, and AI tools in music workflows.</p>
-                        <button type="button" onclick="switchView('music')" class="mono amberText" style="font-size:12px;">Open Music Production Section →</button>
-                    </div>
-
-                    <div class="cardBox">
-                        <div class="cardEyebrow mono cyanText"><span>HIGH SCHOOL</span><span>BOGOR</span></div>
-                        <h3 class="cardTitle">Secondary Bogor Montessori School</h3>
-                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Secondary Education</div>
-                        <p class="cardCopy">Finished high school while making ads, editing company videos daily, and posting on Instagram.</p>
-                    </div>
-
-                    <div class="cardBox">
-                        <div class="cardEyebrow mono cyanText"><span>ELEMENTARY</span><span>INTERNATIONAL CURRICULUM</span></div>
-                        <h3 class="cardTitle">Laurel Springs School and Abeka Academy</h3>
-                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Elementary Education</div>
-                        <p class="cardCopy">Built my English reading and writing habits along with working at my own pace.</p>
-                    </div>
-
-                    <div class="cardBox">
-                        <div class="cardEyebrow mono cyanText"><span>ELEMENTARY</span><span>FOUNDATION</span></div>
-                        <h3 class="cardTitle">Marsudirini</h3>
-                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Elementary Education</div>
-                        <p class="cardCopy">Early school years in Indonesian and classroom basics.</p>
-                    </div>
-
-                    <div class="cardBox">
-                        <div class="cardEyebrow mono mutedCopy"><span>EARLY CHILDHOOD</span><span>KINDERGARTEN &amp; PRESCHOOL</span></div>
-                        <h3 class="cardTitle">Fli and Flo Kidz Club and Montessori School</h3>
-                        <div class="mono mutedCopy" style="font-size:12px;margin-bottom:10px;">Kindergarten • Preschool</div>
-                        <p class="cardCopy">Kindergarten at Fli and Flo Kidz Club after starting out at Montessori School for preschool.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="experienceSection" class="sectionPad">
-            <div class="wrap" style="display:flex;flex-direction:column;gap:20px;">
-                <div style="margin-bottom:12px;">
-                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">03 // TRACK RECORD</span>
-                    <h2 class="secTitle">Experience and Milestones</h2>
-                </div>
-
-                <div class="cardBox">
-                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h3 class="cardTitle" style="margin:0;">Advertising Team Member and Multimedia Content Editor</h3>
-                            <div class="cyanText" style="font-size:13px;font-weight:500;margin-top:4px;">Family Businesses (Housing Development and Psychology Context)</div>
-                        </div>
-                        <button type="button" onclick="switchView('ads')" class="btnGhost mono cyanText" style="padding:7px 12px;font-size:12px;">Open Ads and Video Notes →</button>
-                    </div>
-                    <p class="cardCopy" style="margin-bottom:14px;">Helped with ads for family businesses during high school, putting together promotional graphics, editing company videos every day, and posting updates on Instagram.</p>
-                    <div class="grid2 mono mutedCopy" style="font-size:12px;gap:8px;">
-                        <div>▸ Ad graphics and short copy</div>
-                        <div>▸ Daily company video edits</div>
-                        <div>▸ Instagram posts and reels</div>
-                        <div>▸ Keeping visuals consistent</div>
-                    </div>
-                </div>
-
-                <div class="cardBox cardAmber">
-                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h3 class="cardTitle" style="margin:0;">Founder and Designer at Eclipse_Studio.ID</h3>
-                            <div class="amberText" style="font-size:13px;font-weight:500;margin-top:4px;">Custom T-Shirts, Clothes, Hats, Logos and Discord Bots</div>
-                        </div>
-                        <button type="button" onclick="switchView('apparel')" class="btnGhost mono amberText" style="padding:7px 12px;font-size:12px;">Open Apparel and Logos Notes →</button>
-                    </div>
-                    <p class="cardCopy" style="margin-bottom:14px;">Started Eclipse_Studio.ID on June 21, 2025 and have worked with 13 custom apparel clients so far on custom clothes, hats, t-shirts, and logos, plus Discord bot builds when clients ask for them.</p>
-                    <div class="grid2 mono mutedCopy" style="font-size:12px;gap:8px;">
-                        <div>▸ 13 clients served on custom wear and hats</div>
-                        <div>▸ Front and back shirt layouts and logos</div>
-                        <div>▸ 300 DPI exports, transparent PNGs and Canva Pro</div>
-                        <div>▸ Discord bots and client briefs</div>
-                    </div>
-                </div>
-
-                <div class="cardBox cardAmber">
-                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h3 class="cardTitle" style="margin:0;">Music Producer, Drummer and Sound Designer</h3>
-                            <div class="amberText" style="font-size:13px;font-weight:500;margin-top:4px;">Personal Account franssalim122 • UIC College BSD</div>
-                        </div>
-                        <button type="button" onclick="switchView('music')" class="btnGhost mono amberText" style="padding:7px 12px;font-size:12px;">Open Full Music Section →</button>
-                    </div>
-                    <p class="cardCopy" style="margin-bottom:14px;">Publish music, drum clips, and sessions under my personal account franssalim122. Work spans DAW arrangement in Ableton Live and FL Studio, levels, EQ and compression, Foley sounds, XY stereo mic placement, and drum sticking/covers.</p>
-                    <div class="grid2 mono mutedCopy" style="font-size:12px;gap:8px;">
-                        <div>▸ Personal music account: franssalim122</div>
-                        <div>▸ Ableton Live and FL Studio arrangement/mixing</div>
-                        <div>▸ Coincident XY stereo mic and Foley sound work</div>
-                        <div>▸ Drum covers and sticking clips</div>
-                    </div>
-                </div>
-
-                <div class="cardBox">
-                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h3 class="cardTitle" style="margin:0;">Server Builder, Bot Maker and Community Admin</h3>
-                            <div class="cyanText" style="font-size:13px;font-weight:500;margin-top:4px;">AEGIS Bot • Community Servers</div>
-                        </div>
-                        <span class="btnGhost mono mutedCopy" style="padding:7px 12px;font-size:12px;">2024 to Present</span>
-                    </div>
-                    <p class="cardCopy" style="margin-bottom:14px;">Set up and ran Discord bots, anti raid and moderation tools, YAML and SQLite configs, and community servers.</p>
-                    <div class="grid2 mono mutedCopy" style="font-size:12px;gap:8px;">
-                        <div>▸ AEGIS Bot in Python, Discord.py and SQLite</div>
-                        <div>▸ YAML configs, RPG/bounty/PvP and hosts</div>
-                        <div>▸ Server layout and calm moderation</div>
-                        <div>▸ Stepping in to call shots when needed</div>
-                    </div>
-                </div>
-
-                <div class="cardBox cardEmerald">
-                    <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px;">
-                        <div>
-                            <h3 class="cardTitle" style="margin:0;">Nursing Student (Diploma 3)</h3>
-                            <div class="emeraldText" style="font-size:13px;font-weight:500;margin-top:4px;">STIKES Elisabeth Semarang • Elderly Care Goal</div>
-                        </div>
-                        <button type="button" onclick="switchView('biomedik')" class="btnGhost mono emeraldText" style="padding:7px 12px;font-size:12px;">Open Biomedicine Section →</button>
-                    </div>
-                    <p class="cardCopy">Studying as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang across nursing classes, biomedicine, biochemistry, psychology, health anthropology, Pancasila, Indonesian, and nursing English while practicing Indonesian, English, and Chinese for work in Taiwan later on.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="projectsSection" class="sectionPad surfaceAlt">
-            <div class="wrap">
-                <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:32px;">
-                    <div>
-                        <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">04 // PORTFOLIO</span>
-                        <h2 class="secTitle">Selected Projects and Creations</h2>
-                    </div>
-                    <div id="filterContainer" class="mono" style="display:flex;flex-wrap:wrap;gap:8px;">
-                        <button type="button" data-filter="all" class="filterBtn navTab tabPortfolio activeTab">All</button>
-                        <button type="button" data-filter="music" class="filterBtn navTab tabPortfolio">Music Production</button>
-                        <button type="button" data-filter="design" class="filterBtn navTab tabPortfolio">Design and Media</button>
-                        <button type="button" data-filter="tech" class="filterBtn navTab tabPortfolio">Systems and Tech</button>
-                        <button type="button" data-filter="academic" class="filterBtn navTab tabPortfolio">Biomedicine and Research</button>
-                    </div>
-                </div>
-
-                <div class="grid3" id="projectsGrid">
-                    <article class="projectCard cardBox cardAmber" data-category="music">
-                        <div class="cardEyebrow mono amberText"><span>MUSIC PRODUCTION</span><span>@FRANSSALIM122</span></div>
-                        <h3 class="cardTitle">DAW Arrangement, Mixing and Stereo XY</h3>
-                        <p class="cardCopy" style="margin-bottom:18px;">Personal music projects under franssalim122 using Ableton Live and FL Studio, covering arrangement, gain staging, EQ and compression, mashups, remixes, and XY stereo mic placement.</p>
-                        <div class="metaRow" style="justify-content:space-between;">
-                            <button type="button" onclick="switchView('music')" class="mono amberText" style="font-size:12px;">Open Full Section →</button>
-                            <button type="button" data-project="musicprod" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
-                        </div>
-                    </article>
-
-                    <article class="projectCard cardBox cardAmber" data-category="music">
-                        <div class="cardEyebrow mono amberText"><span>FOLEY and PERCUSSION</span><span>@FRANSSALIM122</span></div>
-                        <h3 class="cardTitle">Foley Artistry and Drums</h3>
-                        <p class="cardCopy" style="margin-bottom:18px;">Shared via personal account franssalim122: Foley sound effects, drum covers and sticking tutorials, and original song ideas.</p>
-                        <div class="metaRow" style="justify-content:space-between;">
-                            <button type="button" onclick="downloadMusicFile('pdf')" class="mono amberText" style="font-size:12px;">Download PDF ↓</button>
-                            <button type="button" data-project="audio" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
-                        </div>
-                    </article>
-
-                    <article class="projectCard cardBox cardAmber" data-category="design">
-                        <div class="cardEyebrow mono amberText"><span>ECLIPSE_STUDIO.ID</span><span>13 CLIENTS</span></div>
-                        <h3 class="cardTitle">Custom T-Shirts, Clothes, Hats and Logos</h3>
-                        <p class="cardCopy" style="margin-bottom:18px;">Apparel and branding shop started June 21, 2025 with 13 clients so far, making custom clothes, hats, front and back t-shirts, and logos.</p>
-                        <div class="metaRow" style="justify-content:space-between;">
-                            <button type="button" onclick="switchView('apparel')" class="mono amberText" style="font-size:12px;">Open Full Section →</button>
-                            <button type="button" data-project="tshirt" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
-                        </div>
-                    </article>
-
-                    <article class="projectCard cardBox" data-category="tech">
-                        <div class="cardEyebrow mono cyanText"><span>AEGIS BOT and SERVERS</span><span>SECURITY and SMP</span></div>
-                        <h3 class="cardTitle">AEGIS Bot and Community Servers</h3>
-                        <p class="cardCopy" style="margin-bottom:18px;">Moderation, anti raid, anti nuke, and ticket bot work on AEGIS Bot alongside community servers and server infrastructure.</p>
-                        <div class="metaRow" style="justify-content:space-between;">
-                            <span class="mono slateText" style="font-size:12px;">Python • Discord.py • SQLite</span>
-                            <button type="button" data-project="servers" class="modalTrigger mono cyanText" style="font-size:12px;">Details →</button>
-                        </div>
-                    </article>
-
-                    <article class="projectCard cardBox" data-category="tech">
-                        <div class="cardEyebrow mono cyanText"><span>PROGRAMMING and ML</span><span>ANALYTICS and AI</span></div>
-                        <h3 class="cardTitle">Student Analytics, ML Experiments and AI Chat</h3>
-                        <p class="cardCopy" style="margin-bottom:18px;">Python, Pandas, and Matplotlib student data work, p5.js and ml5.js sketches like sentiment picks, SketchRNN, and object detection, plus an AI character chat web app.</p>
-                        <div class="metaRow" style="justify-content:space-between;">
-                            <span class="mono slateText" style="font-size:12px;">Python • JS • p5.js/ml5.js</span>
-                            <button type="button" data-project="aiweb" class="modalTrigger mono cyanText" style="font-size:12px;">Details →</button>
-                        </div>
-                    </article>
-
-                    <article class="projectCard cardBox cardAmber" data-category="design">
-                        <div class="cardEyebrow mono amberText"><span>ADVERTISING and VIDEO</span><span>INSTAGRAM MEDIA</span></div>
-                        <h3 class="cardTitle">Business Ads and Daily Video Editing</h3>
-                        <p class="cardCopy" style="margin-bottom:18px;">Made ads, edited company videos daily, and posted promotional clips on Instagram for family businesses.</p>
-                        <div class="metaRow" style="justify-content:space-between;">
-                            <button type="button" onclick="switchView('ads')" class="mono cyanText" style="font-size:12px;">Open Full Section →</button>
-                            <button type="button" data-project="ads" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
-                        </div>
-                    </article>
-
-                    <article class="projectCard cardBox cardEmerald" data-category="academic">
-                        <div class="cardEyebrow mono emeraldText"><span>BIOMEDICINE and RESEARCH</span><span>STIKES ELISABETH</span></div>
-                        <h3 class="cardTitle">Human Biomedicine Notes (15 Systems)</h3>
-                        <p class="cardCopy" style="margin-bottom:18px;">Study notes as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang covering cells, biochemistry, and all 15 body systems in its own downloadable tab.</p>
-                        <div class="metaRow" style="justify-content:space-between;">
-                            <button type="button" onclick="switchView('biomedik')" class="mono emeraldText" style="font-size:12px;">Open and Download →</button>
-                            <button type="button" data-project="academic" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
-                        </div>
-                    </article>
-
-                    <article class="projectCard cardBox cardViolet" data-category="academic">
-                        <div class="cardEyebrow mono violetText"><span>PSYCHOLOGY and NURSING</span><span>STIKES ELISABETH</span></div>
-                        <h3 class="cardTitle">Complete Summary of Psychology</h3>
-                        <p class="cardCopy" style="margin-bottom:18px;">Comprehensive 12-chapter psychology summary integrated with holistic nursing care, including glossary and references.</p>
-                        <div class="metaRow" style="justify-content:space-between;">
-                            <button type="button" onclick="switchView('psychology')" class="mono violetText" style="font-size:12px;">Open and Download →</button>
-                            <button type="button" data-project="psychology" class="modalTrigger mono cyanText" style="font-size:12px;">Quick Info</button>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <section id="skillsSection" class="sectionPad">
-            <div class="wrap">
-                <div style="margin-bottom:32px;">
-                    <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">05 // CAPABILITIES</span>
-                    <h2 class="secTitle">Skills, Hobbies, Interests and Traits</h2>
-                </div>
-
-                <div class="grid3">
-                    <div class="cardBox">
-                        <h3 class="mono amberText" style="font-size:13px;margin:0 0 14px 0;">MUSIC (@FRANSSALIM122), ART and DESIGN</h3>
-                        <span class="tagChip">Ableton Live and FL Studio</span>
-                        <span class="tagChip">Gain Staging, EQ and Compression</span>
-                        <span class="tagChip">Coincident XY Stereo Imaging</span>
-                        <span class="tagChip">Foley Artistry and Sound Design</span>
-                        <span class="tagChip">Drums, Singing and Concerts</span>
-                        <span class="tagChip">Electronic, EDM, Techno, Hip Hop, Rap, Rock, Metal, Punk, Pop, R and B, Jazz, Blues, Classical, Indie and Latin</span>
-                        <span class="tagChip">Eclipse_Studio.ID (Clothes, Hats and Logos)</span>
-                        <span class="tagChip">Drawing, Painting, Crafts, Photography, Filmmaking and Video Editing</span>
-                    </div>
-
-                    <div class="cardBox">
-                        <h3 class="mono cyanText" style="font-size:13px;margin:0 0 14px 0;">TECH, MEDIA, SPORTS and LIFESTYLE</h3>
-                        <span class="tagChip">Python, Java, HTML/CSS and JS</span>
-                        <span class="tagChip">Technology, Gadgets and Discord Bots (AEGIS)</span>
-                        <span class="tagChip">Gaming, Minecraft and Server Ops</span>
-                        <span class="tagChip">Movies, TV, Anime, Animation, K Drama, Cosplay, Sci Fi, Fantasy, Horror, Mystery, Crime and Action</span>
-                        <span class="tagChip">Books, Writing, Comedy, Stand up, Memes, Funny and Shower Thoughts</span>
-                        <span class="tagChip">Food, Cooking, Baking, Gardening, Travel, Outdoors, Hiking, Museums, Festivals and Partying</span>
-                        <span class="tagChip">Chess, Board Games, Cats, Dogs, Animals, Birds and Fish</span>
-                        <span class="tagChip">Sports, Swimming, Scuba Diving, Surfing, Cycling, Gym, Weightlifting, Boxing, Gymnastics, Badminton, Pingpong, Tennis, Volleyball, Basketball and Baseball</span>
-                    </div>
-
-                    <div class="cardBox">
-                        <h3 class="mono emeraldText" style="font-size:13px;margin:0 0 14px 0;">16 TYPE, ZODIAC, IDEAS and BIOMEDICINE</h3>
-                        <span class="tagChip emeraldText">16 Type: INFJ</span>
-                        <span class="tagChip emeraldText">Zodiac: Aquarius</span>
-                        <span class="tagChip">Cognitive Functions and Psychology</span>
-                        <span class="tagChip">Philosophy, Universe, History, Culture, Debates, Life Advice and Relationship Advice</span>
-                        <span class="tagChip">Learning, Languages, News, World News, Human Rights, Environmentalism, Volunteering and Stop Asian Hate</span>
-                        <span class="tagChip">Basic Biomedicine (15 Body Systems) and STIKES Elisabeth Nursing</span>
-                        <span class="tagChip">Leadership, Good Listener, Loyal, Calm and Physical Touch</span>
-                        <span class="tagChip">Indonesian, English and Chinese</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <footer id="contactSection" class="footerBase">
-            <div class="wrap" style="max-width:640px;">
-                <span class="mono cyanText" style="font-size:12px;letter-spacing:0.12em;">06 // SOCIAL MEDIA and CONTACT</span>
-                <h2 class="secTitle" style="font-size:30px;">Let's Make Something Cool</h2>
-                <p class="cardCopy mutedCopy" style="margin-top:14px;max-width:480px;">
-                    Follow my personal music and drum account franssalim122 across Instagram, TikTok, and Twitch, or reach out for Eclipse_Studio.ID custom clothes, hats, t-shirts, and logos, ads and daily video edits, coding, and servers.
-                </p>
-                <div class="grid2" style="gap:10px;margin-top:20px;max-width:460px;">
-                    <a href="https://www.instagram.com/franssalim122/" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="justify-content:space-between;font-size:12px;"><span>IG: franssalim122</span><span class="cyanText">↗</span></a>
-                    <a href="https://www.instagram.com/eclipse_studio.id/" target="_blank" rel="noopener noreferrer" class="btnGhost mono amberText" style="justify-content:space-between;font-size:12px;"><span>IG: Eclipse Studio</span><span class="amberText">↗</span></a>
-                    <a href="https://www.tiktok.com/@franssalim122?lang=en" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="justify-content:space-between;font-size:12px;"><span>TikTok: @franssalim122</span><span class="cyanText">↗</span></a>
-                    <a href="https://www.twitch.tv/franssalim122" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="justify-content:space-between;font-size:12px;"><span>Twitch: franssalim122</span><span class="cyanText">↗</span></a>
-                </div>
-                <div class="cardBox mono" style="margin-top:24px;padding:18px;max-width:460px;">
-                    <div class="metaRow metaRowFirst"><span class="slateText">LOCATION:</span><span>Semarang, Central Java, Indonesia</span></div>
-                    <div class="metaRow"><span class="slateText">MUSIC HANDLE:</span><span class="amberText">franssalim122</span></div>
-                    <div class="metaRow"><span class="slateText">DISCORD:</span><button type="button" onclick="copyDiscord()" id="discordBtn" class="cyanText" style="font-weight:600;font-size:12px;">unknown.exe (Click to copy)</button></div>
-                </div>
-            </div>
-
-            <div class="wrap mono slateText" style="margin-top:48px;padding-top:24px;border-top:1px solid rgba(36,43,56,0.6);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-                <span>© <span id="yearSpan"></span> FRANCESCO EMANUEL EZEKIEL BENAIAH SALIM • FRANSSALIM122 • ECLIPSE_STUDIO.ID</span>
-                <span>SEMARANG, ID • HE/HIM</span>
-            </div>
-        </footer>
-    </div>
-
-    <div id="viewMusic" class="pageView">
-        <header class="subHeader gridBg">
-            <div class="wrap">
-                <div class="btnRow" style="margin-top:0;margin-bottom:20px;justify-content:space-between;">
-                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="font-size:12px;padding:8px 14px;">← Back to Main Portfolio</button>
-                    <button type="button" onclick="switchView('biomedik')" class="btnGhost mono emeraldText" style="font-size:12px;padding:8px 14px;">Switch to Human Biomedicine →</button>
-                </div>
-
-                <div class="pillBadge mono amberText">
-                    <span>PERSONAL ACCOUNT: @FRANSSALIM122</span>
-                    <span class="slateText">/</span>
-                    <span>UIC COLLEGE BSD</span>
-                    <span class="slateText">/</span>
-                    <span>ROUGH STUDIO NOTES</span>
-                </div>
-                <h1 class="pageTitle">Music, Drums and Audio Notes (@franssalim122)</h1>
-                <p class="leadCopy">
-                    Just notes from how I actually put tracks together, mix, set up XY stereo mics, mess with Foley, practice drums, and use AI tools under <strong style="color:#ffffff;">franssalim122</strong>, nothing fancy or overly formal.
-                </p>
-
-                <div class="btnRow">
-                    <a href="https://www.instagram.com/franssalim122/" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="font-size:12px;padding:9px 14px;">Instagram @franssalim122 ↗</a>
-                    <a href="https://www.tiktok.com/@franssalim122?lang=en" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="font-size:12px;padding:9px 14px;">TikTok @franssalim122 ↗</a>
-                    <a href="https://www.twitch.tv/franssalim122" target="_blank" rel="noopener noreferrer" class="btnGhost mono" style="font-size:12px;padding:9px 14px;">Twitch @franssalim122 ↗</a>
-                </div>
-            </div>
-        </header>
-
-        <section class="sectionPad surfaceBand" style="padding-top:36px;padding-bottom:36px;">
-            <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
                 <div>
-                    <span class="mono amberText" style="font-size:12px;letter-spacing:0.12em;">DIRECT FILE DOWNLOAD</span>
-                    <h2 class="secTitle" style="font-size:22px;">Download Music and Drum Notes (@franssalim122)</h2>
-                    <p class="cardCopy mutedCopy" style="margin-top:4px;">Grab my rough notes on DAWs, levels, EQ/compression, XY mics, Foley, drums, and links.</p>
+                    <div class="font-mono text-xs text-zinc-500 mb-1">BIOMEDICINE</div>
+                    <div class="text-xl sm:text-2xl font-bold text-white">15 Systems</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">D3 Nursing notes &amp; PDF export</div>
                 </div>
-                <div class="btnRow" style="margin-top:0;">
-                    <button type="button" onclick="downloadMusicFile('pdf')" class="btnPrimary btnAmber mono" style="font-size:12px;">Download PDF (.pdf) ↓</button>
-                    <button type="button" onclick="downloadMusicFile('txt')" class="btnGhost mono" style="font-size:12px;">Download Plain Text (.txt) ↓</button>
+                <div>
+                    <div class="font-mono text-xs text-zinc-500 mb-1">AUDIO &amp; DRUMS</div>
+                    <div class="text-xl sm:text-2xl font-bold text-white">franssalim122</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Ableton, FL Studio, XY &amp; Foley</div>
+                </div>
+                <div>
+                    <div class="font-mono text-xs text-zinc-500 mb-1">LANGUAGES</div>
+                    <div class="text-xl sm:text-2xl font-bold text-white">3 Languages</div>
+                    <div class="text-xs text-zinc-400 mt-0.5">Indonesian, English &amp; Chinese</div>
                 </div>
             </div>
         </section>
 
-        <section class="sectionPad">
-            <div class="wrap" style="display:flex;flex-direction:column;gap:28px;">
-                <div class="grid2">
-                    <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="font-size:12px;">01 • DAWS and ARRANGING</div>
-                        <h2 class="cardTitle">Ableton, FL Studio and Rough Ideas</h2>
-                        <ul class="listClean">
-                            <li>I switch between Ableton Live and FL Studio depending on what I'm doing. FL feels fast for drums and piano roll ideas. Ableton is handy when warping audio or moving clips around.</li>
-                            <li>Usually I start with a messy drum loop or a short idea, let it loop way too long, then chop and arrange it into actual sections so it doesn't get stale.</li>
-                            <li>Warping and time stretching can get annoying fast on vocals or timing, so I check transients early instead of fixing a whole take later.</li>
-                            <li>Sometimes I chase Janji or Major Lazer energy, and sometimes I just go wherever the loop leads.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="font-size:12px;">02 • LEVELS, EQ and COMPRESSION</div>
-                        <h2 class="cardTitle">Keeping Room and Not Over Squashing</h2>
-                        <ul class="listClean">
-                            <li>I try not to slam channels into the red before the master, peaking roughly around 12 to 6 dBFS gives enough breathing room before hitting plugins.</li>
-                            <li>On EQ, I roll off low junk where it isn't needed and carve space between kick and bass so they aren't fighting each other. Cutting a little usually sounds cleaner than boosting everything.</li>
-                            <li>For compression, I want things to sit more evenly without killing the punch. If drums start feeling lifeless or pumping weirdly, I back off.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="font-size:12px;">03 • MICS, XY and DRUMS</div>
-                        <h2 class="cardTitle">Coincident XY Pair and Playing Drums</h2>
-                        <ul class="listClean">
-                            <li>XY stereo: two matched cardioid mics with capsules right next to each other angled around 90° to 135°. Because the distance to both capsules is almost the same, timing stays tight and mono folds down cleanly without hollow phasing.</li>
-                            <li>Cardioid patterns help cut down some room spill from behind, and moving closer brings out proximity low end, sometimes great, sometimes way too boomy.</li>
-                            <li>A lot of my practice is drums, sticking, and covers, posted under <strong style="color:#ffffff;">franssalim122</strong>.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="font-size:12px;">04 • FOLEY, LOUDNESS and AI</div>
-                        <h2 class="cardTitle">Real Sounds, Mastering and AI Tools</h2>
-                        <ul class="listClean">
-                            <li>Foley is fun when you record real everyday things, footsteps, cloth, tapping, objects, and line them up to visuals, layering and pitching until it fits.</li>
-                            <li>For loudness and export, I check peaks and LUFS so a track isn't way quieter than everything else or crushed flat.</li>
-                            <li>With AI in music (something I looked into at UIC College BSD), it can be useful for brainstorming or stems, but the actual choices and taste still have to come from me.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="font-size:12px;">05 • BUSSES, SENDS and SIDECHAIN</div>
-                        <h2 class="cardTitle">Routing and Space</h2>
-                        <ul class="listClean">
-                            <li>Grouping drums or synths onto a bus makes it easier to balance them together and add subtle glue.</li>
-                            <li>Putting reverb and delay on send tracks keeps dry sounds clearer instead of washing everything out.</li>
-                            <li>Light sidechain ducking from the kick onto bass or pads helps low end stay clean without feeling too heavy handed.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cardBox cardAmber">
-                        <div class="mono amberText" style="font-size:12px;">06 • ROOM and CHECKING MIXES</div>
-                        <h2 class="cardTitle">Space and Translation</h2>
-                        <ul class="listClean">
-                            <li>Not every room is a pro control room, so cutting early reflections and keeping speakers/ears roughly in a triangle helps.</li>
-                            <li>I always check how something translates on headphones and normal speakers before calling a bounce done.</li>
-                        </ul>
-                    </article>
+        <!-- About & Profile -->
+        <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5">
+                    <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">01 // About &amp; Profile</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-4">
+                        Steady, observant, and hands-on across creative and study work.
+                    </h2>
+                    <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                        I am a quiet introvert who is calm, soft-spoken, loyal, a good listener, and someone who likes physical touch and stays close to the people I care about. When a situation calls for it, I step up with leadership and clear decision-making.
+                    </p>
+                    <p class="text-zinc-400 text-sm leading-relaxed">
+                        Outside nursing coursework at STIKES Elisabeth Semarang, I spend time on drums, swimming, adventuring, video games, programming, eating, reading novels and comics, painting, watching movies, making and listening to music, chess, and designing clothes and hats.
+                    </p>
                 </div>
 
-                <div class="cardBox">
-                    <span class="mono amberText" style="font-size:12px;letter-spacing:0.12em;">REFERENCE LINKS</span>
-                    <h2 class="cardTitle" style="margin-bottom:14px;">Manuals and Technical Pages</h2>
-                    <ul class="listClean">
-                        <li><strong style="color:#ffffff;">Ableton Live Manual:</strong> <a href="https://www.ableton.com/en/live-manual/" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://www.ableton.com/en/live-manual/ ↗</a></li>
-                        <li><strong style="color:#ffffff;">FL Studio Manual:</strong> <a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/ ↗</a></li>
-                        <li><strong style="color:#ffffff;">DPA Microphones: Stereo Recording Techniques:</strong> <a href="https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/ ↗</a></li>
-                        <li><strong style="color:#ffffff;">Sound On Sound:</strong> <a href="https://www.soundonsound.com/" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://www.soundonsound.com/ ↗</a></li>
-                        <li><strong style="color:#ffffff;">AES Standards:</strong> <a href="https://www.aes.org/standards/" target="_blank" rel="noopener noreferrer" class="mono cyanText">https://www.aes.org/standards/ ↗</a></li>
+                <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="card-surface rounded-xl p-5">
+                        <div class="font-mono text-xs text-sky-400 mb-2">Identity &amp; Languages</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Male (He/Him). Speaks Indonesian, English, and Chinese, building language skills alongside nursing studies for future elderly care work in Taiwan.
+                        </p>
+                    </div>
+                    <div class="card-surface rounded-xl p-5">
+                        <div class="font-mono text-xs text-sky-400 mb-2">Music &amp; Drums</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Background in Music Production at UIC College BSD. Plays drums, writes songs, and shares audio, covers, and sticking clips under <span class="font-mono text-xs text-zinc-200">franssalim122</span>.
+                        </p>
+                    </div>
+                    <div class="card-surface rounded-xl p-5">
+                        <div class="font-mono text-xs text-sky-400 mb-2">Apparel &amp; Visual Design</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Runs <span class="font-mono text-xs text-zinc-200">Eclipse_Studio.ID</span> (started June 21, 2025; 13 clients so far), creating clothes, hats, front and back t-shirts, and logos plus painting.
+                        </p>
+                    </div>
+                    <div class="card-surface rounded-xl p-5">
+                        <div class="font-mono text-xs text-sky-400 mb-2">Bots, Servers &amp; Code</div>
+                        <p class="text-sm text-zinc-300 leading-relaxed">
+                            Builds Discord bots (including AEGIS Bot in Python), configures servers, and codes in Python, Java, HTML/CSS, and JavaScript.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education & Background -->
+        <section id="education" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
+            <div class="mb-10">
+                <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">02 // Education &amp; Background</div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Schooling &amp; Academic Path</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="card-surface rounded-xl p-5">
+                    <div class="font-mono text-xs text-sky-400 mb-1">COLLEGE (CURRENT)</div>
+                    <h3 class="text-base font-semibold text-white">STIKES Elisabeth Semarang</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Nursing (Diploma 3) &bull; NIM 202621009. Preparing for elderly care work in Taiwan later on.</p>
+                </div>
+                <div class="card-surface rounded-xl p-5">
+                    <div class="font-mono text-xs text-sky-400 mb-1">COLLEGE</div>
+                    <h3 class="text-base font-semibold text-white">UIC College BSD</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Music Production studies covering DAW arrangement, audio mixing, and studio workflow.</p>
+                </div>
+                <div class="card-surface rounded-xl p-5">
+                    <div class="font-mono text-xs text-sky-400 mb-1">HIGH SCHOOL</div>
+                    <h3 class="text-base font-semibold text-white">Secondary Bogor Montessori School</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Completed high school education; also assisted with ads and daily video edits for family businesses.</p>
+                </div>
+                <div class="card-surface rounded-xl p-5">
+                    <div class="font-mono text-xs text-zinc-400 mb-1">ELEMENTARY</div>
+                    <h3 class="text-base font-semibold text-white">Marsudirini Senior High School (Elementary) &bull; Laurel Springs School &amp; Abeka Academy</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Elementary schooling across Marsudirini (Elementary), Laurel Springs School, and Abeka Academy.</p>
+                </div>
+                <div class="card-surface rounded-xl p-5">
+                    <div class="font-mono text-xs text-zinc-400 mb-1">KINDERGARTEN</div>
+                    <h3 class="text-base font-semibold text-white">Fli &amp; Flo Kidz Club</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Early kindergarten stage.</p>
+                </div>
+                <div class="card-surface rounded-xl p-5">
+                    <div class="font-mono text-xs text-zinc-400 mb-1">PRESCHOOL</div>
+                    <h3 class="text-base font-semibold text-white">Montessori School</h3>
+                    <p class="text-xs text-zinc-400 mt-1.5 leading-relaxed">Foundational preschool learning environment.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Milestones -->
+        <section id="experience" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
+            <div class="mb-10">
+                <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">03 // Track Record</div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Experience and Milestones</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="card-surface rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Advertising Team Member and Multimedia Content Editor</h3>
+                            <div class="text-sm text-sky-400">Family Businesses (Housing Development and Psychology Center)</div>
+                        </div>
+                        <button type="button" onclick="switchView('ads')" class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded bg-zinc-900 border border-zinc-800 text-sky-400 hover:border-sky-400/50 transition-colors cursor-pointer">
+                            Open Ads and Video Notes &rarr;
+                        </button>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-3">
+                        Helped with ads for family businesses during high school, putting together promotional graphics, editing company videos every day, and posting updates on Instagram.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Ad graphics and short copy</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Daily company video edits</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Instagram posts and reels</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Keeping visuals consistent</span></div>
+                    </div>
+                </div>
+
+                <div class="card-surface rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Founder and Designer at Eclipse_Studio.ID</h3>
+                            <div class="text-sm text-sky-400">Custom T-Shirts, Clothes, Hats, Logos and Discord Bots</div>
+                        </div>
+                        <button type="button" onclick="switchView('apparel')" class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded bg-zinc-900 border border-zinc-800 text-sky-400 hover:border-sky-400/50 transition-colors cursor-pointer">
+                            Open Apparel and Logos Notes &rarr;
+                        </button>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-3">
+                        Started Eclipse_Studio.ID on June 21, 2025 and have worked with 13 custom apparel clients so far on custom clothes, hats, t-shirts, and logos, plus Discord bot builds when clients ask for them.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>13 clients served on custom wear and hats</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Front and back shirt layouts and logos</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>300 DPI exports, transparent PNGs and Canva Pro</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Discord bots and client briefs</span></div>
+                    </div>
+                </div>
+
+                <div class="card-surface rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Music Producer, Drummer and Sound Designer</h3>
+                            <div class="text-sm text-sky-400">Personal Account franssalim122 &bull; UIC College BSD</div>
+                        </div>
+                        <button type="button" onclick="switchView('music')" class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded bg-zinc-900 border border-zinc-800 text-sky-400 hover:border-sky-400/50 transition-colors cursor-pointer">
+                            Open Full Music Section &rarr;
+                        </button>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-3">
+                        Publish music, drum clips, and sessions under my personal account franssalim122. Work spans DAW arrangement in Ableton Live and FL Studio, levels, EQ and compression, Foley sounds, XY stereo mic placement, and drum sticking/covers.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Personal music account: franssalim122</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Ableton Live and FL Studio arrangement/mixing</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Coincident XY stereo mic and Foley sound work</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Drum covers and sticking clips</span></div>
+                    </div>
+                </div>
+
+                <div class="card-surface rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Server Builder, Bot Maker and Community Admin</h3>
+                            <div class="text-sm text-sky-400">AEGIS Bot &bull; Community Servers</div>
+                        </div>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded bg-zinc-900 border border-zinc-800 text-zinc-300 self-start sm:self-auto">2024 to Present</span>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed mb-3">
+                        Set up and ran Discord bots, anti raid and moderation tools, YAML and SQLite configs, and community servers.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-zinc-300">
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>AEGIS Bot in Python, discord.py and SQLite</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>YAML configs, RPG/economy/PvP and bots</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Server layout and role moderation</span></div>
+                        <div class="flex items-start gap-2"><span class="text-sky-400 mt-0.5">&rsaquo;</span><span>Stepping in to call shots when needed</span></div>
+                    </div>
+                </div>
+
+                <div class="card-surface rounded-xl p-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white">Nursing Student (Diploma 3)</h3>
+                            <div class="text-sm text-sky-400">STIKES Elisabeth Semarang &bull; Elderly Care Goal</div>
+                        </div>
+                        <button type="button" onclick="switchView('biomedik')" class="self-start sm:self-auto font-mono text-xs px-3 py-1 rounded bg-zinc-900 border border-zinc-800 text-sky-400 hover:border-sky-400/50 transition-colors cursor-pointer">
+                            Open Biomedicine Section &rarr;
+                        </button>
+                    </div>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Studying as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang across nursing classes, biomedicine, biochemistry, psychology, health anthropology, Pancasila, Indonesian, and nursing English while practicing Indonesian, English, and Chinese for work in Taiwan later on.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects & Notes -->
+        <section id="projects" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">04 // Portfolio</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Selected Projects and Creations</h2>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" data-filter="all" class="filterBtn activeTab px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">All</button>
+                    <button type="button" data-filter="music" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Music Production</button>
+                    <button type="button" data-filter="design" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Design and Media</button>
+                    <button type="button" data-filter="tech" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Systems and Tech</button>
+                    <button type="button" data-filter="academic" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Biomedicine and Research</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <article data-category="music" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
+                            <span>MUSIC PRODUCTION</span>
+                            <span class="text-sky-400">@FRANSSALIM122</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">DAW Arrangement, Mixing and Stereo XY</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                            Personal music projects under franssalim122 using Ableton Live and FL Studio, covering arrangement, gain staging, EQ and compression, mashups, remixes, and XY stereo mic placement.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Ableton</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">FL Studio</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Stereo XY</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+                            <button type="button" onclick="switchView('music')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open Full Section &rarr;</button>
+                            <button type="button" data-project="musicprod" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-category="music" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
+                            <span>FOLEY and PERCUSSION</span>
+                            <span class="text-sky-400">@FRANSSALIM122</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Foley Artistry and Drums</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                            Shared via personal account franssalim122: Foley sound effects, drum covers and sticking tutorials, and original song ideas.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Foley</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Drums</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Songs</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+                            <button type="button" onclick="downloadMusicFile('pdf')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Download PDF &darr;</button>
+                            <button type="button" data-project="audio" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-category="design" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
+                            <span>ECLIPSE_STUDIO.ID</span>
+                            <span class="text-sky-400">13 CLIENTS</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Custom T-Shirts, Clothes, Hats and Logos</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                            Apparel and branding shop started June 21, 2025 with 13 clients so far, making custom clothes, hats, front and back t-shirts, and logos.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Clothes &amp; Hats</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Logos</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Canva Pro</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+                            <button type="button" onclick="switchView('apparel')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open Full Section &rarr;</button>
+                            <button type="button" data-project="tshirt" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-category="tech" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
+                            <span>AEGIS BOT and SERVERS</span>
+                            <span class="text-sky-400">SECURITY and SMP</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">AEGIS Bot and Community Servers</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                            Moderation, anti raid, anti nuke, and ticket bot work on AEGIS Bot alongside community servers and server infrastructure.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Python</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">discord.py</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">SQLite</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+                            <button type="button" data-project="servers" class="modalTrigger text-xs font-mono text-sky-400 hover:underline cursor-pointer">Details &rarr;</button>
+                            <span class="text-[11px] font-mono text-zinc-500">2024–Present</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-category="tech" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
+                            <span>PROGRAMMING and ML</span>
+                            <span class="text-sky-400">ANALYTICS and AI</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Student Analytics, ML Experiments and AI Chat</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                            Python, Pandas, and Matplotlib student data work, p5.js and ml5.js sketches like sentiment picks, SketchRNN, and object detection, plus an AI character chat web app.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Python</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">JS</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">p5.js/ml5.js</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+                            <button type="button" data-project="aiweb" class="modalTrigger text-xs font-mono text-sky-400 hover:underline cursor-pointer">Details &rarr;</button>
+                            <span class="text-[11px] font-mono text-zinc-500">Prototypes</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-category="design" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
+                            <span>ADVERTISING and VIDEO</span>
+                            <span class="text-sky-400">INSTAGRAM REELS</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Business Ads and Daily Video Editing</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                            Made ads, edited company videos daily, and posted promotional clips on Instagram for family businesses.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Ads</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Daily Edits</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Reels</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+                            <button type="button" onclick="switchView('ads')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open Full Section &rarr;</button>
+                            <button type="button" data-project="ads" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-category="academic" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
+                            <span>BIOMEDICINE and RESEARCH</span>
+                            <span class="text-sky-400">STIKES ELISABETH</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Human Biomedicine Notes (15 Systems)</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                            Study notes as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang covering cells, biochemistry, and all 15 body systems in its own downloadable tab.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">D3 Nursing</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">15 Systems</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">PDF/TXT/MD</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+                            <button type="button" onclick="switchView('biomedik')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open and Download &rarr;</button>
+                            <button type="button" data-project="academic" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-category="academic" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono text-zinc-500 mb-3">
+                            <span>PSYCHOLOGY and NURSING</span>
+                            <span class="text-sky-400">STIKES ELISABETH</span>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Complete Summary of Psychology</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                            Comprehensive 12-chapter psychology summary integrated with holistic nursing care, including glossary and references.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">12 Chapters</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">Holistic Care</span>
+                            <span class="px-2 py-0.5 text-[11px] font-mono rounded bg-zinc-900 text-zinc-300 border border-zinc-800">PDF/TXT/MD</span>
+                        </div>
+                        <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80">
+                            <button type="button" onclick="switchView('psychology')" class="text-xs font-mono text-sky-400 hover:underline cursor-pointer">Open and Download &rarr;</button>
+                            <button type="button" data-project="psychology" class="modalTrigger text-xs font-mono text-zinc-400 hover:text-white cursor-pointer">Quick Info</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Skills & Tools -->
+        <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
+            <div class="mb-10">
+                <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">05 // Capabilities</div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Skills, Hobbies and Tools</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+                <div class="card-surface rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Music &amp; Drums</h3>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li>Account: franssalim122</li>
+                        <li>Ableton Live &amp; FL Studio</li>
+                        <li>Drums, covers &amp; sticking</li>
+                        <li>Songwriting &amp; Foley</li>
+                        <li>Stereo XY mic placement</li>
+                    </ul>
+                </div>
+
+                <div class="card-surface rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Apparel &amp; Visuals</h3>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li>Eclipse_Studio.ID (13 clients)</li>
+                        <li>Clothes, hats &amp; t-shirts</li>
+                        <li>Logo &amp; graphic design</li>
+                        <li>Canva Pro &amp; painting</li>
+                        <li>Daily video edits &amp; ads</li>
+                    </ul>
+                </div>
+
+                <div class="card-surface rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Code &amp; Bots</h3>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li>Python, Java, HTML/CSS, JS</li>
+                        <li>AEGIS Bot &amp; discord.py</li>
+                        <li>SQLite &amp; YAML configs</li>
+                        <li>Pandas, Matplotlib, p5/ml5</li>
+                        <li>VS Code &amp; IDLE</li>
+                    </ul>
+                </div>
+
+                <div class="card-surface rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Nursing &amp; Languages</h3>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li>D3 Nursing (STIKES Elisabeth)</li>
+                        <li>Biomedicine &amp; Psychology</li>
+                        <li>Taiwan elderly care goal</li>
+                        <li>Indonesian, English, Chinese</li>
+                        <li>Leadership &amp; listening</li>
+                    </ul>
+                </div>
+
+                <div class="card-surface rounded-xl p-5">
+                    <h3 class="text-sm font-semibold text-white mb-3 font-mono text-sky-400">Hobbies</h3>
+                    <ul class="space-y-2 text-xs text-zinc-300">
+                        <li>Swimming &amp; adventuring</li>
+                        <li>Video games &amp; chess</li>
+                        <li>Novels, comics &amp; movies</li>
+                        <li>Painting &amp; eating out</li>
+                        <li>Making &amp; listening to music</li>
                     </ul>
                 </div>
             </div>
         </section>
 
-        <footer class="footerBase mono slateText" style="text-align:center;font-size:12px;">
-            FRANCESCO SALIM • PERSONAL MUSIC ACCOUNT: FRANSSALIM122 • <button type="button" onclick="switchView('portfolio')" class="cyanText">RETURN TO MAIN PORTFOLIO</button>
-        </footer>
-    </div>
-
-    <div id="viewBiomedik" class="pageView">
-        <header class="subHeader gridBg">
-            <div class="wrap">
-                <div class="btnRow" style="margin-top:0;margin-bottom:20px;justify-content:space-between;">
-                    <button type="button" onclick="switchView('portfolio')" class="btnGhost mono" style="font-size:12px;padding:8px 14px;">← Back to Main Portfolio</button>
-                    <button type="button" onclick="switchView('psychology')" class="btnGhost mono violetText" style="font-size:12px;padding:8px 14px;">Switch to Psychology Notes →</button>
+        <!-- Contact -->
+        <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+            <div class="card-surface rounded-2xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                <div class="max-w-xl">
+                    <div class="font-mono text-xs text-sky-400 uppercase tracking-wider mb-2">06 // Contact</div>
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                        Want to collaborate, order custom wear, or talk music, bots, or nursing notes?
+                    </h2>
+                    <p class="text-sm text-zinc-400 leading-relaxed">
+                        Reach out for <span class="text-zinc-200 font-medium">Eclipse_Studio.ID</span> custom clothes, hats, or logos, <span class="text-zinc-200 font-medium">franssalim122</span> music and drum work, Discord bot and server setups, or study notes.
+                    </p>
                 </div>
 
-                <div class="pillBadge mono emeraldText">
-                    <span>STIKES ELISABETH SEMARANG</span>
-                    <span class="slateText">/</span>
-                    <span>NURSING STUDENT (DIPLOMA 3) • NIM 202621009</span>
-                    <span class="slateText">/</span>
-                    <span>STUDY NOTES (15 SYSTEMS)</span>
-                </div>
-                <h1 class="pageTitle">Human Biomedicine Study Notes (15 Systems)</h1>
-                <p class="leadCopy">
-                    My condensed study notes as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang (NIM 202621009, Nov 2026) covering cells, biochemistry, and the 15 body systems, written so I can review fast before exams and clinicals.
-                </p>
-            </div>
-        </header>
-
-        <section class="sectionPad surfaceBand" style="padding-top:36px;padding-bottom:36px;">
-            <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
-                <div>
-                    <span class="mono emeraldText" style="font-size:12px;letter-spacing:0.12em;">DIRECT FILE DOWNLOAD</span>
-                    <h2 class="secTitle" style="font-size:22px;">Download Biomedicine Study Notes</h2>
-                    <p class="cardCopy mutedCopy" style="margin-top:4px;">Download the study notes for quick review across cells, biochemistry, and all 15 systems.</p>
-                </div>
-                <div class="btnRow" style="margin-top:0;">
-                    <button type="button" onclick="downloadBiomedikFile('pdf')" class="btnPrimary btnEmerald mono" style="font-size:12px;">Download PDF (.pdf) ↓</button>
-                    <button type="button" onclick="downloadBiomedikFile('txt')" class="btnGhost mono" style="font-size:12px;">Download Plain Text (.txt) ↓</button>
+                <div class="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto shrink-0">
+                    <a href="mailto:franssalim122@gmail.com" class="px-5 py-3 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-sm text-center hover:bg-sky-300 transition-colors">
+                        franssalim122@gmail.com
+                    </a>
+                    <button id="discordBtn" type="button" onclick="copyDiscord()" class="px-5 py-3 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs text-center hover:border-zinc-700 transition-colors cursor-pointer">
+                        unknown.exe (Click to copy)
+                    </button>
                 </div>
             </div>
         </section>
+    </main>
 
-        <section class="sectionPad">
-            <div class="wrap" style="display:flex;flex-direction:column;gap:28px;">
-                <div class="grid5">
-                    <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="font-size:12px;">01 • CELLS and BIOCHEMISTRY</div>
-                        <h2 class="cardTitle" style="font-size:16px;">Homeostasis, Organelles and ATP</h2>
-                        <p class="cardCopy">Homeostasis (blood pH around 7.35 to 7.45), planes/directions, cell parts (nucleus, mitochondria making ~30 to 32 ATP, ribosomes, ER, Golgi, lysosomes), membrane transport, four basic tissues, enzymes, glycolysis/Krebs/ETC, and fluids/electrolytes (Na+, K+, Ca2+, Cl).</p>
-                    </article>
+    <!-- VIEW 2: MUSIC & AUDIO -->
+    <section id="viewMusic" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+                &larr; Back to Portfolio
+            </button>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="downloadMusicFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                    Download PDF &darr;
+                </button>
+                <button type="button" onclick="downloadMusicFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download TXT &darr;
+                </button>
+                <button type="button" onclick="downloadMusicFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download MD &darr;
+                </button>
+            </div>
+        </div>
 
-                    <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="font-size:12px;">02 • INTEGUMENTARY</div>
-                        <h2 class="cardTitle" style="font-size:16px;">Skin, Hair, Nails and Glands</h2>
-                        <p class="cardCopy">Epidermis layers (corneum, lucidum in thick skin, granulosum, spinosum, basale) with keratinocytes, melanocytes, Langerhans, and Merkel cells, dermis (papillary and reticular), hypodermis, sweat and sebaceous glands, temperature control and vitamin D.</p>
-                    </article>
+        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-8">
+            <div class="border-b border-zinc-800 pb-6">
+                <div class="font-mono text-xs text-sky-400 mb-2">PERSONAL ACCOUNT: FRANSSALIM122 &bull; UIC COLLEGE BSD</div>
+                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    franssalim122: rough music and drum notes
+                </h1>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Just rough notes from how I actually mess around with tracks, drums, microphones, and sound under my personal account <span class="font-mono text-xs text-zinc-200">franssalim122</span>. Not a textbook.
+                </p>
+            </div>
 
-                    <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="font-size:12px;">03 • SKELETAL</div>
-                        <h2 class="cardTitle" style="font-size:16px;">206 Bones and Bone Cells</h2>
-                        <p class="cardCopy">Long, short, flat, irregular, and sesamoid bones, osteoblasts, osteocytes, and osteoclasts, calcium balance via PTH, calcitonin, and vitamin D, axial (80 bones) vs. appendicular (126 bones).</p>
-                    </article>
+            <div class="space-y-6 text-sm text-zinc-300 leading-relaxed">
+                <section>
+                    <h2 class="text-lg font-semibold text-white mb-2">DAWs and arranging</h2>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
+                        <li>Switch between Ableton Live and FL Studio depending on mood; FL is fast for drums and piano roll ideas, while Ableton is handy for warping audio and moving loops.</li>
+                        <li>Usually start with a messy drum loop or short idea, let it loop way too long, then chop it into parts so it does not get repetitive.</li>
+                        <li>Check transients early when warping or time-stretching instead of trying to rescue a whole take later.</li>
+                        <li>Sometimes chasing Janji or Major Lazer energy, sometimes just random.</li>
+                    </ul>
+                </section>
 
-                    <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="font-size:12px;">04 • MUSCULAR</div>
-                        <h2 class="cardTitle" style="font-size:16px;">Muscle Types and Contraction</h2>
-                        <p class="cardCopy">Skeletal (voluntary, striated), smooth (involuntary, non striated), and cardiac (intercalated discs), sarcomeres, actin/myosin, Ca2+ release from SR, ATP cross bridge cycle, muscle fatigue, and DOMS.</p>
-                    </article>
+                <section>
+                    <h2 class="text-lg font-semibold text-white mb-2">Levels, EQ and compression</h2>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
+                        <li>Keep channels from clipping before the master, leaving headroom around -12 to -6 dBFS before plugins.</li>
+                        <li>Use EQ to cut unnecessary low rumble and carve space between kick and bass; subtle cuts usually sound cleaner than heavy boosts.</li>
+                        <li>Use compression to steady dynamics without flattening punch, backing off if it pumps awkwardly.</li>
+                    </ul>
+                </section>
 
-                    <article class="cardBox cardEmerald">
-                        <div class="mono emeraldText" style="font-size:12px;">05 • JOINTS</div>
-                        <h2 class="cardTitle" style="font-size:16px;">Fibrous, Cartil
+                <section>
+                    <h2 class="text-lg font-semibold text-white mb-2">Mics, XY and drums</h2>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
+                        <li>XY stereo uses two matched cardioid mics close together (capsules near each other) angled around 90 to 135 degrees so timing stays tight and mono folds down cleanly without hollow phasing.</li>
+                        <li>Cardioid patterns reduce some rear room pickup, while getting closer adds proximity low end.</li>
+                        <li>Practice drums, sticking, and covers to share under <span class="font-mono text-xs text-zinc-200">franssalim122</span>.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-lg font-semibold text-white mb-2">Foley, loudness and AI</h2>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
+                        <li>Record real Foley sounds (footsteps, clothes, tapping, everyday objects) and line them up with picture using pitch and layering.</li>
+                        <li>Check peaks and LUFS so tracks sit at a sensible loudness without being crushed flat.</li>
+                        <li>AI is fine for brainstorming, stems, or workflow experiments, but creative choices and taste stay mine.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-lg font-semibold text-white mb-2">Busses, sends and room</h2>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
+                        <li>Group drums or synths on a bus to balance and glue them together.</li>
+                        <li>Put reverb and delay on sends so dry sounds stay clear, and use light kick-to-bass sidechaining when low end needs room.</li>
+                        <li>Treat early reflections in the room, keep listening near ear level, and double-check mixes on both headphones and speakers.</li>
+                    </ul>
+                </section>
+            </div>
+        </article>
+    </section>
+
+    <!-- VIEW 3: BIOMEDICINE -->
+    <section id="viewBiomedik" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+                &larr; Back to Portfolio
+            </button>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="downloadBiomedikFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                    Download PDF &darr;
+                </button>
+                <button type="button" onclick="downloadBiomedikFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download TXT &darr;
+                </button>
+                <button type="button" onclick="downloadBiomedikFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download MD &darr;
+                </button>
+            </div>
+        </div>
+
+        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
+            <div class="border-b border-zinc-800 pb-6">
+                <div class="font-mono text-xs text-sky-400 mb-2">NURSING (DIPLOMA 3) &bull; STIKES ELISABETH SEMARANG &bull; NIM 202621009</div>
+                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    Human Biomedicine Study Notes (15 Systems)
+                </h1>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Prepared by <span class="text-zinc-200 font-medium">Francesco Emanuel Ezekiel Benaiah Salim</span> as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang (Nov 2026).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-zinc-300">
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">01.</span> Cells &amp; biochemistry: homeostasis, planes/directions, organelles, tissues, metabolism, fluids/electrolytes.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">02.</span> Integumentary: epidermis, dermis, hypodermis, glands, hair, nails, thermoregulation, vitamin D.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">03.</span> Skeletal: 206 bones, axial vs. appendicular, bone cells, calcium regulation.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">04.</span> Muscular: skeletal, smooth, cardiac muscle, sarcomeres, excitation-contraction, fatigue/DOMS.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">05.</span> Joints: fibrous, cartilaginous, and synovial joints.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">06.</span> Nervous: neurons, glia, brain/spinal cord, cranial/spinal nerves, autonomic nervous system.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">07.</span> Special senses: vision, hearing/vestibular balance, smell, taste, somatosensation.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">08.</span> Endocrine: feedback loops, pituitary, thyroid/parathyroid, adrenals, pancreas, pineal, thymus, gonads.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">09.</span> Cardiovascular: heart chambers/valves, conduction, CO = HR &times; SV, vessels and circulation.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">10.</span> Hematologic: plasma, formed elements, hemostasis/clotting, ABO and Rh blood groups.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">11.</span> Lymphatic &amp; immune: lymphoid organs, innate vs. adaptive immunity.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">12.</span> Respiratory: airways, alveoli, ventilation/surfactant, gas exchange/transport, respiratory control.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">13.</span> Digestive: GI tract and accessory organs, digestion and absorption.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">14.</span> Urinary: kidneys/nephrons, filtration/reabsorption/secretion, RAAS, EPO, calcitriol.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80 md:col-span-2"><span class="font-mono text-sky-400">15.</span> Reproductive: male and female anatomy, gametogenesis, hormonal cycles, mammary glands.</div>
+            </div>
+        </article>
+    </section>
+
+    <!-- VIEW 4: PSYCHOLOGY -->
+    <section id="viewPsychology" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+                &larr; Back to Portfolio
+            </button>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="downloadPsychologyFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                    Download PDF &darr;
+                </button>
+                <button type="button" onclick="downloadPsychologyFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download TXT &darr;
+                </button>
+                <button type="button" onclick="downloadPsychologyFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download MD &darr;
+                </button>
+            </div>
+        </div>
+
+        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
+            <div class="border-b border-zinc-800 pb-6">
+                <div class="font-mono text-xs text-sky-400 mb-2">12 CHAPTERS &bull; HOLISTIC NURSING CARE &bull; SEMARANG, DEC 2026</div>
+                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    Complete Summary of Psychology
+                </h1>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Biological, cognitive, developmental, social, and clinical foundations integrated with holistic nursing care, prepared by <span class="text-zinc-200 font-medium">Francesco Emanuel Ezekiel Benaiah Salim</span> (NIM <span class="font-mono text-xs text-zinc-300">202621009</span>).
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-zinc-300">
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 01:</span> Foundational concepts, historical schools, research &amp; ethics, KKNI/UU levels, and clinical observation.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 02:</span> Biopsychology, neuropsychology, neurotransmission, SAM/HPA stress pathways, and endocrine care.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 03:</span> Sensation, perception, attention, consciousness, sleep stages, and ward/ICU care.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 04:</span> Classical conditioning, operant learning, observational learning, and clinical behavior applications.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 05:</span> Memory, thinking, biases, language, intelligence, EQ, and therapeutic communication.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 06:</span> Motivation, emotion, stress appraisal, GAS, coping, resilience, and nursing support.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 07:</span> Lifespan development, Piaget/Vygotsky, Erikson, attachment, Kohlberg, and geriatric care.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 08:</span> Personality, defense mechanisms, Big Five, humanistic/social-cognitive views, and care.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 09:</span> Social psychology, group dynamics, leadership, and SBAR/CUS team communication.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 10:</span> Psychopathology, 4D criteria, diagnostic frameworks, major conditions, and suicide safety.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 11:</span> MSE, psychometric tools, psychotherapies, multidisciplinary care, and a 54-year-old CHF case study.</div>
+                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 12:</span> Conclusion, glossary, and foundational references linking mind-body health and nursing.</div>
+            </div>
+        </article>
+    </section>
+
+    <!-- VIEW 5: ADS & VIDEO -->
+    <section id="viewAds" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+                &larr; Back to Portfolio
+            </button>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="downloadAdsFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                    Download PDF &darr;
+                </button>
+                <button type="button" onclick="downloadAdsFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download TXT &darr;
+                </button>
+                <button type="button" onclick="downloadAdsFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download MD &darr;
+                </button>
+            </div>
+        </div>
+
+        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
+            <div class="border-b border-zinc-800 pb-6">
+                <div class="font-mono text-xs text-sky-400 mb-2">FAMILY BUSINESSES &bull; DAILY VIDEO EDITS &amp; INSTAGRAM</div>
+                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    Ads and Daily Video Editing Notes
+                </h1>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Working notes from helping with ads for family businesses during high school—making promotional visuals, editing company videos every day, and posting updates on Instagram.
+                </p>
+            </div>
+
+            <ul class="list-disc pl-5 space-y-2 text-sm text-zinc-300 leading-relaxed">
+                <li>Keep a clean reusable base project and organized folders for daily company video edits.</li>
+                <li>Do the rough cut first and hook viewers in the first 2 to 3 seconds with one clear message.</li>
+                <li>Cut on movement or pauses, use relevant B-roll, keep text inside safe zones with captions, and check audio and aspect ratio before posting.</li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- VIEW 6: ECLIPSE_STUDIO.ID -->
+    <section id="viewApparel" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+                &larr; Back to Portfolio
+            </button>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="downloadApparelFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                    Download PDF &darr;
+                </button>
+                <button type="button" onclick="downloadApparelFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download TXT &darr;
+                </button>
+                <button type="button" onclick="downloadApparelFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download MD &darr;
+                </button>
+            </div>
+        </div>
+
+        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
+            <div class="border-b border-zinc-800 pb-6">
+                <div class="font-mono text-xs text-sky-400 mb-2">ECLIPSE_STUDIO.ID &bull; STARTED JUNE 21, 2025 &bull; 13 CLIENTS</div>
+                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    Custom Clothes, Hats, T-Shirts and Logos
+                </h1>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Started <span class="font-mono text-xs text-zinc-200">Eclipse_Studio.ID</span> on June 21, 2025 and have worked with 13 custom apparel clients so far on custom clothes, hats, front and back t-shirts, and logos, plus Discord bot builds when requested.
+                </p>
+            </div>
+
+            <ul class="list-disc pl-5 space-y-2 text-sm text-zinc-300 leading-relaxed">
+                <li>Test logo legibility at small sizes and check light/dark contrast.</li>
+                <li>Mind seams, folds, cap curvature, and fabric texture.</li>
+                <li>Confirm brief details upfront, batch revisions, and export ~300 DPI transparent PNGs with clear filenames.</li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- Project Detail Modal -->
+    <div id="projectModal" class="modalBackdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-xs items-center justify-center p-4">
+        <div class="card-surface rounded-2xl max-w-lg w-full p-6 sm:p-7 space-y-4">
+            <div class="flex items-start justify-between gap-4">
+                <div>
+                    <div id="modalTag" class="font-mono text-xs text-sky-400 mb-1"></div>
+                    <h3 id="modalTitle" class="text-xl font-bold text-white"></h3>
+                </div>
+                <button type="button" onclick="closeModal()" aria-label="Close modal" class="text-zinc-400 hover:text-white text-sm font-mono px-2 py-1 rounded bg-zinc-900 border border-zinc-800 cursor-pointer">
+                    ESC
+                </button>
+            </div>
+            <p id="modalBody" class="text-sm text-zinc-300 leading-relaxed"></p>
+            <div class="pt-2 flex justify-end">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900 py-8 px-5 sm:px-8 text-xs text-zinc-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="font-mono">&copy; <span id="yearSpan">2026</span> Francesco Emanuel Ezekiel Benaiah Salim &bull; Eclipse_Studio.ID &bull; franssalim122</div>
+            <div class="flex flex-wrap items-center gap-4">
+                <button type="button" onclick="switchView('portfolio')" class="hover:text-zinc-300 transition-colors cursor-pointer">Portfolio</button>
+                <button type="button" onclick="switchView('music')" class="hover:text-zinc-300 transition-colors cursor-pointer">Music</button>
+                <button type="button" onclick="switchView('biomedik')" class="hover:text-zinc-300 transition-colors cursor-pointer">Biomedicine</button>
+                <button type="button" onclick="switchView('psychology')" class="hover:text-zinc-300 transition-colors cursor-pointer">Psychology</button>
+                <button type="button" onclick="switchView('ads')" class="hover:text-zinc-300 transition-colors cursor-pointer">Ads &amp; Video</button>
+                <button type="button" onclick="switchView('apparel')" class="hover:text-zinc-300 transition-colors cursor-pointer">Apparel</button>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const NL = String.fromCharCode(10);
+            const yearEl = document.getElementById('yearSpan');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            window.switchView = function (viewName) {
+                document.querySelectorAll('.pageView').forEach(el => el.classList.remove('active'));
+                const target = document.getElementById('view' + viewName.charAt(0).toUpperCase() + viewName.slice(1));
+                if (target) target.classList.add('active');
+
+                const tabMap = {
+                    portfolio: document.getElementById('navPortfolio'),
+                    music: document.getElementById('navMusic'),
+                    biomedik: document.getElementById('navBiomedik'),
+                    ads: document.getElementById('navAds'),
+                    apparel: document.getElementById('navApparel'),
+                    psychology: document.getElementById('navPsychology')
+                };
+
+                Object.keys(tabMap).forEach(key => {
+                    const el = tabMap[key];
+                    if (!el) return;
+                    if (key === viewName) {
+                        el.classList.add('activeTab');
+                    } else {
+                        el.classList.remove('activeTab');
+                    }
+                });
+
+                const mob = document.getElementById('mobileMenu');
+                if (mob) mob.classList.add('hiddenBox');
+
+                try {
+                    history.replaceState(null, '', '#' + viewName);
+                } catch (e) {}
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            window.addEventListener('DOMContentLoaded', () => {
+                const hash = (window.location.hash || '').replace('#', '');
+                if (['music', 'biomedik', 'ads', 'apparel', 'psychology', 'portfolio'].includes(hash)) {
+                    window.switchView(hash);
+                }
+            });
+
+            const projectDetails = {
+                musicprod: {
+                    tag: 'MUSIC PRODUCTION // PERSONAL ACCOUNT: FRANSSALIM122',
+                    title: 'DAW Arrangement, Mixing and Stereo XY',
+                    body: 'All music and audio work uses my personal account franssalim122. Built on my Music Production background at UIC College BSD using Ableton Live and FL Studio, covering arrangement, gain staging, EQ and dynamics, mashups, remixes, and coincident XY stereo microphone placement.'
+                },
+                tshirt: {
+                    tag: 'ECLIPSE_STUDIO.ID // APPAREL, HATS and LOGOS',
+                    title: 'Custom T-Shirts, Clothes, Hats and Logos',
+                    body: 'Started June 21, 2025 with 13 clients served so far. I make custom clothes, hats, front and back t-shirts, and logos using Canva Pro, 300 DPI exports, and transparent PNGs alongside painting.'
+                },
+                ads: {
+                    tag: 'ADVERTISING and VIDEO // BUSINESS MEDIA',
+                    title: 'Business Ads and Daily Video Editing',
+                    body: 'Helped with ads for family businesses in high school, putting together promotional visuals, editing company videos every day, and posting updates on Instagram.'
+                },
+                servers: {
+                    tag: 'SYSTEMS and COMMUNITY // BOTS and SERVERS',
+                    title: 'AEGIS Bot and Community Servers',
+                    body: 'Worked on AEGIS Bot (moderation, anti raid, anti nuke, ticket flows in Python, Discord.py, and SQLite) as well as community servers and server configuration.'
+                },
+                audio: {
+                    tag: 'FOLEY, DRUMS and SONGWRITING // FRANSSALIM122',
+                    title: 'Foley Artistry and Drums',
+                    body: 'Shared under personal account franssalim122: Foley sound effects, drum covers and sticking tutorials, and songwriting.'
+                },
+                aiweb: {
+                    tag: 'PROGRAMMING, ANALYTICS and ML // PROTOTYPES',
+                    title: 'Student Analytics, ML Experiments and AI Chat',
+                    body: 'Coding in Python, Java, HTML/CSS, and JavaScript in VS Code and IDLE, including student data charts with Pandas and Matplotlib, p5.js and ml5.js sketches, and an AI character chat web app.'
+                },
+                academic: {
+                    tag: 'BIOMEDICINE STUDY NOTES // STIKES ELISABETH',
+                    title: 'Human Biomedicine Study Notes (15 Systems)',
+                    body: 'My study notes as a Nursing Student (Diploma 3) at STIKES Elisabeth Semarang covering cells, biochemistry, and all 15 body systems. Open the Human Biomedicine tab to read or download the notes.'
+                },
+                psychology: {
+                    tag: 'PSYCHOLOGY STUDY NOTES // STIKES ELISABETH',
+                    title: 'Complete Summary of Psychology',
+                    body: 'Comprehensive 12-chapter psychology summary integrated with holistic nursing care, including glossary and references. Open the Psychology Notes tab to read or download the notes.'
+                }
+            };
+
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hiddenBox');
+                });
+            }
+
+            const filterBtns = document.querySelectorAll('.filterBtn');
+            const projectCards = document.querySelectorAll('.projectCard');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('activeTab'));
+                    btn.classList.add('activeTab');
+                    const filterVal = btn.getAttribute('data-filter');
+                    projectCards.forEach(card => {
+                        if (filterVal === 'all' || card.getAttribute('data-category') === filterVal) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            const modal = document.getElementById('projectModal');
+            const modalTag = document.getElementById('modalTag');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            document.querySelectorAll('.modalTrigger').forEach(trigger => {
+                trigger.addEventListener('click', () => {
+                    const info = projectDetails[trigger.getAttribute('data-project')];
+                    if (info && modal) {
+                        modalTag.textContent = info.tag;
+                        modalTitle.textContent = info.title;
+                        modalBody.textContent = info.body;
+                        modal.classList.add('openModal');
+                    }
+                });
+            });
+
+            window.closeModal = function () {
+                if (modal) modal.classList.remove('openModal');
+            };
+
+            if (modal) {
+                modal.addEventListener('click', e => {
+                    if (e.target === modal) window.closeModal();
+                });
+            }
+
+            document.addEventListener('keydown', e => {
+                if (e.key === 'Escape') window.closeModal();
+            });
+
+            window.copyDiscord = function () {
+                const handle = 'unknown.exe';
+                const btn = document.getElementById('discordBtn');
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(handle).catch(() => {});
+                }
+                const tempInput = document.createElement('input');
+                tempInput.value = handle;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                } catch (err) {}
+                document.body.removeChild(tempInput);
+                if (btn) {
+                    btn.textContent = 'unknown.exe (Copied ✓)';
+                    setTimeout(() => {
+                        btn.textContent = 'unknown.exe (Click to copy)';
+                    }, 2200);
+                }
+            };
+
+            function buildPdfBlob(titleText, bodyText) {
+                function sanitizePdfText(str) {
+                    let out = '';
+                    for (let i = 0; i < str.length; i++) {
+                        const code = str.charCodeAt(i);
+                        if (code === 10 || code === 13) {
+                            out += NL;
+                        } else if (code === 8212 || code === 8211) {
+                            out += ' - ';
+                        } else if (code === 8216 || code === 8217) {
+                            out += "'";
+                        } else if (code === 8220 || code === 8221) {
+                            out += '"';
+                        } else if (code === 8594) {
+                            out += 'to';
+                        } else if (code === 8776) {
+                            out += '~';
+                        } else if (code === 176) {
+                            out += ' deg';
+                        } else if (code === 8230) {
+                            out += '...';
+                        } else if (code === 8226) {
+                            out += '*';
+                        } else if (code === 215) {
+                            out += 'x';
+                        } else if (code >= 32 && code <= 126) {
+                            out += str.charAt(i);
+                        } else {
+                            out += ' ';
+                        }
+                    }
+                    return out;
+                }
+
+                function escapePdfLiteral(str) {
+                    return str.split('\\').join('\\\\').split('(').join('\\(').split(')').join('\\)');
+                }
+
+                const rawLines = sanitizePdfText(titleText + NL + NL + bodyText).split(NL);
+                const wrappedLines = [];
+                const maxChars = 90;
+
+                for (let i = 0; i < rawLines.length; i++) {
+                    const line = rawLines[i];
+                    if (line.trim() === '') {
+                        wrappedLines.push('');
+                        continue;
+                    }
+                    const words = line.trim().split(/\s+/);
+                    let current = '';
+                    for (let j = 0; j < words.length; j++) {
+                        const w = words[j];
+                        if (!current) {
+                            current = w;
+                        } else if ((current + ' ' + w).length <= maxChars) {
+                            current += ' ' + w;
+                        } else {
+                            wrappedLines.push(current);
+                            current = w;
+                        }
+                    }
+                    if (current) wrappedLines.push(current);
+                }
+
+                const pageWidth = 595.28;
+                const pageHeight = 841.89;
+                const marginLeft = 48;
+                const startY = 795;
+                const lineHeight = 13.5;
+                const linesPerPage = Math.floor((startY - 48) / lineHeight);
+
+                const pages = [];
+                for (let i = 0; i < wrappedLines.length; i += linesPerPage) {
+                    pages.push(wrappedLines.slice(i, i + linesPerPage));
+                }
+                if (pages.length === 0) pages.push(['']);
+
+                const objects = [];
+                const pageObjIds = pages.map((_, idx) => 5 + idx * 2);
+
+                objects[1] = '1 0 obj' + NL + '<< /Type /Catalog /Pages 2 0 R >>' + NL + 'endobj';
+                objects[2] = '2 0 obj' + NL + '<< /Type /Pages /Kids [' + pageObjIds.map(id => id + ' 0 R').join(' ') + '] /Count ' + pages.length + ' >>' + NL + 'endobj';
+                objects[3] = '3 0 obj' + NL + '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>' + NL + 'endobj';
+                objects[4] = '4 0 obj' + NL + '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>' + NL + 'endobj';
+
+                pages.forEach((pageLines, pIdx) => {
+                    const pageObjId = 5 + pIdx * 2;
+                    const contentObjId = 6 + pIdx * 2;
+                    const cmds = ['BT'];
+                    let y = startY;
+
+                    pageLines.forEach((l, idx) => {
+                        const isHeading = (pIdx === 0 && idx === 0) || /^[0-9]{2}\.\s+[A-Z]/.test(l) || /^[A-Z][A-Z0-9\s&()/,]{5,}$/.test(l.trim());
+                        const fontAlias = isHeading ? '/F2' : '/F1';
+                        const fontSize = (pIdx === 0 && idx === 0) ? 13 : (isHeading ? 10.5 : 9.5);
+                        cmds.push(fontAlias + ' ' + fontSize + ' Tf');
+                        cmds.push('1 0 0 1 ' + marginLeft + ' ' + y.toFixed(2) + ' Tm');
+                        cmds.push('(' + escapePdfLiteral(l) + ') Tj');
+                        y -= lineHeight;
+                    });
+
+                    cmds.push('ET');
+                    const streamData = cmds.join(NL);
+                    const byteLen = new TextEncoder().encode(streamData).length;
+
+                    objects[pageObjId] = pageObjId + ' 0 obj' + NL + '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + pageWidth + ' ' + pageHeight + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + contentObjId + ' 0 R >>' + NL + 'endobj';
+                    objects[contentObjId] = contentObjId + ' 0 obj' + NL + '<< /Length ' + byteLen + ' >>' + NL + 'stream' + NL + streamData + NL + 'endstream' + NL + 'endobj';
+                });
+
+                let pdf = '%PDF 1.4' + NL;
+                const offsets = [0];
+                for (let id = 1; id < objects.length; id++) {
+                    offsets[id] = new TextEncoder().encode(pdf).length;
+                    pdf += objects[id] + NL;
+                }
+
+                const xrefPos = new TextEncoder().encode(pdf).length;
+                pdf += 'xref' + NL + '0 ' + objects.length + NL;
+                pdf += '0000000000 65535 f ' + NL;
+                for (let id = 1; id < objects.length; id++) {
+                    pdf += String(offsets[id]).padStart(10, '0') + ' 00000 n ' + NL;
+                }
+                pdf += 'trailer' + NL + '<< /Size ' + objects.length + ' /Root 1 0 R >>' + NL + 'startxref' + NL + xrefPos + NL + '%%EOF';
+
+                return new Blob([pdf], { type: 'application/pdf' });
+            }
+
+            function triggerBlobDownload(blob, filename) {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+            }
+
+            const musicDocumentContent = [
+                'franssalim122: rough music and drum notes',
+                'UIC College BSD',
+                '',
+                'just rough notes from how i actually mess around with tracks and drums. not a textbook.',
+                '',
+                'daws and arranging',
+                '- i switch between ableton and fl studio depending on mood. fl is fast for drums and piano roll ideas, ableton is handy when warping audio or moving loops around.',
+                '- usually start with a messy drum loop or a short idea, let it loop way too long, then chop it into parts so it doesn\'t get repetitive.',
+                '- warping/time stretch gets annoying when vocals or timing drift, so i check transients early instead of fixing a whole take later.',
+                '- sometimes chasing Janji or Major Lazer energy, sometimes just random.',
+                '',
+                'levels, eq and compression',
+                '- try not to clip channels before the master. around 12 to 6 dbfs gives enough breathing room before plugins.',
+                '- eq: cut low rumble where it isn\'t needed and carve space between kick and bass so they aren\'t fighting. cutting a little usually sounds cleaner than boosting everything.',
+                '- compression: keep things even without killing the punch. if it pumps weird or flattens drums too much, back off.',
+                '',
+                'mics, xy and drums',
+                '- xy stereo: two matching cardioid mics close together (capsules near each other) at around 90 to 135 deg. since they\'re almost at the same spot, timing stays tight and mono sounds fine without hollow phasing.',
+                '- cardioid cuts down some room junk from behind, getting closer brings out low end (proximity), sometimes nice, sometimes boomy.',
+                '- drum practice, sticking, covers to post under franssalim122.',
+                '',
+                'foley, loudness and ai',
+                '- foley: recording real things (footsteps, clothes, tapping, random objects) and lining them up with video. pitching/layering helps it sit right.',
+                '- loudness/mastering: check peaks and lufs so it isn\'t way quieter than everything else or crushed flat.',
+                '- ai in music: okay for brainstorming, stems, or messing around with workflow, but taste and choices still have to be mine.',
+                '',
+                'busses, sends and room',
+                '- put drums or synths on a bus when i want to balance or glue them together.',
+                '- reverb/delay on sends so dry sounds stay clear. light sidechain from kick to bass helps low end breathe.',
+                '- room isn\'t treated like a big studio, just cutting early reflections, sitting in a triangle near ear level, and checking on headphones/speakers.',
+                '',
+                'links',
+                '- https://www.ableton.com/en/live-manual/',
+                '- https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/',
+                '- https://www.dpamicrophones.com/mic-university/stereo-recording-techniques-and-how-to-use-them/',
+                '- https://www.soundonsound.com/',
+                '- https://www.aes.org/standards/'
+            ].join(NL);
+
+            const psychologyDocumentContent = [
+                'Complete Summary of Psychology: Biological, Cognitive, Developmental, Social, and Clinical Foundations',
+                'Comprehensive Refinement Edition & Integration of Holistic Nursing Care',
+                'Prepared by: Francesco Emanuel Ezekiel Benaiah Salim | NIM: 202621009',
+                'Status: Nursing Student (Diploma 3) | Institution: Sekolah Tinggi Ilmu Kesehatan Elisabeth Semarang',
+                'Semarang, December 2026',
+                '',
+                'PREFACE',
+                'Compiled and refined as an academic reference bridging core psychological theory with holistic nursing care (biopsychosocial-spiritual model) for Diploma III in Nursing students and health learners.',
+                '',
+                'CHAPTER I: FOUNDATIONAL CONCEPTS, HISTORICAL SCHOOLS, RESEARCH METHODS, AND EDUCATIONAL LEVELS',
+                'A. Introduction & Holistic Model: From Greek psyche and logos, psychology empirically studies overt behavior and covert mental processes (perception, attention, thought, memory, emotion, motivation) within neurobiological and sociocultural contexts.',
+                'B. Seven Major Paradigms (since Wundt\'s 1879 Leipzig lab): (1) Structuralism, (2) Functionalism, (3) Psychoanalysis/Psychodynamics, (4) Behaviorism, (5) Humanistic, (6) Cognitive, and (7) Biopsychology & Sociocultural.',
+                'C. Branches: Clinical & Counseling, Health, Developmental, Biopsychology/Neuropsychology, Cognitive, Social, and Industrial & Organizational (I-O).',
+                'D. Research & Ethics: Observation, case study, survey, correlational, and experimental research with informed consent, confidentiality, harm protection, voluntary withdrawal, and debriefing.',
+                'E. Educational Levels & Authority (KKNI Perpres 8/2012 & UU 23/2022): D3 (Level 5), S1 (Level 6), S2 (Levels 7-8), and S3 (Level 9).',
+                'F. Clinical Application: Pair physical vital signs at admission with observation of facial expression, tone, anxiety, and family support.',
+                '',
+                'CHAPTER II: BIOPSYCHOLOGY, NEUROPSYCHOLOGY, AND THE BEHAVIORAL ENDOCRINE SYSTEM',
+                'Covers neurons and glia, action potentials and synaptic transmission, brain lobes and limbic/brainstem/cerebellar structures, key neurotransmitters (dopamine, serotonin, norepinephrine, GABA, glutamate, acetylcholine, endorphins), SAM and HPA stress pathways, and clinical care.',
+                '',
+                'CHAPTER III: SENSATION, PERCEPTION, ATTENTION, AND HUMAN CONSCIOUSNESS',
+                'Covers sensation, thresholds/adaptation, Gestalt perception, selective/inattentional attention, circadian rhythms, NREM/REM sleep stages, and ward/ICU sleep & safety care.',
+                '',
+                'CHAPTER IV: LEARNING PROCESSES AND BEHAVIOR FORMATION',
+                'Covers Pavlovian classical conditioning, Skinnerian operant reinforcement and punishment, Bandura observational learning, and clinical applications.',
+                '',
+                'CHAPTER V: MEMORY, THINKING, LANGUAGE, AND INTELLIGENCE',
+                'Covers sensory/working/long-term memory, forgetting, System 1/2 biases, language and aphasia, intelligence and EQ, and clinical communication.',
+                '',
+                'CHAPTER VI: MOTIVATION, EMOTION, AND STRESS MANAGEMENT',
+                'Covers motivation theories and Maslow\'s hierarchy, emotion theories, Lazarus stress appraisal, Selye\'s GAS, coping, resilience, and nursing care.',
+                '',
+                'CHAPTER VII: LIFESPAN DEVELOPMENTAL PSYCHOLOGY',
+                'Covers nature-nurture, Piaget and Vygotsky, Erikson\'s 8 stages, attachment, Kohlberg\'s moral stages, and geriatric nursing care.',
+                '',
+                'CHAPTER VIII: HUMAN PERSONALITY AND DEFENSE MECHANISMS',
+                'Covers Freud\'s structural model and defense mechanisms, Big Five traits, humanistic and social-cognitive views, and clinical care.',
+                '',
+                'CHAPTER IX: SOCIAL PSYCHOLOGY AND GROUP DYNAMICS',
+                'Covers attributions, cognitive dissonance, persuasion, bias, conformity, obedience, bystander effect, group dynamics, leadership, and SBAR/CUS safety.',
+                '',
+                'CHAPTER X: PSYCHOPATHOLOGY AND ABNORMAL PSYCHOLOGY',
+                'Covers 4D criteria, biopsychosocial and diathesis-stress models, DSM-5-TR/ICD-11/PPDGJ-III, neurodevelopmental/psychotic/mood/anxiety/OCD/trauma/personality/somatic conditions, and suicide safety.',
+                '',
+                'CHAPTER XI: PSYCHOLOGICAL ASSESSMENT, PSYCHOTHERAPY, AND CLINICAL COLLABORATION',
+                'Covers MSE, psychometric tests, evidence-based psychotherapies, multidisciplinary collaboration, and a 54-year-old CHF case study.',
+                '',
+                'CHAPTER XII: CONCLUSION, GLOSSARY & REFERENCES',
+                'Integrates mind-body nursing care with key glossary terms and foundational references.'
+            ].join(NL);
+
+            const biomedikDocumentContent = [
+                'Human Biomedicine Study Notes (15 Systems)',
+                'Francesco Emanuel Ezekiel Benaiah Salim | NIM 202621009',
+                'Nursing Student (Diploma 3): STIKES Elisabeth Semarang (Nov 2026)',
+                '',
+                '01. Cells and biochemistry: Homeostasis, planes/directions, cell organelles, tissues, glycolysis/Krebs/ETC, fluids and electrolytes.',
+                '02. Integumentary: Epidermis layers, dermis, hypodermis, glands, hair, nails, thermoregulation, vitamin D.',
+                '03. Skeletal: 206 bones, axial vs appendicular, bone cells, calcium regulation.',
+                '04. Muscular: Skeletal, smooth, cardiac muscle, sarcomeres, excitation-contraction coupling, fatigue and DOMS.',
+                '05. Joints: Fibrous, cartilaginous, and synovial joints.',
+                '06. Nervous: Neurons, glia, brain and spinal cord, cranial and spinal nerves, autonomic nervous system.',
+                '07. Special senses: Vision, hearing/vestibular balance, smell, taste, somatosensation.',
+                '08. Endocrine: Feedback loops, pituitary, thyroid/parathyroid, adrenals, pancreas, pineal, thymus, gonads.',
+                '09. Cardiovascular: Heart chambers/valves, conduction system, CO = HR x SV, vessels and circulation.',
+                '10. Hematologic: Plasma, formed elements, hemostasis/clotting, ABO and Rh blood groups.',
+                '11. Lymphatic and immune: Lymphoid organs, innate vs adaptive immunity.',
+                '12. Respiratory: Airways, alveoli, ventilation/surfactant, gas exchange and transport, respiratory control.',
+                '13. Digestive: GI tract and accessory organs, digestion and absorption.',
+                '14. Urinary: Kidneys/nephrons, filtration/reabsorption/secretion, RAAS, EPO, calcitriol.',
+                '15. Reproductive: Male and female anatomy, gametogenesis, hormonal cycles, mammary glands.'
+            ].join(NL);
+
+            const adsDocumentContent = [
+                'Ads and daily video editing notes',
+                'Francesco Salim',
+                '',
+                '- Keep a clean reusable base project and organized folders for daily company video edits.',
+                '- Do the rough cut first and hook viewers in the first 2 to 3 seconds with one clear message.',
+                '- Cut on movement/pauses, use relevant B-roll, keep text inside safe zones with captions, and check audio and aspect ratio before posting.'
+            ].join(NL);
+
+            const apparelDocumentContent = [
+                'Apparel, hats and logos studio notes',
+                'Eclipse_Studio.ID (started June 21, 2025 - 13 clients)',
+                '',
+                '- Test logo legibility at small sizes and check light/dark contrast.',
+                '- Mind seams, folds, cap curvature, and fabric texture.',
+                '- Confirm brief details upfront, batch revisions, and export ~300 DPI transparent PNGs with clear filenames.'
+            ].join(NL);
+
+            window.downloadMusicFile = function (ext) {
+                if (ext === 'pdf') {
+                    triggerBlobDownload(buildPdfBlob('Music and Drum Notes: @franssalim122', musicDocumentContent), 'Music_Drum_Notes_franssalim122.pdf');
+                    return;
+                }
+                triggerBlobDownload(new Blob([musicDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Music_Drum_Notes_franssalim122.' + ext);
+            };
+
+            window.downloadPsychologyFile = function (ext) {
+                if (ext === 'pdf') {
+                    triggerBlobDownload(buildPdfBlob('Complete Summary of Psychology', psychologyDocumentContent), 'Complete_Summary_of_Psychology.pdf');
+                    return;
+                }
+                triggerBlobDownload(new Blob([psychologyDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Complete_Summary_of_Psychology.' + ext);
+            };
+
+            window.downloadAdsFile = function (ext) {
+                if (ext === 'pdf') {
+                    triggerBlobDownload(buildPdfBlob('Ads and Daily Video Editing Notes', adsDocumentContent), 'Ads_Daily_Video_Editing_Notes.pdf');
+                    return;
+                }
+                triggerBlobDownload(new Blob([adsDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Ads_Daily_Video_Editing_Notes.' + ext);
+            };
+
+            window.downloadApparelFile = function (ext) {
+                if (ext === 'pdf') {
+                    triggerBlobDownload(buildPdfBlob('Apparel, Hats and Logos Studio Notes: Eclipse_Studio.ID', apparelDocumentContent), 'Apparel_Hats_Logos_Notes_Eclipse_Studio.pdf');
+                    return;
+                }
+                triggerBlobDownload(new Blob([apparelDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Apparel_Hats_Logos_Notes_Eclipse_Studio.' + ext);
+            };
+
+            window.downloadBiomedikFile = function (ext) {
+                if (ext === 'pdf') {
+                    triggerBlobDownload(buildPdfBlob('Human Biomedicine Study Notes (15 Systems)', biomedikDocumentContent), 'Human_Biomedicine_Study_Notes.pdf');
+                    return;
+                }
+                triggerBlobDownload(new Blob([biomedikDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Human_Biomedicine_Study_Notes.' + ext);
+            };
+        })();
+    </script>
+</body>
+</html>
