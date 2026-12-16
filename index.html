@@ -92,6 +92,7 @@
                 <button id="navMusic" type="button" onclick="switchView('music')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Music &amp; Audio</button>
                 <button id="navBiomedik" type="button" onclick="switchView('biomedik')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Biomedicine</button>
                 <button id="navPsychology" type="button" onclick="switchView('psychology')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Psychology</button>
+                <button id="navEnglish" type="button" onclick="switchView('english')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">English Compendium</button>
                 <button id="navAds" type="button" onclick="switchView('ads')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Ads &amp; Video</button>
                 <button id="navApparel" type="button" onclick="switchView('apparel')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Eclipse_Studio.ID</button>
                 <a href="#contact" onclick="switchView('portfolio'); setTimeout(() => { const c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 60); return false;" class="ml-1 px-3.5 py-1.5 rounded-md bg-zinc-100 text-zinc-950 font-semibold hover:bg-sky-400 transition-colors">Discord</a>
@@ -109,6 +110,7 @@
             <button type="button" onclick="switchView('music')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Music &amp; Audio (@franssalim122)</button>
             <button type="button" onclick="switchView('biomedik')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Human Biomedicine Notes (15 Systems)</button>
             <button type="button" onclick="switchView('psychology')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Complete Summary of Psychology</button>
+            <button type="button" onclick="switchView('english')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Comprehensive English Compendium (CEFR A1&ndash;C2)</button>
             <button type="button" onclick="switchView('ads')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Ads &amp; Daily Video Editing</button>
             <button type="button" onclick="switchView('apparel')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Eclipse_Studio.ID (Apparel &amp; Logos)</button>
             <a href="#contact" onclick="switchView('portfolio')" class="block py-2 text-sky-400 font-medium">Discord Server</a>
@@ -142,6 +144,9 @@
                     </button>
                     <button type="button" onclick="switchView('psychology')" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-colors cursor-pointer">
                         Psychology Summary
+                    </button>
+                    <button type="button" onclick="switchView('english')" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-colors cursor-pointer">
+                        English Compendium (A1&ndash;C2)
                     </button>
                 </div>
             </div>
@@ -389,6 +394,20 @@
                         <button type="button" data-project="psychology" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">Details</button>
                     </div>
                 </article>
+
+                <article data-category="academic" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="font-mono text-xs text-sky-400 mb-2">STIKES ELISABETH &bull; CEFR A1&ndash;C2</div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Comprehensive English Compendium</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                            24-page nursing English guide covering A1&ndash;A2 ward basics and vital signs, B1&ndash;B2 SBAR and procedures, and C1&ndash;C2 academic discourse and case/literature analysis.
+                        </p>
+                    </div>
+                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
+                        <button type="button" onclick="switchView('english')" class="text-sky-400 hover:underline cursor-pointer">Open &amp; download &rarr;</button>
+                        <button type="button" data-project="english" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">Details</button>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -617,7 +636,68 @@
         </article>
     </section>
 
-    <!-- VIEW 5: ADS & VIDEO -->
+    <!-- VIEW 5: COMPREHENSIVE ENGLISH COMPENDIUM -->
+    <section id="viewEnglish" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+                &larr; Back to Portfolio
+            </button>
+            <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="downloadEnglishFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                    Download PDF &darr;
+                </button>
+                <button type="button" onclick="downloadEnglishFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download TXT &darr;
+                </button>
+                <button type="button" onclick="downloadEnglishFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                    Download MD &darr;
+                </button>
+            </div>
+        </div>
+
+        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-8">
+            <div class="border-b border-zinc-800 pb-6">
+                <div class="font-mono text-xs text-sky-400 mb-2">CEFR A1&ndash;C2 &bull; STIKES ELISABETH SEMARANG &bull; NIM 202621009 &bull; DEC 2026</div>
+                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    Comprehensive English Compendium: Grammar, Academic Discourse, and Clinical Communication
+                </h1>
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                    Compiled by <span class="text-zinc-200 font-medium">Francesco Emanuel Ezekiel Benaiah Salim</span> (NIM <span class="font-mono text-xs text-zinc-300">202621009</span>), Diploma III in Nursing (D3 Keperawatan), Sekolah Tinggi Ilmu Kesehatan Elisabeth Semarang (24 pages, December 2026).
+                </p>
+            </div>
+
+            <div class="space-y-6 text-sm text-zinc-300 leading-relaxed">
+                <section>
+                    <h2 class="text-lg font-semibold text-white mb-2">Chapter 1: Basic Level (CEFR A1 &amp; A2) &mdash; Sentence Foundations &amp; Initial Clinical Information</h2>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
+                        <li>Core tenses and time/place prepositions: Simple Present for baseline facts and protocols, Present Continuous for real-time monitoring, Simple Past for completed events, Future (will vs. be going to), and at/on/in across ward locations and shifts.</li>
+                        <li>Pronouns, possessives, and imperatives: clear clinical reference and respectful direct instructions for breathing, positioning, and safety.</li>
+                        <li>Common pitfalls &amp; ward dialogue: third-person singular -s/-es, regular vs. irregular verbs, has a fever vs. had a fever, zero article with conditions, standard wound adjective order, vital signs (mmHg, bpm, breaths/min, &deg;C, SpO2), and a Ward 3B admission dialogue.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-lg font-semibold text-white mb-2">Chapter 2: Intermediate Level (CEFR B1 &amp; B2) &mdash; Sequence of Events, Procedures &amp; Structured Communication</h2>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
+                        <li>Tense contrasts, duration/start markers, and conditionals: Present Perfect vs. Simple Past, for vs. since, Past Continuous vs. Simple Past, passive voice documentation, modals (must, have to, should, may/might), and Zero/First/Second conditionals.</li>
+                        <li>Language precision: subject-verb agreement in passive notes, clinical urgency (must) vs. institutional protocol (have to), and avoiding Indonesian-to-English literal translation traps.</li>
+                        <li>Applied clinical workflows: Ward 3B SBAR phone handover script, 7-step clean wound dressing procedure, and structured subcutaneous insulin patient education.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2 class="text-lg font-semibold text-white mb-2">Chapter 3: Advanced Level (CEFR C1 &amp; C2) &mdash; Academic Discourse, Nuance &amp; Critical Analysis</h2>
+                    <ul class="list-disc pl-5 space-y-1.5 text-zinc-400">
+                        <li>Academic style &amp; grammar: epistemic hedging, contrast/causation/amplification discourse markers, participle clauses, nominalization, and register calibration across shift chat, bedside care, and EHR/interdisciplinary notes.</li>
+                        <li>Editing guardrails &amp; manuscript checklist: avoiding comma splices with conjunctive adverbs, calibrating scientific verbs (indicate/suggest vs. prove), preventing dangling participles, and verifying typography, terminology, and time precision.</li>
+                        <li>Case &amp; literature synthesis: ADHF with cardiorenal syndrome type 2 and TEER eligibility, plus nurse-led oncology palliative care (ENABLE) and trial limitations.</li>
+                    </ul>
+                </section>
+            </div>
+        </article>
+    </section>
+
+    <!-- VIEW 6: ADS & VIDEO -->
     <section id="viewAds" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
             <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
@@ -655,7 +735,7 @@
         </article>
     </section>
 
-    <!-- VIEW 6: ECLIPSE_STUDIO.ID -->
+    <!-- VIEW 7: ECLIPSE_STUDIO.ID -->
     <section id="viewApparel" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
             <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
@@ -723,6 +803,7 @@
                 <button type="button" onclick="switchView('music')" class="hover:text-zinc-300 transition-colors cursor-pointer">Music</button>
                 <button type="button" onclick="switchView('biomedik')" class="hover:text-zinc-300 transition-colors cursor-pointer">Biomedicine</button>
                 <button type="button" onclick="switchView('psychology')" class="hover:text-zinc-300 transition-colors cursor-pointer">Psychology</button>
+                <button type="button" onclick="switchView('english')" class="hover:text-zinc-300 transition-colors cursor-pointer">English Compendium</button>
                 <button type="button" onclick="switchView('ads')" class="hover:text-zinc-300 transition-colors cursor-pointer">Ads &amp; Video</button>
                 <button type="button" onclick="switchView('apparel')" class="hover:text-zinc-300 transition-colors cursor-pointer">Apparel</button>
             </div>
@@ -746,7 +827,8 @@
                     biomedik: document.getElementById('navBiomedik'),
                     ads: document.getElementById('navAds'),
                     apparel: document.getElementById('navApparel'),
-                    psychology: document.getElementById('navPsychology')
+                    psychology: document.getElementById('navPsychology'),
+                    english: document.getElementById('navEnglish')
                 };
 
                 Object.keys(tabMap).forEach(key => {
@@ -770,7 +852,7 @@
 
             window.addEventListener('DOMContentLoaded', () => {
                 const hash = (window.location.hash || '').replace('#', '');
-                if (['music', 'biomedik', 'ads', 'apparel', 'psychology', 'portfolio'].includes(hash)) {
+                if (['music', 'biomedik', 'ads', 'apparel', 'psychology', 'english', 'portfolio'].includes(hash)) {
                     window.switchView(hash);
                 }
             });
@@ -815,6 +897,11 @@
                     tag: 'PSYCHOLOGY STUDY NOTES // STIKES ELISABETH',
                     title: 'Complete Summary of Psychology',
                     body: 'Comprehensive 12-chapter psychology summary integrated with holistic nursing care, including glossary and references. Open the Psychology Notes tab to read or download the notes.'
+                },
+                english: {
+                    tag: 'ENGLISH COMPENDIUM // STIKES ELISABETH // CEFR A1-C2',
+                    title: 'Comprehensive English Compendium',
+                    body: '24-page practical CEFR A1 to C2 handbook for D3 Nursing students compiled in December 2026 by Francesco Emanuel Ezekiel Benaiah Salim (NIM 202621009), covering foundational grammar and vital signs, SBAR handovers and clinical procedures, and C1-C2 academic discourse, case study analysis, and literature synthesis.'
                 }
             };
 
@@ -1055,6 +1142,27 @@
                 '12. Conclusion, glossary, and foundational references linking mind-body health and nursing.'
             ].join(NL);
 
+            const englishDocumentContent = [
+                'Comprehensive English Compendium: Grammar, Academic Discourse, and Clinical Communication',
+                'Francesco Emanuel Ezekiel Benaiah Salim | NIM 202621009',
+                'Diploma III in Nursing (D3 Keperawatan) | Sekolah Tinggi Ilmu Kesehatan Elisabeth Semarang | December 2026',
+                '',
+                'CHAPTER 1: BASIC LEVEL (CEFR A1 AND A2) - SENTENCE FOUNDATIONS AND INITIAL CLINICAL INFORMATION',
+                '- Core tenses & prepositions: Simple Present, Present Continuous, Simple Past, Future (will vs. be going to), and at/on/in.',
+                '- Pronouns, possessives & imperatives: clinical reference clarity and respectful direct patient instructions.',
+                '- Common pitfalls & ward dialogue: third-person -s/-es, regular vs. irregular verbs, has a fever vs. had a fever, zero article with conditions, wound adjective order, vital signs (mmHg, bpm, breaths/min, deg C, SpO2), and Ward 3B admission dialogue.',
+                '',
+                'CHAPTER 2: INTERMEDIATE LEVEL (CEFR B1 AND B2) - SEQUENCE OF EVENTS, PROCEDURES, AND STRUCTURED CLINICAL COMMUNICATION',
+                '- Grammar & conditionals: Present Perfect vs. Simple Past, for vs. since, Past Continuous vs. Simple Past, passive voice documentation, modals (must, have to, should, may/might), and Zero/First/Second conditionals.',
+                '- Clinical precision & literal translation traps: passive subject-verb agreement, urgency (must) vs. protocol (have to), and avoiding Indonesian literalisms.',
+                '- Applications: SBAR Ward 3B phone report, 7-step clean wound dressing procedure, and subcutaneous insulin patient education.',
+                '',
+                'CHAPTER 3: ADVANCED LEVEL (CEFR C1 AND C2) - ACADEMIC DISCOURSE, NUANCE, AND CRITICAL ANALYSIS',
+                '- Academic style & discourse: epistemic hedging, contrast/causation/amplification markers, participle clauses, nominalization, and register calibration (shift chat, bedside, EHR/interdisciplinary).',
+                '- Editing & checklist: comma splices with conjunctive adverbs, indicate/suggest vs. prove, dangling participles, and manuscript quality checklist.',
+                '- Case & literature synthesis: ADHF with cardiorenal syndrome type 2 and TEER eligibility; nurse-led oncology palliative care (ENABLE) and methodological limitations.'
+            ].join(NL);
+
             const biomedikDocumentContent = [
                 'Human Biomedicine Study Notes (15 Systems)',
                 'Francesco Emanuel Ezekiel Benaiah Salim | NIM 202621009',
@@ -1109,6 +1217,14 @@
                     return;
                 }
                 triggerBlobDownload(new Blob([psychologyDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Complete_Summary_of_Psychology.' + ext);
+            };
+
+            window.downloadEnglishFile = function (ext) {
+                if (ext === 'pdf') {
+                    triggerBlobDownload(buildPdfBlob('Comprehensive English Compendium (CEFR A1-C2)', englishDocumentContent), 'Comprehensive_English_Compendium_CEFR_A1-C2.pdf');
+                    return;
+                }
+                triggerBlobDownload(new Blob([englishDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Comprehensive_English_Compendium_CEFR_A1-C2.' + ext);
             };
 
             window.downloadAdsFile = function (ext) {
