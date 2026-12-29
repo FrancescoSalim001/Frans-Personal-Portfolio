@@ -75,6 +75,138 @@
         .hiddenBox {
             display: none;
         }
+        /* Full embedded document styles */
+        .doc-body {
+            font-size: 0.9rem;
+            line-height: 1.72;
+            color: #d4d4d8;
+        }
+        .doc-body h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 2.25rem;
+            margin-bottom: 0.85rem;
+            padding-bottom: 0.45rem;
+            border-bottom: 1px solid #27272a;
+            letter-spacing: -0.01em;
+        }
+        .doc-body h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #38bdf8;
+            margin-top: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .doc-body p {
+            margin-bottom: 0.8rem;
+        }
+        .doc-body ul, .doc-body ol {
+            margin: 0.5rem 0 0.9rem 1.35rem;
+            padding: 0;
+        }
+        .doc-body ul { list-style-type: disc; }
+        .doc-body ol { list-style-type: decimal; }
+        .doc-body li { margin-bottom: 0.35rem; }
+        .doc-table-wrap {
+            overflow-x: auto;
+            margin: 1rem 0 1.25rem;
+            border: 1px solid #27272a;
+            border-radius: 0.75rem;
+            background: #0c0c0f;
+        }
+        .doc-body table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.83rem;
+            text-align: left;
+        }
+        .doc-body th {
+            background: #18181d;
+            color: #f4f4f5;
+            font-weight: 600;
+            padding: 0.65rem 0.85rem;
+            border-bottom: 1px solid #27272a;
+        }
+        .doc-body td {
+            padding: 0.6rem 0.85rem;
+            border-bottom: 1px solid #1f1f24;
+            vertical-align: top;
+            color: #d4d4d8;
+        }
+        .doc-body tr:last-child td { border-bottom: none; }
+        .doc-fig {
+            margin: 1rem 0 1.2rem;
+            padding: 0.9rem 1.1rem;
+            border: 1px solid #27272a;
+            border-radius: 0.75rem;
+            background: #0c0c0f;
+            font-size: 0.83rem;
+            line-height: 1.65;
+            color: #e4e4e7;
+        }
+        .doc-fig-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #38bdf8;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.45rem;
+        }
+        .doc-callout {
+            margin: 1.25rem 0 1.5rem;
+            padding: 0.95rem 1.15rem;
+            border-left: 3px solid #38bdf8;
+            border-radius: 0 0.75rem 0.75rem 0;
+            background: rgba(56, 189, 248, 0.07);
+            font-size: 0.85rem;
+            line-height: 1.65;
+            color: #e4e4e7;
+        }
+        .doc-callout-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.73rem;
+            font-weight: 600;
+            color: #38bdf8;
+            margin-bottom: 0.35rem;
+        }
+        .doc-toc {
+            padding: 1rem 1.2rem;
+            border: 1px solid #27272a;
+            border-radius: 0.75rem;
+            background: #0c0c0f;
+            font-size: 0.84rem;
+            line-height: 1.6;
+        }
+        .doc-toc p { margin-bottom: 0.3rem; }
+        .doc-ref p {
+            padding-left: 1.75rem;
+            text-indent: -1.75rem;
+            margin-bottom: 0.55rem;
+            font-size: 0.85rem;
+        }
+        .doc-meta {
+            display: grid;
+            grid-template-columns: max-content 1fr;
+            gap: 0.3rem 1.25rem;
+            padding: 0.95rem 1.15rem;
+            border: 1px solid #27272a;
+            border-radius: 0.75rem;
+            background: #0c0c0f;
+            font-size: 0.85rem;
+            margin: 0.9rem 0 1.25rem;
+        }
+        .doc-meta dt {
+            color: #38bdf8;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+        }
+        .doc-meta dd { color: #f4f4f5; }
+        .doc-signoff {
+            margin-top: 0.75rem;
+            color: #f4f4f5;
+            font-weight: 500;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-sky-400/20 selection:text-sky-300">
@@ -176,7 +308,7 @@
             </div>
         </section>
 
-        <!-- Replaced 01 // About & Profile onward with a cleaner split layout -->
+        <!-- About -->
         <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
                 <div class="lg:col-span-5 space-y-4">
@@ -539,7 +671,7 @@
         </article>
     </section>
 
-    <!-- VIEW 3: BIOMEDICINE -->
+    <!-- VIEW 3: BIOMEDICINE (FULL UNABRIDGED PDF CONTENT) -->
     <section id="viewBiomedik" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
             <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
@@ -558,38 +690,412 @@
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
-            <div class="border-b border-zinc-800 pb-6">
-                <div class="font-mono text-xs text-sky-400 mb-2">NURSING (DIPLOMA 3) &bull; STIKES ELISABETH SEMARANG &bull; NIM 202621009</div>
-                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
-                    Human Biomedicine Study Notes (15 Systems)
-                </h1>
-                <p class="text-sm text-zinc-400 leading-relaxed">
-                    Prepared by <span class="text-zinc-200 font-medium">Francesco Emanuel Ezekiel Benaiah Salim</span> (Nov 2026).
-                </p>
-            </div>
+        <article class="card-surface rounded-2xl p-6 sm:p-10">
+            <div id="biomedikFullDoc" class="doc-body">
+                <div class="border-b border-zinc-800 pb-6 mb-6">
+                    <div class="font-mono text-xs text-sky-400 mb-2">ACADEMIC SUMMARY PUBLIC PORTFOLIO EDITION</div>
+                    <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-4">
+                        Basic Biomedical Sciences Summary: Human Anatomy, Physiology, and Biochemistry
+                    </h1>
+                    <dl class="doc-meta">
+                        <dt>Author</dt>
+                        <dd>Francesco Emanuel Ezekiel Benaiah Salim</dd>
+                        <dt>Study Program</dt>
+                        <dd>Diploma in Nursing (D3 Keperawatan)</dd>
+                        <dt>Institution</dt>
+                        <dd>Sekolah Tinggi Ilmu Kesehatan Elisabeth Semarang</dd>
+                        <dt>Document Version</dt>
+                        <dd>Revised Public Portfolio Edition (November 2026): English Translation</dd>
+                    </dl>
+                </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-zinc-300">
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">01.</span> Cells &amp; biochemistry: homeostasis, planes/directions, organelles, tissues, metabolism, fluids/electrolytes.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">02.</span> Integumentary: epidermis, dermis, hypodermis, glands, hair, nails, thermoregulation, vitamin D.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">03.</span> Skeletal: 206 bones, axial vs. appendicular, bone cells, calcium regulation.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">04.</span> Muscular: skeletal, smooth, cardiac muscle, sarcomeres, excitation-contraction, fatigue/DOMS.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">05.</span> Joints: fibrous, cartilaginous, and synovial joints.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">06.</span> Nervous: neurons, glia, brain/spinal cord, cranial/spinal nerves, autonomic nervous system.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">07.</span> Special senses: vision, hearing/vestibular balance, smell, taste, somatosensation.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">08.</span> Endocrine: feedback loops, pituitary, thyroid/parathyroid, adrenals, pancreas, pineal, thymus, gonads.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">09.</span> Cardiovascular: heart chambers/valves, conduction, CO = HR &times; SV, vessels and circulation.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">10.</span> Hematologic: plasma, formed elements, hemostasis/clotting, ABO and Rh blood groups.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">11.</span> Lymphatic &amp; immune: lymphoid organs, innate vs. adaptive immunity.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">12.</span> Respiratory: airways, alveoli, ventilation/surfactant, gas exchange/transport, respiratory control.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">13.</span> Digestive: GI tract and accessory organs, digestion and absorption.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">14.</span> Urinary: kidneys/nephrons, filtration/reabsorption/secretion, RAAS, EPO, calcitriol.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80 md:col-span-2"><span class="font-mono text-sky-400">15.</span> Reproductive: male and female anatomy, gametogenesis, hormonal cycles, mammary glands.</div>
+                <h2>Preface</h2>
+                <p>This summary is compiled as an academic reference to strengthen foundational knowledge of human anatomy, physiology, and biochemistry for students in the Diploma in Nursing (D3 Keperawatan) program. In nursing practice, mastery of basic biomedical sciences goes beyond memorizing terminology; it serves as the foundation for performing systematic physical assessments, recognizing early signs of homeostatic imbalance, and carrying out safe nursing interventions.</p>
+                <p>In this revised edition, the material has been comprehensively refined to align with recognized biomedical and nursing textbooks while clarifying the connection between theoretical concepts and foundational clinical applications. Scientific terminology is standardized using academic English and consistent Latin nomenclature, accompanied by in-text citations and a reference list formatted in APA 7th edition. The author's Student Identification Number (NIM) has been intentionally omitted from this public edition to protect academic privacy.</p>
+                <p>The author expresses sincere gratitude to the Basic Biomedical Sciences lecturers at Sekolah Tinggi Ilmu Kesehatan Elisabeth Semarang for their guidance throughout the learning process. Constructive feedback remains welcome for future refinement of this document.</p>
+                <p class="doc-signoff">Semarang, November 2026<br />Francesco Emanuel Ezekiel Benaiah Salim</p>
+
+                <h2>Table of Contents</h2>
+                <div class="doc-toc">
+                    <p><strong>Preface</strong></p>
+                    <p><strong>Chapter I: Core Biomedical Concepts, Cellular Organization, and Body Biochemistry</strong><br />A. Introduction to Basic Biomedical Sciences and Homeostasis<br />B. Anatomical Terminology, Planes, and Directional Terms<br />C. Levels of Body Organization, Cell Structure, and Basic Tissues<br />D. Fundamentals of Biochemistry, Enzymes, and Fluid and Acid-Base Balance</p>
+                    <p><strong>Chapter II: Integumentary System (Skin, Hair, Nails, and Cutaneous Glands)</strong><br />A. Structure of the Skin Layers (Cutis and Subcutis) &bull; B. Structural Variations Across Body Regions<br />C. Anatomy and Classification of Hair &bull; D. Nails (Unguis) and Cutaneous Glands &bull; E. Physiological Functions</p>
+                    <p><strong>Chapter III: Skeletal System (Human Skeleton)</strong><br />A. Functions and Bone Shape Classification &bull; B. Microscopic Structure and Bone Remodeling<br />C. Axial Skeleton (80 Bones) &bull; D. Appendicular Skeleton (126 Bones)</p>
+                    <p><strong>Chapter IV: Muscular System and Articulations (Muscles and Joints)</strong><br />A. Classification of Joints (Articulatio) &bull; B. Characteristics of the Three Types of Muscle Tissue<br />C. Macroscopic and Microscopic Anatomy of Skeletal Muscle &bull; D. Physiology of Muscle Contraction and Fatigue</p>
+                    <p><strong>Chapter V: Nervous System and Special Senses (Neuroanatomy and Sensory Function)</strong><br />A. Organization and Neural Histology &bull; B. Central Nervous System (CNS)<br />C. Peripheral and Autonomic Nervous Systems &bull; D. Special and Somatic Senses</p>
+                    <p><strong>Chapter VI: Endocrine System (Hormones and Homeostasis)</strong><br />A. Basic Principles of Endocrinology &bull; B. Major Endocrine Glands and Their Functions</p>
+                    <p><strong>Chapter VII: Cardiovascular System and Hematology</strong><br />A. Heart Anatomy and Blood Flow &bull; B. Cardiac Physiology, Conduction System, and Cardiac Output<br />C. Blood Vessels and Circulatory Pathways &bull; D. Hematology (Blood Components, Hemostasis, and Blood Typing)</p>
+                    <p><strong>Chapter VIII: Lymphatic System and Immunity (Body Defenses)</strong><br />A. Anatomy and Functions of the Lymphatic System &bull; B. Physiology of the Immune System</p>
+                    <p><strong>Chapter IX: Respiratory System (Respiration)</strong><br />A. Anatomy of the Respiratory Tract &bull; B. Pulmonary Ventilation and Respiratory Volumes &bull; C. Gas Exchange and Regulation</p>
+                    <p><strong>Chapter X: Digestive System and Metabolism</strong><br />A. Primary Gastrointestinal Tract &bull; B. Accessory Digestive Organs &bull; C. Digestion and Absorption &bull; D. Metabolism Summary</p>
+                    <p><strong>Chapter XI: Urinary System</strong><br />A. Anatomy of the Urinary Organs &bull; B. Nephron Structure and Urine Formation &bull; C. Micturition Reflex and Homeostasis</p>
+                    <p><strong>Chapter XII: Male and Female Reproductive Systems</strong><br />A. Anatomy and Physiology of the Male Reproductive System &bull; B. Anatomy and Physiology of the Female Reproductive System</p>
+                    <p><strong>Chapter XIII: Conclusion</strong><br />A. Summary of Intersystem Integration in the Human Body &bull; B. Recommendations for Further Study</p>
+                    <p><strong>References</strong></p>
+                </div>
+
+                <h2>Chapter I: Core Biomedical Concepts, Cellular Organization, and Body Biochemistry</h2>
+                <h3>A. Introduction to Basic Biomedical Sciences and Homeostasis</h3>
+                <p>Basic Biomedical Sciences integrate anatomy (body structure), physiology (normal function of organs and systems), and biochemistry (chemical reactions at the cellular and molecular levels) to explain how the human body operates in health and disease (Tortora &amp; Derrickson, 2017). For nurses, this integrated understanding explains the mechanisms behind changes in vital signs, laboratory results, and patient responses to therapy.</p>
+                <p>Homeostasis is the body's ability to maintain a relatively stable internal environment despite continuous external fluctuations (Hall &amp; Hall, 2021). Key regulated variables include core body temperature, blood pressure, blood pH, fluid volume, and blood glucose levels. Most homeostatic regulation operates through negative feedback (the body reverses the initial change to restore the normal range), whereas positive feedback amplifies a response until a specific process concludes, such as uterine contractions during childbirth.</p>
+
+                <h3>B. Anatomical Terminology, Planes, and Directional Terms</h3>
+                <p>To prevent misinterpretation in clinical documentation, organ locations are described relative to the standard anatomical position: standing upright, facing forward, arms at the sides with palms facing forward (supination), and feet parallel facing forward (Marieb &amp; Hoehn, 2019).</p>
+                <p><strong>Sagittal Plane (Midsagittal / Parasagittal):</strong> Divides the body vertically into right (dexter) and left (sinister) sides. The midsagittal plane passes exactly along the midline.</p>
+                <p><strong>Frontal (Coronal) Plane:</strong> Divides the body vertically into front (anterior/ventral) and back (posterior/dorsal) portions.</p>
+                <p><strong>Transverse (Horizontal) Plane:</strong> Divides the body horizontally into upper (superior/cranial) and lower (inferior/caudal) portions.</p>
+                <div class="doc-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Paired Terms</th><th>Anatomical Meaning</th><th>Clinical Example</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Superior / Inferior</td><td>Closer to the head / closer to the feet</td><td>The lungs lie superior to the diaphragm.</td></tr>
+                            <tr><td>Anterior / Posterior</td><td>Closer to the front / back of the body</td><td>The sternum lies anterior to the heart.</td></tr>
+                            <tr><td>Medial / Lateral</td><td>Closer to / farther from the midline</td><td>The ulna is medial to the radius in anatomical position.</td></tr>
+                            <tr><td>Proximal / Distal</td><td>Closer to / farther from the limb attachment point</td><td>The elbow is proximal to the wrist.</td></tr>
+                            <tr><td>Superficial / Profunda (Deep)</td><td>Closer to the body surface / deeper within the body</td><td>The epidermis is superficial to the dermis.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>C. Levels of Body Organization, Cell Structure, and Basic Tissues</h3>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 1.1 LEVELS OF STRUCTURAL ORGANIZATION IN THE HUMAN BODY</div>
+                    <div>Atoms / Molecules &rarr; Cells &rarr; Tissues &rarr; Organs &rarr; Organ Systems &rarr; Organism</div>
+                </div>
+                <p>The cell is the smallest structural and functional unit of life. Its major organelles include the plasma membrane (selectively permeable phospholipid bilayer), cytoplasm/cytosol, nucleus (housing DNA), mitochondria (primary ATP production), ribosomes (protein synthesis), rough endoplasmic reticulum (secreted and membrane proteins), smooth endoplasmic reticulum (lipid synthesis and detoxification), Golgi apparatus (protein modification and packaging), and lysosomes (intracellular hydrolytic enzymes) (Tortora &amp; Derrickson, 2017).</p>
+                <p>The four primary tissue types are: (1) epithelial tissue (linings and glands; protection, absorption, secretion, filtration); (2) connective tissue (support and binding via an extracellular matrix); (3) muscle tissue (contraction and movement); and (4) nervous tissue (electrochemical signal transmission).</p>
+
+                <h3>D. Fundamentals of Biochemistry, Enzymes, and Fluid and Acid-Base Balance</h3>
+                <p>Four classes of biological macromolecules drive cellular structure and metabolism (Rodwell et al., 2018): carbohydrates (monosaccharides, disaccharides, polysaccharides; rapid energy source), proteins (amino acid polymers; enzymes, structure, antibodies, transport), lipids (triglycerides, phospholipids, steroids; energy reserves and membrane components), and nucleic acids (DNA and RNA; genetic information). Enzymes act as protein biocatalysts that lower activation energy without being consumed; their activity is described by the lock-and-key and induced-fit models and is influenced by temperature, pH, and substrate concentration.</p>
+                <p>Aerobic cellular respiration converts 1 molecule of glucose into approximately 30 to 32 ATP across four sequential stages: glycolysis in the cytosol (producing pyruvate, 2 net ATP, and 2 NADH; under anaerobic conditions pyruvate converts to lactic acid), oxidative decarboxylation (pyruvate to acetyl-CoA), the Krebs cycle in the mitochondrial matrix (producing ATP, NADH, FADH<sub>2</sub> and CO<sub>2</sub>), and the electron transport chain with oxidative phosphorylation along the inner mitochondrial membrane (Rodwell et al., 2018).</p>
+                <p>Body fluid is divided into intracellular fluid (ICF, roughly two-thirds or approximately 67% of total body water) and extracellular fluid (ECF, roughly one-third or approximately 33% of total body water, comprising interstitial fluid and plasma) (Hall &amp; Hall, 2021). Key electrolytes include sodium (Na<sup>+</sup>, primary ECF cation governing osmolarity), potassium (K<sup>+</sup>, primary ICF cation governing neuromuscular resting potential), calcium (Ca<sup>2+</sup>, muscle contraction and coagulation), and chloride (Cl<sup>&minus;</sup>, primary ECF anion). Normal arterial blood pH is tightly maintained at 7.35 to 7.45 by three lines of defense: chemical buffers (bicarbonate, phosphate, protein; acting in seconds), the respiratory system (regulating CO<sub>2</sub> elimination; acting in minutes), and the kidneys (regulating H<sup>+</sup> excretion and HCO<sub>3</sub><sup>&minus;</sup> reabsorption/generation; acting over hours to days).</p>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): FLUID ASSESSMENT &amp; HOMEOSTASIS</div>
+                    <div>Understanding ICF/ECF distribution and normal pH ranges helps nurses assess risks for dehydration, edema, and electrolyte imbalances. Potassium (K<sup>+</sup>) disturbances require close monitoring because they directly alter cardiac and skeletal muscle excitability, while changes in respiratory rate often serve as early compensation for acid-base disorders (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter II: Integumentary System (Skin, Hair, Nails, and Cutaneous Glands)</h2>
+                <h3>A. Structure of the Skin Layers (Cutis and Subcutis)</h3>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 2.1 ARRANGEMENT OF SKIN LAYERS AND SUBCUTANEOUS TISSUE</div>
+                    <div><strong>EPIDERMIS</strong> (Keratinized Stratified Squamous Epithelium, Avascular)<br />Stratum Corneum &rarr; Stratum Lucidum (thick skin) &rarr; Stratum Granulosum &rarr; Stratum Spinosum &rarr; Stratum Basale</div>
+                    <div class="my-1 text-sky-400">&darr;</div>
+                    <div><strong>DERMIS / CORIUM</strong> (Dense Connective Tissue, Vascular &amp; Receptor-Rich)<br />Papillary Layer (capillaries, Meissner corpuscles) &bull; Reticular Layer (collagen, elastin, hair follicles, glands, Pacinian corpuscles)</div>
+                    <div class="my-1 text-sky-400">&darr;</div>
+                    <div><strong>HYPODERMIS / SUBCUTIS</strong> (Loose Connective &amp; Adipose Tissue)<br />Thermal insulation, mechanical shock absorption, energy storage, and major blood vessels</div>
+                </div>
+                <p>The epidermis consists of roughly 90% keratinocytes (producing waterproof keratin), melanocytes in the stratum basale (producing melanin for UV protection), Langerhans cells (immune cells that present antigens), and Merkel cells (receptors for light touch). The dermis divides into a superficial papillary layer and a deep reticular layer providing tensile strength and elasticity. The hypodermis is not technically part of the cutis, but anchors the skin to underlying fascia and bone (Tortora &amp; Derrickson, 2017).</p>
+
+                <h3>B. Structural Variations Across Body Regions</h3>
+                <p>Thick skin lines the palms (palmar) and soles (plantar). It features a distinct stratum lucidum and thick stratum corneum, abundant eccrine sweat glands, epidermal ridges (dermatoglyphics/fingerprints), and lacks both hair follicles and sebaceous glands. Thin skin covers most other body surfaces without a stratum lucidum, while containing hair follicles, arrector pili muscles, sebaceous glands, and sweat glands.</p>
+
+                <h3>C. Anatomy and Classification of Hair</h3>
+                <p>Each hair comprises a root (radix pili) embedded in the dermis and a shaft (scapus pili) emerging through the skin surface, arranged in three concentric layers (medulla, cortex, cuticle). Hair follicles associate with the dermal papilla (nutrient supply), sebaceous glands, and smooth musculus arrector pili fibers (piloerection). Human hair types include lanugo (fine fetal hair), vellus (short, fine hair in children and adults), and terminal (thick, coarse, darkly pigmented hair such as scalp, eyebrow, eyelash, axillary, and pubic hair developing under androgen influence after puberty) (Marieb &amp; Hoehn, 2019).</p>
+
+                <h3>D. Nails (Unguis) and Cutaneous Glands</h3>
+                <p>Nails are hard keratin plates protecting the distal digits. Major components include the nail plate, nail bed (the epidermis directly beneath the plate), nail matrix (the proximal zone of active cell division responsible for nail growth, functionally distinct from the nail bed), lunula (pale crescent at the base), eponychium (cuticle), and hyponychium (skin fold beneath the free edge). Cutaneous glands include: (1) eccrine sweat glands (thermoregulation; open directly onto the skin surface), (2) apocrine sweat glands (axillary and anogenital regions; open into hair follicles; lipid- and protein-rich secretions produce odor when metabolized by bacteria, while their putative pheromone role in humans remains scientifically debated), and (3) sebaceous glands (secrete sebum for lubrication and mild antimicrobial action).</p>
+
+                <h3>E. Physiological Functions of the Integumentary System</h3>
+                <p>The integumentary system performs five core functions: (1) protection against mechanical, chemical, microbial (acid mantle and Langerhans cells), UV (melanin), and dehydration threats; (2) thermoregulation via sweat evaporation and dermal vasodilation/vasoconstriction; (3) cutaneous sensation through touch, pressure, temperature, and pain receptors; (4) vitamin D synthesis (UVB converts 7-dehydrocholesterol into cholecalciferol before liver and kidney activation into calcitriol); and (5) limited excretion of wastes such as urea and salts in sweat (Tortora &amp; Derrickson, 2017).</p>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): SKIN INTEGRITY &amp; INJECTION ROUTES</div>
+                    <div>Understanding skin layers guides parenteral medication delivery: intradermal (ID) injections target the dermis (e.g., tuberculin testing), whereas subcutaneous (SC) injections target the adipose hypodermis (e.g., insulin). Inspecting skin color, moisture, turgor, and bony prominences is also essential for preventing pressure injuries and caring for clean or infected wounds (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter III: Skeletal System (Human Skeleton)</h2>
+                <h3>A. Functions of the Skeletal System and Bone Shape Classification</h3>
+                <p>The adult skeleton contains 206 bones that provide structural support, protect vital organs, act as levers for muscle movement, store minerals (principally calcium and phosphate), and house red bone marrow for hematopoiesis. By shape, bones are classified as long bones (os longum, e.g., femur, humerus), short bones (os breve, e.g., carpals, tarsals), flat bones (os planum, e.g., sternum, scapula, ribs), irregular bones (os irregulare, e.g., vertebrae, os coxae), and sesamoid bones (embedded within tendons, e.g., patella) (Tortora &amp; Derrickson, 2017).</p>
+
+                <h3>B. Microscopic Structure and Physiology of Bone Remodeling</h3>
+                <p>Bone matrix comprises an organic component (approximately 33%, mainly type I collagen and osteoid providing tensile strength) and an inorganic component (approximately 67%, mainly hydroxyapatite calcium phosphate crystals, Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub>, providing compressive hardness). Four bone cell types balance ongoing remodeling: osteoprogenitor cells (differentiate into osteoblasts), osteoblasts (synthesize osteoid and trigger mineralization), osteocytes (maintain matrix and sense mechanical load), and osteoclasts (multinucleated cells that resorb bone). Remodeling is primarily regulated by parathyroid hormone (PTH), which raises blood calcium via bone resorption, and calcitonin, which inhibits osteoclasts when blood calcium is elevated, supported by vitamins D and C, growth hormone (GH), and sex hormones (Marieb &amp; Hoehn, 2019).</p>
+
+                <h3>C. Axial Skeleton (80 Bones)</h3>
+                <div class="doc-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Axial Division</th><th>Count</th><th>Major Bone Composition</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Skull (Cranium &amp; Face)</td><td>22</td><td>Cranial (8): Frontal, Parietal (2), Temporal (2), Occipital, Sphenoid, Ethmoid. Facial (14): Maxilla (2), Zygomatic (2), Nasal (2), Lacrimal (2), Palatine (2), Inferior nasal concha (2), Vomer, Mandible.</td></tr>
+                            <tr><td>Auditory Ossicles &amp; Hyoid</td><td>7</td><td>Malleus (2), Incus (2), Stapes (2), and Os hyoideum (1).</td></tr>
+                            <tr><td>Columna Vertebralis</td><td>26</td><td>Cervical (7; incl. Atlas C1 &amp; Axis C2), Thoracic (12), Lumbar (5), Sacrum (1; fused from 5), Coccyx (1; fused from 4).</td></tr>
+                            <tr><td>Thoracic Cage</td><td>25</td><td>Sternum (1: manubrium, body, xiphoid process). Ribs (24): 7 pairs true ribs, 3 pairs false ribs, 2 pairs floating ribs.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>D. Appendicular Skeleton (126 Bones)</h3>
+                <div class="doc-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Appendicular Division</th><th>Count</th><th>Major Bone Composition</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Pectoral Girdle &amp; Upper Limbs</td><td>64</td><td>Clavicle (2), Scapula (2), Humerus (2), Radius (2, lateral), Ulna (2, medial), Carpals (16), Metacarpals (10), Hand phalanges (28).</td></tr>
+                            <tr><td>Pelvic Girdle &amp; Lower Limbs</td><td>62</td><td>Os coxae (2; fused ilium, ischium, pubis), Femur (2), Patella (2), Tibia (2, medial), Fibula (2, lateral), Tarsals (14), Metatarsals (10), Foot phalanges (28).</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): FRACTURES, IMMOBILIZATION, &amp; OLDER ADULTS</div>
+                    <div>Knowledge of the anatomy and vascularity of long bones is critical when managing suspected fractures to prevent neurovascular injury through proper immobilization. In older adults or patients on prolonged bed rest, osteoclast activity outpacing osteoblast activity raises the risk of osteoporosis and hip fractures (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter IV: Muscular System and Articulations (Muscles and Joints)</h2>
+                <h3>A. Classification of Joints (Articulatio)</h3>
+                <p>Structurally, joints are classified into fibrous joints (fibrous connective tissue), cartilaginous joints (cartilage), and synovial joints (possessing a synovial cavity). Functionally, joints are grouped by degree of movement: synarthroses (immovable), amphiarthroses (slightly movable), and diarthroses (freely movable). These two classifications correlate closely but are not identical; for example, certain fibrous syndesmoses permit slight movement. The six primary synovial joint subtypes are hinge (elbow), ball-and-socket (shoulder/hip), pivot (atlantoaxial, C1 to C2), saddle (first carpometacarpal), condyloid/ellipsoid (radiocarpal), and gliding/plane (intercarpal/intertarsal) (Tortora &amp; Derrickson, 2017).</p>
+
+                <h3>B. Characteristics of the Three Types of Muscle Tissue</h3>
+                <div class="doc-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Feature</th><th>Skeletal Muscle</th><th>Smooth Muscle</th><th>Cardiac Muscle</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Microscopic Appearance</td><td>Striated</td><td>Nonstriated</td><td>Striated</td></tr>
+                            <tr><td>Cell Shape</td><td>Long, cylindrical</td><td>Spindle-shaped (fusiform)</td><td>Branched, cylindrical</td></tr>
+                            <tr><td>Nuclei Number &amp; Position</td><td>Multinucleated, peripheral</td><td>Single, central</td><td>Single (occasionally two), central</td></tr>
+                            <tr><td>Control</td><td>Voluntary (somatic)</td><td>Involuntary (autonomic)</td><td>Involuntary (autorhythmic)</td></tr>
+                            <tr><td>Primary Location</td><td>Attached to skeletal bones</td><td>Visceral organ &amp; vessel walls</td><td>Myocardium of heart wall</td></tr>
+                            <tr><td>Distinctive Feature</td><td>Wrapped in fascia</td><td>Slow, peristaltic contractions</td><td>Intercalated discs</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>C. Macroscopic and Microscopic Anatomy of Skeletal Muscle</h3>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 4.1 STRUCTURAL HIERARCHY OF SKELETAL MUSCLE TISSUE</div>
+                    <div>Epimysium (whole muscle) &rarr; Perimysium (fascicle) &rarr; Endomysium (muscle fiber) &rarr; Myofibril / Sarcomere (actin &amp; myosin)</div>
+                </div>
+                <p>The muscle cell membrane (sarcolemma) invaginates into T-tubules to conduct action potentials to the sarcoplasmic reticulum (SR), which stores calcium ions (Ca<sup>2+</sup>). The sarcomere is the functional contractile unit bounded by two Z-discs (Z-lines), with the M-line at its center anchoring thick (myosin) filaments. The H-zone contains only thick filaments, the I-band contains only thin filaments (actin, troponin, tropomyosin), whereas the A-band spans the entire length of the thick filaments, including both the zone of overlap with thin filaments and the H-zone (Sherwood, 2016).</p>
+
+                <h3>D. Physiology of Muscle Contraction and Muscle Fatigue</h3>
+                <p>According to the sliding filament theory: (1) nerve impulses at the neuromuscular junction (NMJ) release acetylcholine (ACh); (2) action potentials travel along the sarcolemma and T-tubules, triggering Ca<sup>2+</sup> release from the SR into the cytosol; (3) Ca<sup>2+</sup> binds troponin C, shifting tropomyosin to expose actin's active sites; (4) myosin heads energized with ADP + P<sub>i</sub> from ATP hydrolysis bind actin to form cross-bridges; (5) the power stroke pulls thin actin filaments toward the M-line, shortening the H-zone and I-band; (6) binding of a new ATP molecule detaches myosin from actin for the next cycle; and (7) relaxation occurs when Ca<sup>2+</sup> is actively pumped back into the SR (Hall &amp; Hall, 2021).</p>
+                <p>Muscles cooperate as agonists (prime movers), antagonists (opposing muscles, e.g., m. biceps brachii vs. m. triceps brachii during elbow flexion), and synergists (stabilizers). Metabolic muscle fatigue arises from decreased intracellular pH (H<sup>+</sup> accumulation), inorganic phosphate buildup, glycogen depletion, and impaired Ca<sup>2+</sup> release. Meanwhile, DOMS (Delayed Onset Muscle Soreness) occurring 24 to 72 hours after intense exercise is mainly caused by structural microtrauma to myofibrils and cell membranes that triggers mild localized inflammation.</p>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): INTRAMUSCULAR INJECTIONS &amp; MOBILIZATION</div>
+                    <div>Mapping skeletal muscles identifies safe intramuscular (IM) injection sites, such as the ventrogluteal, vastus lateralis, and deltoid areas, to avoid major nerves (e.g., n. ischiadicus). Regular range-of-motion (ROM) exercises in bedbound patients prevent joint contractures and muscle atrophy (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter V: Nervous System and Special Senses (Neuroanatomy and Sensory Function)</h2>
+                <h3>A. Organization of the Nervous System and Neural Histology</h3>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 5.1 GENERAL DIVISIONS OF THE HUMAN NERVOUS SYSTEM</div>
+                    <div><strong>NERVOUS SYSTEM</strong><br />&bull; <strong>Central Nervous System (CNS):</strong> Brain (Encephalon) &amp; Spinal Cord<br />&bull; <strong>Peripheral Nervous System (PNS):</strong> 12 Pairs Cranial &amp; 31 Pairs Spinal Nerves &bull; Sensory (Afferent) &bull; Motor (Efferent): Somatic (voluntary) &amp; Autonomic (Sympathetic / Parasympathetic)</div>
+                </div>
+                <p>Neurons consist of dendrites (signal receivers), a cell body/soma, an axon (action potential conductor), a myelin sheath (formed by oligodendrocytes in the CNS and Schwann cells in the PNS), and nodes of Ranvier enabling saltatory conduction. Supporting neuroglia in the CNS include astrocytes (chemical homeostasis and blood-brain barrier), oligodendrocytes, microglia (phagocytosis), and ependymal cells (cerebrospinal fluid/CSF production); the PNS contains Schwann cells and satellite cells (Tortora &amp; Derrickson, 2017).</p>
+
+                <h3>B. Central Nervous System (CNS)</h3>
+                <p>The brain consists of four major regions: (1) cerebrum with four cortical lobes: frontal (executive function, primary motor cortex, Broca's area), parietal (primary somatosensory cortex), temporal (audition, Wernicke's area, memory), and occipital (vision); (2) diencephalon: thalamus (primary sensory relay except olfaction), hypothalamus (autonomic integration, temperature, hunger/thirst, pituitary control), and epithalamus (pineal gland); (3) brainstem: midbrain (visual/auditory reflexes), pons (part of the pontine respiratory group modulating inspiratory and expiratory patterns), and medulla oblongata (vital cardiovascular, respiratory, swallowing, and cough centers); and (4) cerebellum (fine motor coordination, balance, muscle tone). The CNS is protected by bone, meninges (dura mater, arachnoid mater, pia mater), CSF, and the blood-brain barrier.</p>
+                <p>The spinal cord extends from the foramen magnum to vertebral level L1 to L2, featuring H-shaped central gray matter surrounded by white matter. A spinal reflex arc follows the sequence: Receptor &rarr; Afferent Neuron &rarr; Spinal Integration Center &rarr; Efferent Neuron &rarr; Effector.</p>
+
+                <h3>C. Peripheral Nervous System (PNS) and Autonomic Nervous System (ANS)</h3>
+                <p>The PNS comprises 12 pairs of cranial nerves: I Olfactory (S), II Optic (S), III Oculomotor (M), IV Trochlear (M), V Trigeminal (B), VI Abducens (M), VII Facial (B; facial expression and taste to anterior two-thirds [2/3] of the tongue), VIII Vestibulocochlear (S), IX Glossopharyngeal (B; taste to posterior one-third [1/3] of the tongue and swallowing), X Vagus (B; parasympathetic supply to thoracic and abdominal organs), XI Accessory (M), and XII Hypoglossal (M), plus 31 pairs of spinal nerves.</p>
+                <p>The Autonomic Nervous System (ANS) divides into the sympathetic division (thoracolumbar, fight-or-flight; principal postganglionic neurotransmitter: norepinephrine) and parasympathetic division (craniosacral, rest-and-digest; principal postganglionic neurotransmitter: acetylcholine) (Marieb &amp; Hoehn, 2019).</p>
+
+                <h3>D. Anatomy and Physiology of the Special and Somatic Senses</h3>
+                <ul>
+                    <li><strong>Vision (Eye):</strong> The cornea and lens focus light onto the fovea centralis of the retina, containing rods (dim light) and cones (color and visual acuity).</li>
+                    <li><strong>Hearing &amp; Equilibrium (Ear):</strong> The outer ear funnels sound waves to the tympanic membrane; middle ear ossicles (malleus, incus, stapes) amplify vibrations to the oval window; the inner ear houses the cochlea (organ of Corti) for hearing and the semicircular canals and vestibule for equilibrium.</li>
+                    <li><strong>Smell (Nose):</strong> Olfactory epithelium detects odorant molecules dissolved in mucus.</li>
+                    <li><strong>Taste (Tongue):</strong> Taste buds detect sweet, salty, sour, bitter, and umami.</li>
+                    <li><strong>Touch (Skin):</strong> Mediated by mechanoreceptors (Meissner corpuscles, Pacinian corpuscles, Merkel cells, and Ruffini endings for skin stretch), thermoreceptors, and nociceptors for pain.</li>
+                </ul>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): BASIC NEUROLOGICAL ASSESSMENT</div>
+                    <div>Understanding the CNS and cranial nerves underpins assessment of level of consciousness via the Glasgow Coma Scale (GCS), pupillary light reflexes (CN II &amp; III), swallowing function (CN IX &amp; X to prevent aspiration), and autonomic signs such as tachycardia or diaphoresis in acute pain and shock (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter VI: Endocrine System (Hormones and Homeostasis)</h2>
+                <h3>A. Basic Principles of Endocrinology</h3>
+                <p>Unlike exocrine glands that secrete through ducts, endocrine glands release hormones directly into the bloodstream to act on target cells bearing specific receptors (Sherwood, 2016). Chemically, hormones fall into three groups: (1) steroid hormones (cholesterol-derived, lipid-soluble; cross the plasma membrane and bind intracellular/nuclear receptors), (2) peptide/protein hormones (water-soluble; bind membrane receptors and trigger second messengers such as cAMP), and (3) amine hormones (tyrosine-derived; variable solubility, e.g., water-soluble epinephrine vs. lipid-soluble thyroid hormones). Most endocrine control relies on negative feedback, except events such as the preovulatory LH surge and oxytocin release during labor (positive feedback).</p>
+
+                <h3>B. Major Endocrine Glands and Their Functions</h3>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 6.1 HYPOTHALAMIC-PITUITARY AXIS</div>
+                    <div><strong>HYPOTHALAMUS</strong> (Releasing / Inhibiting Hormones)<br />&bull; <strong>Anterior Pituitary (Adenohypophysis):</strong> GH, TSH, ACTH, FSH, LH, Prolactin<br />&bull; <strong>Posterior Pituitary (Neurohypophysis):</strong> Stores &amp; releases ADH, Oxytocin</div>
+                </div>
+                <div class="doc-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Gland</th><th>Primary Hormones</th><th>Major Physiological Functions</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Anterior Pituitary</td><td>GH, TSH, ACTH, FSH, LH, Prolactin</td><td>GH: tissue/bone growth; TSH: stimulates thyroid hormones; ACTH: stimulates adrenal cortex; FSH: follicle maturation/spermatogenesis; LH: ovulation/testosterone secretion; Prolactin: milk synthesis.</td></tr>
+                            <tr><td>Posterior Pituitary</td><td>ADH (Vasopressin), Oxytocin</td><td>ADH: increases renal tubular water reabsorption; Oxytocin: uterine contraction during labor and milk ejection.</td></tr>
+                            <tr><td>Thyroid &amp; Parathyroid</td><td>T<sub>3</sub>, T<sub>4</sub>, Calcitonin; PTH</td><td>T<sub>3</sub>/T<sub>4</sub> regulate basal metabolic rate (BMR); Calcitonin: lowers blood Ca<sup>2+</sup>; PTH: raises blood Ca<sup>2+</sup> via bone resorption and renal reabsorption.</td></tr>
+                            <tr><td>Adrenal</td><td>Aldosterone, Cortisol, Androgens; Epinephrine/Norepinephrine</td><td>Cortex: aldosterone (Na<sup>+</sup> reabsorption, K<sup>+</sup> excretion), cortisol (gluconeogenesis, stress response, anti-inflammatory). Medulla: acute fight-or-flight response.</td></tr>
+                            <tr><td>Endocrine Pancreas</td><td>&alpha; cells (Glucagon), &beta; cells (Insulin), &delta; cells (Somatostatin)</td><td>Glucagon: raises blood glucose; Insulin: lowers blood glucose (cellular uptake &amp; glycogenesis); Somatostatin: paracrine inhibitor of insulin and glucagon.</td></tr>
+                            <tr><td>Pineal, Thymus, Gonads</td><td>Melatonin; Thymosin; Estrogen, Progesterone, Testosterone</td><td>Pineal: circadian rhythm. Thymus: secretes thymosin for T-lymphocyte maturation (not thyroxine). Gonads: secondary sex characteristics and reproduction.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): BLOOD GLUCOSE &amp; HORMONE THERAPY</div>
+                    <div>Understanding insulin (&beta; cells) and glucagon (&alpha; cells) underpins capillary blood glucose monitoring and early recognition of hypoglycemia (tremor, diaphoresis, confusion) and hyperglycemia in patients with diabetes mellitus (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter VII: Cardiovascular System and Hematology</h2>
+                <h3>A. Heart Anatomy and Blood Flow</h3>
+                <p>The heart is a hollow muscular organ in the middle mediastinum enclosed by the pericardium. Its wall consists of epicardium, myocardium (thick cardiac muscle), and endocardium. It contains four chambers (right/left atria, right/left ventricles) and four one-way valves: atrioventricular valves (tricuspid and mitral/bicuspid, anchored by chordae tendineae and papillary muscles) and semilunar valves (pulmonary and aortic) (Tortora &amp; Derrickson, 2017).</p>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 7.1 BLOOD FLOW PATHWAY THROUGH THE HEART</div>
+                    <div>Sup./Inf. Vena Cava &rarr; Right Atrium &rarr; Tricuspid Valve &rarr; Right Ventricle &rarr; Pulmonary Valve &rarr; Lungs (Oxygenation)<br />&darr;<br />Pulmonary Veins &rarr; Left Atrium &rarr; Mitral Valve &rarr; Left Ventricle &rarr; Aortic Valve &rarr; Aorta &rarr; Systemic Circulation</div>
+                </div>
+
+                <h3>B. Cardiac Physiology, Conduction System, and Cardiac Output</h3>
+                <p>Spontaneous electrical impulses propagate through: SA Node (primary pacemaker, 60 to 100 beats/min) &rarr; AV Node (approximately 0.1 s delay allowing atrial emptying) &rarr; Bundle of His &rarr; Right &amp; Left Bundle Branches &rarr; Purkinje Fibers. The cardiac cycle alternates between systole (contraction) and diastole (relaxation). Heart sound S1 ("LUB") results from AV valve closure at the onset of systole, while S2 ("DUB") results from semilunar valve closure at the onset of diastole (Hall &amp; Hall, 2021).</p>
+                <p>Cardiac Output (CO) = Heart Rate (HR) &times; Stroke Volume (SV). In a healthy resting adult: CO = 72 beats/min &times; 70 mL = 5,040 mL/min (&approx;5 L/min). Stroke volume is governed by preload (ventricular stretch / Frank-Starling law), contractility, and afterload (arterial pressure load).</p>
+
+                <h3>C. Blood Vessels and Circulatory Pathways</h3>
+                <p>Blood vessel walls (except capillaries) consist of the tunica intima, tunica media, and tunica externa (adventitia). Arteries are thick-walled and elastic, carrying high-pressure blood away from the heart; arterioles are the primary regulators of vascular resistance; capillaries consist of a single endothelial layer for exchange; and venules and veins have thinner walls with one-way valves and hold approximately 64% of total blood volume as a venous reservoir (Hall &amp; Hall, 2021).</p>
+
+                <h3>D. Hematology (Blood Components, Hemostasis, and Blood Typing)</h3>
+                <p>Blood comprises plasma (approximately 55%), which is 90 to 92% water and 7 to 8% plasma proteins (albumin maintaining colloid osmotic pressure, globulins/antibodies, and fibrinogen for clotting), and formed elements (approximately 45%): erythrocytes (biconcave, anucleate, hemoglobin-rich, lifespan approximately 120 days), leukocytes (granulocytes: neutrophils, eosinophils, basophils releasing histamine and heparin; agranulocytes: B/T lymphocytes and monocytes), and platelets (anucleate cell fragments from megakaryocytes). Hemostasis proceeds via vascular spasm, platelet plug formation, and coagulation (intrinsic/extrinsic pathways activating Factor X &rarr; prothrombin to thrombin &rarr; fibrinogen to insoluble fibrin). Blood typing encompasses the ABO system (A/B antigens on red blood cells) and Rhesus (Rh) factor: Rh<sup>+</sup> individuals carry the D antigen, whereas Rh<sup>&minus;</sup> individuals lack it (Tortora &amp; Derrickson, 2017).</p>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): VITAL SIGNS &amp; PERFUSION</div>
+                    <div>Measuring blood pressure, pulse rate and quality (radial, brachial, carotid), and capillary refill time (CRT) reflects cardiac output and peripheral perfusion. Prior to blood transfusion, strict cross-matching for ABO and Rh<sup>+</sup>/Rh<sup>&minus;</sup> compatibility is mandatory to prevent fatal hemolytic reactions (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter VIII: Lymphatic System and Immunity (Body Defenses)</h2>
+                <h3>A. Anatomy and Functions of the Lymphatic System</h3>
+                <p>The lymphatic system returns excess interstitial fluid to venous circulation via the right lymphatic duct (upper right quadrant) and thoracic duct (remainder of the body), transports absorbed dietary fats, and filters pathogens. Primary lymphoid organs are the red bone marrow (origin of all blood cells and B-cell maturation) and the thymus (T-cell maturation). Secondary lymphoid organs include lymph nodes, the spleen (red pulp filtering aging erythrocytes and white pulp for immune responses), tonsils, and mucosa-associated lymphoid tissue (MALT, including Peyer's patches in the ileum) (Marieb &amp; Hoehn, 2019).</p>
+
+                <h3>B. Physiology of the Immune System</h3>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 8.1 CLASSIFICATION OF THE HUMAN IMMUNE SYSTEM</div>
+                    <div><strong>IMMUNE SYSTEM</strong><br />&bull; <strong>Nonspecific / Innate Immunity</strong> (Rapid, no memory): 1st Line: Skin, mucosa, cilia, HCl, lysozyme &bull; 2nd Line: Phagocytes, NK cells, complement, inflammation, fever<br />&bull; <strong>Specific / Adaptive Immunity</strong> (Targeted, memory): Humoral: B cells &rarr; plasma cells &rarr; antibodies &bull; Cellular: CD8+ (cytotoxic) &amp; CD4+ (helper) T cells</div>
+                </div>
+                <p>The inflammatory response produces five cardinal signs: rubor (redness), calor (heat), tumor (swelling), dolor (pain), and functio laesa (loss of function). In humoral adaptive immunity, antibodies fall into five classes: IgG (most abundant in plasma; crosses the placenta), IgA (mucosal secretions/breast milk), IgM (pentamer; first primary response), IgE (allergies and parasites), and IgD (mature B-cell surface receptor) (Tortora &amp; Derrickson, 2017).</p>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): INFECTION PREVENTION &amp; INFLAMMATION SIGNS</div>
+                    <div>Recognizing the five cardinal signs of inflammation enables early detection of wound infection or phlebitis at intravenous insertion sites. Hand hygiene and aseptic technique break the chain of transmission before pathogens breach the patient's first-line barriers (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter IX: Respiratory System (Respiration)</h2>
+                <h3>A. Anatomy of the Respiratory Tract</h3>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 9.1 AIRFLOW PATHWAY THROUGH THE RESPIRATORY TRACT</div>
+                    <div>Nasal Cavity &rarr; Pharynx &rarr; Larynx &rarr; Trachea &rarr; Bronchi &rarr; Bronchioles &rarr; Alveoli (Respiratory Membrane)</div>
+                </div>
+                <p>The upper airway filters, warms, and humidifies inspired air, while the epiglottis prevents aspiration during swallowing. The trachea is supported by 16 to 20 C-shaped hyaline cartilage rings. The right lung has 3 lobes and the left lung has 2 lobes with a cardiac notch; both are enclosed by visceral and parietal pleurae (Marieb &amp; Hoehn, 2019).</p>
+
+                <h3>B. Mechanisms of Pulmonary Ventilation and Respiratory Volumes</h3>
+                <p>Pulmonary ventilation obeys Boyle's law (P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>). During inspiration (active), the diaphragm and external intercostal muscles contract &rarr; thoracic volume increases &rarr; intrapulmonary pressure drops (approximately &minus;1 mmHg below atmospheric) &rarr; air flows in. During quiet expiration (passive), muscles relax &rarr; elastic lung recoil decreases volume &rarr; intrapulmonary pressure rises (approximately +1 mmHg above atmospheric) &rarr; air flows out. Surfactant secreted by type II alveolar cells lowers surface tension to prevent alveolar collapse. Typical adult lung volumes include tidal volume (TV) &approx; 500 mL, inspiratory reserve volume (IRV) &approx; 3,000 mL, expiratory reserve volume (ERV) &approx; 1,100 mL, and residual volume (RV) &approx; 1,200 mL, giving a vital capacity (VC = TV + IRV + ERV) of approximately 4,600 mL (Hall &amp; Hall, 2021).</p>
+
+                <h3>C. Gas Exchange, Gas Transport, and Regulation of Respiration</h3>
+                <p>During external respiration, gases diffuse passively across the respiratory membrane down partial-pressure gradients (alveoli: PO<sub>2</sub> &approx; 104 mmHg, PCO<sub>2</sub> &approx; 40 mmHg; pulmonary capillaries: PO<sub>2</sub> &approx; 40 mmHg, PCO<sub>2</sub> &approx; 45 mmHg). Oxygen is transported approximately 98.5% bound to hemoglobin as oxyhemoglobin (HbO<sub>2</sub>) and approximately 1.5% dissolved in plasma. Carbon dioxide is transported approximately 7 to 10% dissolved in plasma, approximately 20% as carbaminohemoglobin, and approximately 70% as bicarbonate ions (HCO<sub>3</sub><sup>&minus;</sup>) via the reversible carbonic anhydrase reaction: CO<sub>2</sub> + H<sub>2</sub>O &rightleftharpoons; H<sub>2</sub>CO<sub>3</sub> &rightleftharpoons; H<sup>+</sup> + HCO<sub>3</sub><sup>&minus;</sup>. Respiratory centers reside in the medulla oblongata and pons, driven primarily by CO<sub>2</sub> and H<sup>+</sup> levels detected by central and peripheral chemoreceptors (Hall &amp; Hall, 2021).</p>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): OXYGENATION &amp; AIRWAY PATENCY</div>
+                    <div>Monitoring respiratory rate, breathing pattern, auscultated breath sounds, and peripheral oxygen saturation (SpO<sub>2</sub>) helps evaluate ventilation and gas diffusion. Semi-Fowler's or Fowler's positioning uses gravity to reduce diaphragmatic load and optimize lung expansion (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter X: Digestive System and Metabolism</h2>
+                <h3>A. Anatomy of the Primary Gastrointestinal Tract (Tractus Gastrointestinalis)</h3>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 10.1 SEQUENCE OF THE PRIMARY GASTROINTESTINAL TRACT</div>
+                    <div>Mouth &rarr; Pharynx &rarr; Esophagus &rarr; Stomach &rarr; Small Intestine (Duodenum &rarr; Jejunum &rarr; Ileum) &rarr; Large Intestine &rarr; Rectum &amp; Anus</div>
+                </div>
+                <p>The digestive tract includes the oral cavity, pharynx, esophagus (peristalsis and gastroesophageal sphincter), stomach (cardia, fundus, body, pylorus), small intestine (duodenum, jejunum with plicae circulares, villi and microvilli, and ileum rich in Peyer's patches), large intestine (cecum, ascending, transverse, descending, and sigmoid colon, rectum; absorbs water from indigestible residue), and anus with internal (involuntary) and external (voluntary) sphincters (Tortora &amp; Derrickson, 2017).</p>
+
+                <h3>B. Accessory Digestive Organs</h3>
+                <p>Accessory organs include three pairs of salivary glands (parotid, submandibular, sublingual; producing water, mucus, IgA, lysozyme, and salivary amylase), the liver (hepar; producing bile, processing nutrients from the hepatic portal vein, synthesizing plasma proteins, detoxifying substances, and storing glycogen and vitamins), the gallbladder (storing and concentrating bile), and the exocrine pancreas (secreting bicarbonate and digestive enzymes).</p>
+
+                <h3>C. Mechanical and Chemical Digestion (Enzymes) and Nutrient Absorption</h3>
+                <div class="doc-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Enzyme</th><th>Source Gland</th><th>Site of Action</th><th>Substrate</th><th>End Product</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Salivary Amylase</td><td>Salivary glands</td><td>Mouth</td><td>Starch / carbohydrates</td><td>Maltose / dextrins</td></tr>
+                            <tr><td>Pepsin</td><td>Gastric chief cells</td><td>Stomach</td><td>Proteins</td><td>Short peptides</td></tr>
+                            <tr><td>Rennin (Chymosin)*</td><td>Stomach (mainly infants)</td><td>Stomach</td><td>Milk casein</td><td>Coagulated casein</td></tr>
+                            <tr><td>Pancreatic Amylase</td><td>Exocrine pancreas</td><td>Duodenum</td><td>Starch / polysaccharides</td><td>Disaccharides &amp; maltose</td></tr>
+                            <tr><td>Trypsin &amp; Chymotrypsin</td><td>Exocrine pancreas</td><td>Duodenum</td><td>Peptides</td><td>Shorter peptides</td></tr>
+                            <tr><td>Pancreatic Lipase</td><td>Exocrine pancreas</td><td>Duodenum</td><td>Triglycerides</td><td>Fatty acids &amp; monoglycerides</td></tr>
+                            <tr><td>Maltase, Sucrase, Lactase</td><td>Intestinal brush border</td><td>Jejunum</td><td>Disaccharides</td><td>Monosaccharides</td></tr>
+                            <tr><td>Peptidases</td><td>Intestinal brush border</td><td>Jejunum</td><td>Peptides</td><td>Free amino acids</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="text-xs text-zinc-400"><em>*Important distinction: the gastric milk-curdling enzyme is rennin (double n, also called chymosin), distinct from renal renin (single n) in the RAAS pathway (Chapter XI).</em></p>
+                <p>Monosaccharides and amino acids are absorbed into intestinal blood capillaries and travel via the hepatic portal vein to the liver. Lipid digestion products are emulsified by bile salts into micelles, absorbed by enterocytes, reassembled into triglycerides and chylomicrons, and transported through intestinal lacteals before entering systemic circulation.</p>
+
+                <h3>D. Summary of Carbohydrate, Lipid, and Protein Metabolism</h3>
+                <p>Once absorbed, nutrients are regulated by the liver and peripheral tissues to maintain energy supply (Rodwell et al., 2018): (1) carbohydrate metabolism includes glycogenesis (storing glucose as glycogen when fed), glycogenolysis (breaking down glycogen during fasting), and gluconeogenesis (forming new glucose from lactate, glycerol, or amino acids in the liver); (2) lipid metabolism includes lipogenesis (energy storage as triglycerides), lipolysis, and beta-oxidation of fatty acids into acetyl-CoA for the Krebs cycle; and (3) protein metabolism includes tissue protein synthesis and deamination of excess amino acids, producing toxic ammonia converted by the liver into urea via the urea cycle for safe renal excretion.</p>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): NUTRITION &amp; ABDOMINAL ASSESSMENT</div>
+                    <div>Auscultating bowel sounds, tracking nausea/vomiting, observing bowel elimination patterns, and recording daily nutritional intake help nurses evaluate gastrointestinal function and prevent malnutrition or dehydration in hospitalized patients (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter XI: Urinary System</h2>
+                <h3>A. Anatomy of the Urinary Organs</h3>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 11.1 URINARY SYSTEM PATHWAY</div>
+                    <div>Right &amp; Left Kidneys (filtration &amp; urine production) &rarr; Ureters (peristalsis) &rarr; Urinary Bladder (detrusor muscle) &rarr; Urethra (excretion)</div>
+                </div>
+                <p>The kidneys sit retroperitoneally at levels T12 to L3 and contain the cortex, medulla, renal pelvis, and renal hilum. The ureters carry urine via peristalsis into the urinary bladder lined by smooth detrusor muscle. Because the female urethra is much shorter (approximately 3 to 4 cm) than the male urethra (approximately 18 to 20 cm: prostatic, membranous, and spongy segments), females are anatomically more susceptible to urinary tract infections (UTIs) (Tortora &amp; Derrickson, 2017).</p>
+
+                <h3>B. Nephron Structure and Physiology of Urine Formation</h3>
+                <p>Each kidney contains approximately 1 million nephrons composed of a renal corpuscle (glomerulus and Bowman's capsule) and renal tubules (proximal convoluted tubule/PCT, loop of Henle, distal convoluted tubule/DCT, collecting duct). Urine formation involves three core processes (Hall &amp; Hall, 2021):</p>
+                <ol>
+                    <li><strong>Glomerular Filtration:</strong> High-pressure plasma filtration that is selective by molecular size and electrical charge, allowing water, glucose, amino acids, electrolytes, and urea into the filtrate while retaining blood cells and large plasma proteins. Normal adult glomerular filtration rate (GFR) averages approximately 125 mL/min.</li>
+                    <li><strong>Tubular Reabsorption:</strong> The PCT reabsorbs nearly 100% of glucose and amino acids along with most Na<sup>+</sup>, Cl<sup>&minus;</sup>, and water. The loop of Henle builds an osmotic gradient via the countercurrent mechanism: the descending limb is permeable to water, while the ascending limb is permeable to salt. The DCT and collecting duct regulate facultative reabsorption of water (via ADH) and Na<sup>+</sup> (via aldosterone).</li>
+                    <li><strong>Tubular Secretion:</strong> Transfer of selected substances (such as H<sup>+</sup>, K<sup>+</sup>, ammonia, and certain drug metabolites) from peritubular capillaries into the tubular lumen. This process helps regulate acid-base and electrolyte balance and eliminate unwanted wastes. The term "augmentation" is also used in some Indonesian instructional materials to refer to tubular secretion.</li>
+                </ol>
+
+                <h3>C. Micturition Reflex and the Kidney's Role in Homeostasis</h3>
+                <p>As the bladder fills and stretches, stretch receptors signal the sacral micturition center via afferent nerves; detrusor contraction and internal urethral sphincter relaxation coordinate with voluntary control of the external urethral sphincter to empty urine. Systemically, the kidneys regulate blood pressure through the RAAS pathway (juxtaglomerular cells release renin &rarr; angiotensinogen to angiotensin I &rarr; ACE forms angiotensin II &rarr; aldosterone retains Na<sup>+</sup> and water), balance electrolytes (Na<sup>+</sup>, K<sup>+</sup>, Ca<sup>2+</sup>, PO<sub>4</sub><sup>3&minus;</sup>), maintain blood pH via H<sup>+</sup> excretion and HCO<sub>3</sub><sup>&minus;</sup> reabsorption/generation, and perform endocrine functions by secreting erythropoietin (EPO) and activating vitamin D (calcitriol) (Sherwood, 2016).</p>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): URINE OUTPUT MONITORING &amp; UTI PREVENTION</div>
+                    <div>Tracking fluid intake and output balance and urine output (typically &ge;0.5 mL/kg/hr in adults as an early marker of adequate renal perfusion) is vital in critically ill, postoperative, or febrile patients. Educating patients on front-to-back perineal hygiene helps prevent UTIs, especially in females (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter XII: Male and Female Reproductive Systems</h2>
+                <h3>A. Anatomy and Physiology of the Male Reproductive System</h3>
+                <p>Male external genitalia include the penis (composed of the radix [root/base], body [two corpora cavernosa and one corpus spongiosum surrounding the urethra], and glans penis) and the scrotum, which maintains testicular temperature around 32 to 34 &deg;C (approximately 2 to 3 &deg;C below core temperature) via the dartos and cremaster muscles to support spermatogenesis. Erection is driven by parasympathetic vasodilation (nitric oxide/NO), while ejaculation is driven by sympathetic reflexes propelling semen through the urethra (Tortora &amp; Derrickson, 2017).</p>
+                <p>Internal genitalia include the testes (seminiferous tubules for spermatogenesis supported by Sertoli cells, and Leydig cells producing testosterone), sperm ducts (epididymis, vas deferens, ejaculatory duct), and accessory glands: seminal vesicles (approximately 60% of semen volume; fructose-rich), prostate gland (approximately 30% of semen volume; citrate, acid phosphatase, PSA), and bulbourethral/Cowper's glands (preejaculatory mucus lubricant) (Marieb &amp; Hoehn, 2019).</p>
+
+                <h3>B. Anatomy and Physiology of the Female Reproductive System</h3>
+                <p>Female external genitalia (vulva) comprise the mons pubis, labia majora, labia minora, clitoris, and vaginal vestibule with openings for Bartholin's glands. Internal genitalia include the ovaries (oogenesis and estrogen/progesterone secretion), fallopian tubes (infundibulum with fimbriae, ampulla [the most common fertilization site], and isthmus), uterus (fundus, body, cervix; walls: perimetrium, myometrium, and endometrium with basalis and functionalis layers), and vagina.</p>
+                <div class="doc-fig">
+                    <div class="doc-fig-title">FIGURE 12.1 HORMONAL COORDINATION OF THE OVARIAN AND UTERINE CYCLES (28-DAY AVERAGE)</div>
+                    <div>Hypothalamus (GnRH) &rarr; Anterior Pituitary (FSH &amp; LH) &rarr; Ovarian Cycle (Follicular &rarr; Ovulation [LH surge] &rarr; Luteal)<br />Uterine Cycle: Menstruation &rarr; Proliferative &rarr; Secretory</div>
+                </div>
+                <p>In a textbook 28-day average cycle, menstruation spans roughly days 1 to 5, the proliferative phase days 6 to 14, ovulation near day 14 following the LH surge, and the secretory/luteal phase days 15 to 28 (Hall &amp; Hall, 2021). Physiologically, normal cycle lengths vary; the luteal phase remains relatively constant (approximately 14 days), while variation in cycle length mainly occurs in the follicular phase. Mammary glands develop under estrogen (ducts) and progesterone (alveoli), with prolactin stimulating milk synthesis and oxytocin triggering milk ejection.</p>
+                <div class="doc-callout">
+                    <div class="doc-callout-title">NURSING APPLICATION (D3 NURSING): REPRODUCTIVE HYGIENE &amp; SENSITIVE COMMUNICATION</div>
+                    <div>Understanding reproductive physiology supports patient education on perineal/reproductive hygiene, accurate tracking of menstrual patterns or gestational age, and therapeutic communication that respects privacy and comfort during physical examinations (Potter et al., 2021).</div>
+                </div>
+
+                <h2>Chapter XIII: Conclusion</h2>
+                <h3>A. Summary of Intersystem Integration in the Human Body</h3>
+                <p>All twelve organ systems operate interdependently to preserve homeostasis. For example, when strenuous skeletal muscle activity raises lactic acid and CO<sub>2</sub> levels (muscular system and biochemistry), the cardiovascular system increases cardiac output to deliver oxygen, the respiratory system accelerates ventilation to clear CO<sub>2</sub>, and the urinary system adjusts H<sup>+</sup> excretion and HCO<sub>3</sub><sup>&minus;</sup> regulation over the longer term. This integration forms the foundation of physical assessment and clinical nursing reasoning.</p>
+
+                <h3>B. Recommendations for Further Study</h3>
+                <ol>
+                    <li>Connect each macroscopic anatomical structure directly to its physiological mechanisms and biochemical pathways rather than memorizing isolated lists of terms.</li>
+                    <li>Practice linking core biomedical concepts with everyday nursing assessments such as vital signs, fluid balance, and basic laboratory interpretation.</li>
+                    <li>Use primary textbooks, anatomical atlases, and laboratory practice to verify and deepen understanding continuously.</li>
+                </ol>
+
+                <h2>References</h2>
+                <div class="doc-ref">
+                    <p>Hall, J. E., &amp; Hall, M. E. (2021). <em>Guyton and Hall textbook of medical physiology</em> (14th ed.). Elsevier.</p>
+                    <p>Marieb, E. N., &amp; Hoehn, K. (2019). <em>Human anatomy &amp; physiology</em> (11th ed.). Pearson.</p>
+                    <p>Potter, P. A., Perry, A. G., Stockert, P. A., &amp; Hall, A. M. (2021). <em>Fundamentals of nursing</em> (10th ed.). Elsevier.</p>
+                    <p>Rodwell, V. W., Bender, D. A., Botham, K. M., Kennelly, P. J., &amp; Weil, P. A. (2018). <em>Harper's illustrated biochemistry</em> (31st ed.). McGraw-Hill Education.</p>
+                    <p>Sherwood, L. (2016). <em>Human physiology: From cells to systems</em> (9th ed.). Cengage Learning.</p>
+                    <p>Tortora, G. J., &amp; Derrickson, B. (2017). <em>Principles of anatomy and physiology</em> (15th ed.). John Wiley &amp; Sons.</p>
+                </div>
             </div>
         </article>
     </section>
 
-    <!-- VIEW 4: PSYCHOLOGY -->
+    <!-- VIEW 4: PSYCHOLOGY (FULL UNABRIDGED PDF CONTENT) -->
     <section id="viewPsychology" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
             <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
@@ -608,30 +1114,156 @@
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10 space-y-6">
-            <div class="border-b border-zinc-800 pb-6">
-                <div class="font-mono text-xs text-sky-400 mb-2">12 CHAPTERS &bull; STIKES ELISABETH SEMARANG &bull; DEC 2026</div>
-                <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
-                    Complete Summary of Psychology
-                </h1>
-                <p class="text-sm text-zinc-400 leading-relaxed">
-                    Prepared by <span class="text-zinc-200 font-medium">Francesco Emanuel Ezekiel Benaiah Salim</span> (NIM <span class="font-mono text-xs text-zinc-300">202621009</span>).
-                </p>
-            </div>
+        <article class="card-surface rounded-2xl p-6 sm:p-10">
+            <div id="psychologyFullDoc" class="doc-body">
+                <div class="border-b border-zinc-800 pb-6 mb-6">
+                    <div class="font-mono text-xs text-sky-400 mb-2">INTEGRATED ACADEMIC COMPENDIUM &bull; 13 LECTURE MODULES</div>
+                    <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                        COMPREHENSIVE SUMMARY OF PSYCHOLOGY: FOUNDATIONS, COGNITIVE PROCESSES, AND CLINICAL APPLICATIONS
+                    </h1>
+                    <p class="text-sm text-zinc-300 mb-4">Integrated Academic Compendium Based on 13 Lecture Modules by Ryan Oktriansyah, S.Psi., M.Psi., Psikolog</p>
+                    <dl class="doc-meta">
+                        <dt>Prepared By</dt>
+                        <dd>Francesco Emanuel Ezekiel Benaiah Salim</dd>
+                        <dt>Student ID (NIM)</dt>
+                        <dd>202621009</dd>
+                        <dt>Study Program</dt>
+                        <dd>D3 Nursing (D3 Keperawatan)</dd>
+                        <dt>Institution</dt>
+                        <dd>STIKES Elisabeth Semarang</dd>
+                    </dl>
+                </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-zinc-300">
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 01:</span> Foundational concepts, historical schools, research &amp; ethics, KKNI/UU levels, and clinical observation.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 02:</span> Biopsychology, neuropsychology, neurotransmission, SAM/HPA stress pathways, and endocrine care.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 03:</span> Sensation, perception, attention, consciousness, sleep stages, and ward/ICU care.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 04:</span> Classical conditioning, operant learning, observational learning, and clinical behavior applications.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 05:</span> Memory, thinking, biases, language, intelligence, EQ, and therapeutic communication.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 06:</span> Motivation, emotion, stress appraisal, GAS, coping, resilience, and nursing support.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 07:</span> Lifespan development, Piaget/Vygotsky, Erikson, attachment, Kohlberg, and geriatric care.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 08:</span> Personality, defense mechanisms, Big Five, humanistic/social-cognitive views, and care.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 09:</span> Social psychology, group dynamics, leadership, and SBAR/CUS team communication.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 10:</span> Psychopathology, 4D criteria, diagnostic frameworks, major conditions, and suicide safety.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 11:</span> MSE, psychometric tools, psychotherapies, multidisciplinary care, and a 54-year-old CHF case study.</div>
-                <div class="p-4 rounded-xl bg-zinc-950/70 border border-zinc-800/80"><span class="font-mono text-sky-400">Ch. 12:</span> Conclusion, glossary, and foundational references linking mind-body health and nursing.</div>
+                <h2>PREFACE</h2>
+                <p>First of all, I am thankful to God for helping me finish this summary, titled "Comprehensive Summary of Psychology: Foundations, Cognitive Processes, and Clinical Applications." I put this document together to organize the 13 psychology lecture modules we studied in D3 Nursing and S1 Nutrition so they are easier to review before exams and clinical practice.</p>
+                <p>Understanding how people think, feel, learn, and react to illness is a big part of nursing. Knowing these basics helps us communicate better with patients, understand their behavior during hospital stays, and work more effectively with our healthcare team.</p>
+                <p>I would like to thank our Psychology lecturer at STIKES Elisabeth Semarang for the clear lecture materials and guidance during the semester, and my classmates for their support. I know this summary can still be improved, so I am always open to feedback and corrections.</p>
+                <p class="doc-signoff">Semarang, December 2026<br />Author,<br />Francesco Emanuel Ezekiel Benaiah Salim</p>
+
+                <h2>TABLE OF CONTENTS</h2>
+                <div class="doc-toc">
+                    <p><strong>COVER PAGE</strong><br /><strong>PREFACE</strong><br /><strong>TABLE OF CONTENTS</strong></p>
+                    <p><strong>CHAPTER I: BASIC CONCEPTS OF PSYCHOLOGY</strong><br />A. Definition, Branches, and Major Approaches<br />B. Research Methods, Mental Processes, Mental Health, and Ethics</p>
+                    <p><strong>CHAPTER II: BIOPSYCHOLOGY AND LIFESPAN DEVELOPMENT</strong><br />A. Biopsychosocial Model, Nervous System, and Neurotransmitters<br />B. Sensory-Motor Processes and Developmental Stages</p>
+                    <p><strong>CHAPTER III: PERSONALITY DEVELOPMENT AND IMPACT OF ILLNESS</strong><br />A. Theories of Personality (Freud, Erikson, Maslow, Rogers)<br />B. Psychological Impacts of Health-Related Stressors</p>
+                    <p><strong>CHAPTER IV: HUMAN BEHAVIOR</strong><br />A. Definition and Influencing Factors<br />B. Five-Stage Behavioral Process and Major Theories</p>
+                    <p><strong>CHAPTER V: PERCEPTION</strong><br />A. Definitions and Five Forms of Perception<br />B. Dysperception and Prerequisites for Accurate Perception</p>
+                    <p><strong>CHAPTER VI: THINKING PROCESSES AND PROBLEM SOLVING</strong><br />A. Cognitive Functions, Types of Thinking, and Biases<br />B. Problem-Solving Stages and Clinical Strategies</p>
+                    <p><strong>CHAPTER VII: CONCEPTS OF LEARNING</strong><br />A. Learning Domains, Types, and Major Theories<br />B. Patient Education and Teach-Back Evaluation</p>
+                    <p><strong>CHAPTER VIII: MOTIVATION</strong><br />A. Types, Functions, and Enhancement Methods<br />B. Five Classic Theories of Motivation</p>
+                    <p><strong>CHAPTER IX: CREATIVITY</strong><br />A. Core Elements, Thinking Aspects, and Wallas's Stages<br />B. Barriers, Development Strategies, and Healthcare Applications</p>
+                    <p><strong>CHAPTER X: SELF-AWARENESS</strong><br />A. Components, Johari Window, and Self-Concept<br />B. Healthcare Impact and Development Strategies</p>
+                    <p><strong>CHAPTER XI: SELF-REFLECTION</strong><br />A. Psychological Processes and Gibbs' Reflective Cycle (1988)<br />B. Reflection Methods in Clinical Practice</p>
+                    <p><strong>CHAPTER XII: CONSTRUCTIVE FEEDBACK</strong><br />A. Types, Seven Principles, and the SBI Technique<br />B. Receiving Feedback and Overcoming Barriers</p>
+                    <p><strong>CHAPTER XIII: EATING DISORDERS</strong><br />A. Regulation of Eating Behavior and Emotional Eating<br />B. Clinical Disorders, Body Image, and Multidisciplinary Care</p>
+                    <p><strong>CHAPTER XIV: CLOSING</strong><br />A. Conclusion: Integration of Psychological Concepts in Healthcare<br />B. Recommendations for Academic Study</p>
+                </div>
+
+                <h2>CHAPTER I: BASIC CONCEPTS OF PSYCHOLOGY</h2>
+                <h3>A. Definition, Branches, and Major Approaches</h3>
+                <p>Psychology is the scientific study of human behavior and mental processes. Its five major branches are clinical, developmental, cognitive, social, and industrial and organizational psychology. Four foundational theoretical approaches guide psychological inquiry: psychoanalytic (Sigmund Freud), behaviorism (B.F. Skinner), humanistic (Carl Rogers and Abraham Maslow), and cognitive (Jean Piaget and Albert Bandura).</p>
+                <h3>B. Research Methods, Mental Processes, Mental Health, and Ethics</h3>
+                <p>Research methods encompass experiments, observation, surveys, and case studies, all governed by strict ethical principles. Core mental processes include perception, learning, memory, thinking, and emotion. The module also highlights major mental health conditions, including depression, anxiety, and schizophrenia, as critical areas for clinical awareness.</p>
+
+                <h2>CHAPTER II: BIOPSYCHOLOGY AND LIFESPAN DEVELOPMENT</h2>
+                <h3>A. Biopsychosocial Model, Nervous System, and Neurotransmitters</h3>
+                <p>Using the biopsychosocial approach, biopsychology examines how biological systems interact with psychological and social factors. Key brain structures include the cerebrum, cerebellum, brainstem, limbic system, and hypothalamus, operating within the central and peripheral nervous systems. Crucial hormones and neurotransmitters include cortisol, adrenaline, insulin, melatonin, serotonin, and dopamine.</p>
+                <h3>B. Sensory and Motor Processes and Developmental Stages</h3>
+                <p>Sensory processing covers the five classic senses alongside proprioception, vestibular balance, and interoception across six perceptual stages. Motor processing spans voluntary, reflex, and automatic movements integrated with sensory feedback. Developmental characteristics are mapped across four stages relevant to nursing and nutrition: children (&plusmn;0 to 12 years), adolescents (&plusmn;12 to 18 years), adults (&plusmn;18 to 60 years), and older adults (&ge;60 years).</p>
+
+                <h2>CHAPTER III: PERSONALITY DEVELOPMENT AND IMPACT OF ILLNESS</h2>
+                <h3>A. Theories of Personality</h3>
+                <p>Personality is shaped by genetics and biology, family, social environment, and life experiences. Major frameworks include Freud's structural model (Id, Ego, Superego), Erik Erikson's eight psychosocial stages (from Trust vs. Mistrust to Integrity vs. Despair), Abraham Maslow's humanistic perspective, and Carl Rogers's Person Centered Theory (emphasizing self concept, self esteem, unconditional positive regard, and congruence).</p>
+                <h3>B. Psychological Impacts of Health Related Stressors</h3>
+                <p>Health related stressors, such as chronic disease, hospitalization, bodily changes, loss, and dietary restrictions, produce psychological impacts across four interconnected domains: cognitive, emotional, behavioral, and social.</p>
+
+                <h2>CHAPTER IV: HUMAN BEHAVIOR</h2>
+                <h3>A. Definition and Influencing Factors</h3>
+                <p>Human behavior encompasses all individual actions, both overt/visible (speaking, walking) and covert/invisible (thinking, feeling), arising as responses to internal or external stimuli. It is shaped by three interacting factor groups:</p>
+                <ul>
+                    <li><strong>Biological:</strong> Genetics (temperament and disorder predispositions), neurobiology (brain function, neurotransmitters, hormones linked to mood or anxiety), and physical health (chronic illness or injury).</li>
+                    <li><strong>Psychological:</strong> Emotions (happiness, anger, sadness), motivation (basic needs such as food, sleep, and safety), and personality traits (extraversion, neuroticism, openness to experience).</li>
+                    <li><strong>Environmental:</strong> Social interactions and cultural norms, economic status (access to resources and opportunities), and life experiences (education, trauma, learning).</li>
+                </ul>
+                <h3>B. Five Stage Behavioral Process and Major Theories</h3>
+                <p>Behavior unfolds in five stages: (1) Perception, (2) Cognitive Processing (attention, memory, thought), (3) Motivation and Emotion, (4) Decision and Action, and (5) Evaluation and Learning (desired outcomes are repeated via reinforcement; undesired outcomes prompt alternative strategies). Four major theories explain behavior: Behaviorism/Learning, Cognitive, Humanistic, and Psychoanalytic.</p>
+
+                <h2>CHAPTER V: PERCEPTION</h2>
+                <h3>A. Definitions and Five Forms of Perception</h3>
+                <p>Perception is the cognitive process of organizing, identifying, and interpreting sensory information to give meaning to the environment. Key definitions cited include Bimo Walgito (2002) (process following sensation), Slameto (2010) (involving attention and understanding of stimuli), and Robbins (2001) (organizing and interpreting sensory impressions). Five forms are identified: sensory, social, spatial, time, and self perception.</p>
+                <h3>B. Dysperception and Prerequisites for Accurate Perception</h3>
+                <p>Dysperception occurs when perception deviates from reality and includes: illusion (misperception of a real stimulus, e.g., a straight stick looking bent in water), hallucination (perception without a real stimulus, e.g., hearing non existent voices), and perceptual distortion (warping the meaning of a neutral object or event). Six prerequisites enable accurate perception: presence of a stimulus, functioning sense organs, attention, experience and knowledge, needs and motivation, and social/cultural environment.</p>
+
+                <h2>CHAPTER VI: THINKING PROCESSES AND PROBLEM SOLVING</h2>
+                <h3>A. Cognitive Functions, Types of Thinking, and Biases</h3>
+                <p>Thinking integrates six cognitive functions: perception, attention, memory, reasoning, evaluation, and decision making. Five types apply directly to clinical care: deductive, inductive, analytical, critical, and creative thinking. Thinking is influenced by internal factors (intelligence, knowledge, emotion, motivation, physical state/fatigue, beliefs) and external factors (family, culture, education, peers, technology/social media, environmental pressure). Common thinking barriers include confirmation bias, stereotyping, emotional reasoning, overgeneralization, and premature judgment.</p>
+                <h3>B. Problem Solving Stages and Clinical Strategies</h3>
+                <p>Problem solving applies thinking to bridge the gap between expected and actual conditions through a six stage iterative cycle: (1) Problem Identification, (2) Information Gathering, (3) Problem Analysis, (4) Generating Alternatives, (5) Decision and Implementation, and (6) Evaluation. Six strategies support this cycle: trial and error, insight, algorithms, heuristics, brainstorming, and critical thinking. Professional healthcare decisions must rest on data, evidence, ethics, and patient best interest.</p>
+
+                <h2>CHAPTER VII: CONCEPTS OF LEARNING</h2>
+                <h3>A. Learning Domains, Types, and Major Theories</h3>
+                <p>Learning is a relatively permanent change in behavior resulting from experience, practice, and environmental interaction (excluding temporary changes from fatigue, illness, medication, or biological maturation). Outcomes span three domains: cognitive, affective, and psychomotor. Five learning types include conditioning, reinforcement, observational, insight, and experiential learning. Theoretical pillars cover Behaviorism (Pavlov, Thorndike, Skinner), Cognitivism (Piaget, Bruner, Ausubel), and Bandura's Social Learning Theory (Attention, Retention, Reproduction, Motivation, plus modeling, self efficacy, and vicarious reinforcement).</p>
+                <h3>B. Patient Education and Teach Back Evaluation</h3>
+                <p>Effective health education adapts communication to patient readiness, uses clear language, and verifies comprehension through methods such as teach back.</p>
+
+                <h2>CHAPTER VIII: MOTIVATION</h2>
+                <h3>A. Types, Functions, and Enhancement Methods</h3>
+                <p>Motivation (referencing McDonald and Uno, 2006) drives, directs, sustains, energizes, and regulates behavior toward goals. It may be intrinsic or extrinsic, and can be strengthened via rewards, punishment, persuasive communication, goal setting, and empowerment.</p>
+                <h3>B. Five Classic Theories of Motivation</h3>
+                <div class="doc-table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Theory</th><th>Key Theorist</th><th>Core Concept</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Hierarchy of Needs</td><td>Abraham Maslow</td><td>Progression from physiological needs to self actualization</td></tr>
+                            <tr><td>Two Factor Theory</td><td>Frederick Herzberg</td><td>Distinguishes motivators from hygiene factors</td></tr>
+                            <tr><td>Expectancy Theory</td><td>Victor Vroom</td><td>Motivation depends on expected performance, outcomes, and value</td></tr>
+                            <tr><td>Reinforcement Theory</td><td>B.F. Skinner</td><td>Behavior is shaped by reinforcement and punishment</td></tr>
+                            <tr><td>Goal Setting Theory</td><td>Edwin Locke</td><td>Specific, challenging goals enhance focus and performance</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h2>CHAPTER IX: CREATIVITY</h2>
+                <h3>A. Core Elements, Thinking Aspects, and Wallas's Stages</h3>
+                <p>Creativity rests on two essential elements: novelty and usefulness. Creative thinking features four dimensions: fluency, flexibility, originality, and elaboration. It follows Graham Wallas's four stage model (preparation, incubation, illumination, verification), combining divergent and convergent thinking.</p>
+                <h3>B. Barriers, Development Strategies, and Healthcare Applications</h3>
+                <p>Barriers can be psychological, cognitive, environmental, or motivational. Development strategies, including brainstorming, mind mapping, problem based learning, and trial and error, support creative nursing education and nutritional menu modification.</p>
+
+                <h2>CHAPTER X: SELF AWARENESS</h2>
+                <h3>A. Components, Johari Window, and Self Concept</h3>
+                <p>Self awareness integrates internal and external awareness across five components: physical, emotional, cognitive, social, and values/morals. Using the Johari Window (Joseph Luft &amp; Harrington Ingham), individuals examine their Open, Blind, Hidden, and Unknown areas. Self concept encompasses body image, self ideal, self esteem, and identity.</p>
+                <h3>B. Healthcare Impact and Development Strategies</h3>
+                <p>Low self awareness impairs clinical communication and empathy; it is cultivated through introspection, reflective journaling, receiving feedback, mindfulness, self evaluation, and professional reflection.</p>
+
+                <h2>CHAPTER XI: SELF REFLECTION</h2>
+                <h3>A. Psychological Processes and Gibbs' Reflective Cycle (1988)</h3>
+                <p>Self reflection engages five psychological processes: introspection, self evaluation, self regulation, metacognition, and experiential learning. The module highlights Gibbs' Reflective Cycle (1988): Description, Feelings, Evaluation, Analysis, Conclusion, and Action Plan.</p>
+                <h3>B. Reflection Methods in Clinical Practice</h3>
+                <p>Practical reflection tools include reflective journals, self assessment, group discussion, portfolios, and post clinical reflection.</p>
+
+                <h2>CHAPTER XII: CONSTRUCTIVE FEEDBACK</h2>
+                <h3>A. Types, Seven Principles, and the SBI Technique</h3>
+                <p>Feedback is classified into positive, corrective, constructive, and non constructive negative types. Effective delivery follows seven principles: timely, specific, objective, respectful, balanced, action oriented, and two way communication. The practical SBI technique (Situation, Behavior, Impact) keeps feedback concrete.</p>
+                <h3>B. Receiving Feedback and Overcoming Barriers</h3>
+                <p>Receiving feedback requires openness and non defensive attitudes. Barriers arise from the giver, the receiver, and environments lacking psychological safety.</p>
+
+                <h2>CHAPTER XIII: EATING DISORDERS</h2>
+                <h3>A. Regulation of Eating Behavior and Emotional Eating</h3>
+                <p>Eating behavior is regulated by biological factors (notably hunger hormone ghrelin and satiety hormone leptin), psychological states, and social influences, including emotional eating.</p>
+                <h3>B. Clinical Disorders, Body Image, and Multidisciplinary Care</h3>
+                <p>Clinical disorders covered include Anorexia Nervosa, Binge Eating Disorder, ARFID, Pica, Rumination Disorder, and OSFED (with Bulimia Nervosa mentioned briefly for comparison). Body image issues, body shaming, and social media exert significant influence. Effective management requires a stigma free, multidisciplinary team comprising nurses, dietitians/nutritionists, physicians, and psychologists/psychiatrists.</p>
+
+                <h2>CHAPTER XIV: CLOSING</h2>
+                <h3>A. Conclusion</h3>
+                <p>All 13 psychology modules connect to one another. Biological processes, perception, thinking, motivation, and emotion all work together to shape how a person behaves, both in everyday life and when dealing with illness. For nursing and nutrition students, knowing these concepts helps us assess patients more accurately, avoid hasty assumptions, and communicate with empathy.</p>
+                <h3>B. Study Notes &amp; Recommendations</h3>
+                <ol>
+                    <li><strong>Link Theory to Real Cases:</strong> Rather than just memorizing definitions, try connecting concepts like cognitive biases, learning theories, and motivation to real situations with patients.</li>
+                    <li><strong>Practice Clinical Tools Early:</strong> Make a habit of using the SBI feedback model, Gibbs' Reflective Cycle, and the teach back method during lab sessions and rotations.</li>
+                    <li><strong>Keep Reflecting:</strong> Regular self reflection helps build self awareness, emotional balance, and better teamwork with doctors, dietitians, and fellow nurses.</li>
+                </ol>
             </div>
         </article>
     </section>
@@ -962,33 +1594,107 @@
                 if (e.key === 'Escape') window.closeModal();
             });
 
+            function extractFullDocText(containerId, asMarkdown) {
+                const root = document.getElementById(containerId);
+                if (!root) return '';
+                const lines = [];
+                const clean = s => s.replace(/\s+/g, ' ').trim();
+
+                function walk(node) {
+                    if (node.nodeType !== 1) return;
+                    const tag = node.tagName.toLowerCase();
+                    if (tag === 'h1') {
+                        lines.push((asMarkdown ? '# ' : '') + clean(node.innerText));
+                        lines.push('');
+                    } else if (tag === 'h2') {
+                        lines.push('');
+                        lines.push((asMarkdown ? '## ' : '') + clean(node.innerText));
+                        lines.push('');
+                    } else if (tag === 'h3') {
+                        lines.push((asMarkdown ? '### ' : '') + clean(node.innerText));
+                    } else if (tag === 'p') {
+                        const t = node.innerText.replace(/\r/g, '').trim();
+                        if (t) {
+                            t.split(NL).forEach(line => {
+                                const c = line.trim();
+                                if (c) lines.push(c);
+                            });
+                            lines.push('');
+                        }
+                    } else if (tag === 'dl') {
+                        const dts = node.querySelectorAll('dt');
+                        const dds = node.querySelectorAll('dd');
+                        for (let i = 0; i < dts.length; i++) {
+                            lines.push(clean(dts[i].innerText) + ': ' + (dds[i] ? clean(dds[i].innerText) : ''));
+                        }
+                        lines.push('');
+                    } else if (tag === 'ul') {
+                        node.querySelectorAll(':scope > li').forEach(li => {
+                            lines.push('- ' + clean(li.innerText));
+                        });
+                        lines.push('');
+                    } else if (tag === 'ol') {
+                        node.querySelectorAll(':scope > li').forEach((li, idx) => {
+                            lines.push((idx + 1) + '. ' + clean(li.innerText));
+                        });
+                        lines.push('');
+                    } else if (tag === 'table') {
+                        const rows = node.querySelectorAll('tr');
+                        rows.forEach((tr, rIdx) => {
+                            const cells = Array.from(tr.querySelectorAll('th, td')).map(c => clean(c.innerText));
+                            lines.push((asMarkdown ? '| ' : '') + cells.join(' | ') + (asMarkdown ? ' |' : ''));
+                            if (asMarkdown && rIdx === 0) {
+                                lines.push('| ' + cells.map(() => '---').join(' | ') + ' |');
+                            }
+                        });
+                        lines.push('');
+                    } else if (node.classList.contains('doc-fig') || node.classList.contains('doc-callout')) {
+                        const raw = node.innerText.replace(/\r/g, '').trim();
+                        if (raw) {
+                            raw.split(NL).forEach(line => {
+                                const c = line.trim();
+                                if (c) lines.push(c);
+                            });
+                            lines.push('');
+                        }
+                    } else {
+                        Array.from(node.children).forEach(walk);
+                    }
+                }
+
+                Array.from(root.children).forEach(walk);
+                return lines.join(NL).replace(/\n{3,}/g, NL + NL).trim();
+            }
+
             function buildPdfBlob(titleText, bodyText) {
                 function sanitizePdfText(str) {
+                    const map = {
+                        '\u2014': ' - ', '\u2013': ' - ',
+                        '\u2018': "'", '\u2019': "'",
+                        '\u201C': '"', '\u201D': '"',
+                        '\u2192': ' -> ', '\u2193': ' v ',
+                        '\u21CC': ' <=> ', '\u2248': '~',
+                        '\u2265': '>=', '\u2212': '-',
+                        '\u00B1': '+/-', '\u00B0': ' deg ',
+                        '\u2026': '...', '\u2022': '*',
+                        '\u00D7': 'x', '\u03B1': 'alpha',
+                        '\u03B2': 'beta', '\u03B4': 'delta',
+                        '\u207A': '+', '\u207B': '-',
+                        '\u00B2': '2', '\u00B3': '3',
+                        '\u2080': '0', '\u2081': '1',
+                        '\u2082': '2', '\u2083': '3',
+                        '\u2084': '4', '\u2086': '6'
+                    };
                     let out = '';
                     for (let i = 0; i < str.length; i++) {
+                        const ch = str.charAt(i);
                         const code = str.charCodeAt(i);
                         if (code === 10 || code === 13) {
                             out += NL;
-                        } else if (code === 8212 || code === 8211) {
-                            out += ' - ';
-                        } else if (code === 8216 || code === 8217) {
-                            out += "'";
-                        } else if (code === 8220 || code === 8221) {
-                            out += '"';
-                        } else if (code === 8594) {
-                            out += 'to';
-                        } else if (code === 8776) {
-                            out += '~';
-                        } else if (code === 176) {
-                            out += ' deg';
-                        } else if (code === 8230) {
-                            out += '...';
-                        } else if (code === 8226) {
-                            out += '*';
-                        } else if (code === 215) {
-                            out += 'x';
+                        } else if (map[ch] !== undefined) {
+                            out += map[ch];
                         } else if (code >= 32 && code <= 126) {
-                            out += str.charAt(i);
+                            out += ch;
                         } else {
                             out += ' ';
                         }
@@ -1054,7 +1760,7 @@
                     let y = startY;
 
                     pageLines.forEach((l, idx) => {
-                        const isHeading = (pIdx === 0 && idx === 0) || /^[0-9]{2}\.\s+[A-Z]/.test(l) || /^[A-Z][A-Z0-9\s&()/,]{5,}$/.test(l.trim());
+                        const isHeading = (pIdx === 0 && idx === 0) || /^(CHAPTER|Chapter)\s+[IVX0-9]+/.test(l.trim()) || /^[0-9]{2}\.\s+[A-Z]/.test(l) || /^[A-Z][A-Z0-9\s&()/,]{5,}$/.test(l.trim());
                         const fontAlias = isHeading ? '/F2' : '/F1';
                         const fontSize = (pIdx === 0 && idx === 0) ? 13 : (isHeading ? 10.5 : 9.5);
                         cmds.push(fontAlias + ' ' + fontSize + ' Tf');
@@ -1071,7 +1777,7 @@
                     objects[contentObjId] = contentObjId + ' 0 obj' + NL + '<< /Length ' + byteLen + ' >>' + NL + 'stream' + NL + streamData + NL + 'endstream' + NL + 'endobj';
                 });
 
-                let pdf = '%PDF 1.4' + NL;
+                let pdf = '%PDF-1.4' + NL;
                 const offsets = [0];
                 for (let id = 1; id < objects.length; id++) {
                     offsets[id] = new TextEncoder().encode(pdf).length;
@@ -1123,25 +1829,6 @@
                 '- Put reverb and delay on sends, check peaks and LUFS, and test mixes on both headphones and speakers.'
             ].join(NL);
 
-            const psychologyDocumentContent = [
-                'Complete Summary of Psychology',
-                'Francesco Emanuel Ezekiel Benaiah Salim | NIM 202621009',
-                'STIKES Elisabeth Semarang | December 2026',
-                '',
-                '01. Foundational concepts, historical schools, research & ethics, KKNI/UU levels, and clinical observation.',
-                '02. Biopsychology, neuropsychology, neurotransmission, SAM/HPA stress pathways, and endocrine care.',
-                '03. Sensation, perception, attention, consciousness, sleep stages, and ward/ICU care.',
-                '04. Classical conditioning, operant learning, observational learning, and clinical behavior applications.',
-                '05. Memory, thinking, biases, language, intelligence, EQ, and therapeutic communication.',
-                '06. Motivation, emotion, stress appraisal, GAS, coping, resilience, and nursing support.',
-                '07. Lifespan development, Piaget/Vygotsky, Erikson, attachment, Kohlberg, and geriatric care.',
-                '08. Personality, defense mechanisms, Big Five, humanistic/social-cognitive views, and care.',
-                '09. Social psychology, group dynamics, leadership, and SBAR/CUS team communication.',
-                '10. Psychopathology, 4D criteria, diagnostic frameworks, major conditions, and suicide safety.',
-                '11. MSE, psychometric tools, psychotherapies, multidisciplinary care, and a 54-year-old CHF case study.',
-                '12. Conclusion, glossary, and foundational references linking mind-body health and nursing.'
-            ].join(NL);
-
             const englishDocumentContent = [
                 'Comprehensive English Compendium: Grammar, Academic Discourse, and Clinical Communication',
                 'Francesco Emanuel Ezekiel Benaiah Salim | NIM 202621009',
@@ -1161,28 +1848,6 @@
                 '- Academic style & discourse: epistemic hedging, contrast/causation/amplification markers, participle clauses, nominalization, and register calibration (shift chat, bedside, EHR/interdisciplinary).',
                 '- Editing & checklist: comma splices with conjunctive adverbs, indicate/suggest vs. prove, dangling participles, and manuscript quality checklist.',
                 '- Case & literature synthesis: ADHF with cardiorenal syndrome type 2 and TEER eligibility; nurse-led oncology palliative care (ENABLE) and methodological limitations.'
-            ].join(NL);
-
-            const biomedikDocumentContent = [
-                'Human Biomedicine Study Notes (15 Systems)',
-                'Francesco Emanuel Ezekiel Benaiah Salim | NIM 202621009',
-                'Nursing Student (Diploma 3): STIKES Elisabeth Semarang (Nov 2026)',
-                '',
-                '01. Cells and biochemistry: Homeostasis, planes/directions, cell organelles, tissues, glycolysis/Krebs/ETC, fluids and electrolytes.',
-                '02. Integumentary: Epidermis layers, dermis, hypodermis, glands, hair, nails, thermoregulation, vitamin D.',
-                '03. Skeletal: 206 bones, axial vs appendicular, bone cells, calcium regulation.',
-                '04. Muscular: Skeletal, smooth, cardiac muscle, sarcomeres, excitation-contraction coupling, fatigue and DOMS.',
-                '05. Joints: Fibrous, cartilaginous, and synovial joints.',
-                '06. Nervous: Neurons, glia, brain and spinal cord, cranial and spinal nerves, autonomic nervous system.',
-                '07. Special senses: Vision, hearing/vestibular balance, smell, taste, somatosensation.',
-                '08. Endocrine: Feedback loops, pituitary, thyroid/parathyroid, adrenals, pancreas, pineal, thymus, gonads.',
-                '09. Cardiovascular: Heart chambers/valves, conduction system, CO = HR x SV, vessels and circulation.',
-                '10. Hematologic: Plasma, formed elements, hemostasis/clotting, ABO and Rh blood groups.',
-                '11. Lymphatic and immune: Lymphoid organs, innate vs adaptive immunity.',
-                '12. Respiratory: Airways, alveoli, ventilation/surfactant, gas exchange and transport, respiratory control.',
-                '13. Digestive: GI tract and accessory organs, digestion and absorption.',
-                '14. Urinary: Kidneys/nephrons, filtration/reabsorption/secretion, RAAS, EPO, calcitriol.',
-                '15. Reproductive: Male and female anatomy, gametogenesis, hormonal cycles, mammary glands.'
             ].join(NL);
 
             const adsDocumentContent = [
@@ -1212,11 +1877,12 @@
             };
 
             window.downloadPsychologyFile = function (ext) {
+                const fullText = extractFullDocText('psychologyFullDoc', ext === 'md');
                 if (ext === 'pdf') {
-                    triggerBlobDownload(buildPdfBlob('Complete Summary of Psychology', psychologyDocumentContent), 'Complete_Summary_of_Psychology.pdf');
+                    triggerBlobDownload(buildPdfBlob('Comprehensive Summary of Psychology', fullText), 'Comprehensive_Psychology_Course_Summary.pdf');
                     return;
                 }
-                triggerBlobDownload(new Blob([psychologyDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Complete_Summary_of_Psychology.' + ext);
+                triggerBlobDownload(new Blob([fullText], { type: 'text/plain;charset=utf-8' }), 'Comprehensive_Psychology_Course_Summary.' + ext);
             };
 
             window.downloadEnglishFile = function (ext) {
@@ -1244,11 +1910,12 @@
             };
 
             window.downloadBiomedikFile = function (ext) {
+                const fullText = extractFullDocText('biomedikFullDoc', ext === 'md');
                 if (ext === 'pdf') {
-                    triggerBlobDownload(buildPdfBlob('Human Biomedicine Study Notes (15 Systems)', biomedikDocumentContent), 'Human_Biomedicine_Study_Notes.pdf');
+                    triggerBlobDownload(buildPdfBlob('Basic Biomedical Sciences Summary (Revised Edition)', fullText), 'Basic_Biomedical_Sciences_Summary_Revised_Edition.pdf');
                     return;
                 }
-                triggerBlobDownload(new Blob([biomedikDocumentContent], { type: 'text/plain;charset=utf-8' }), 'Human_Biomedicine_Study_Notes.' + ext);
+                triggerBlobDownload(new Blob([fullText], { type: 'text/plain;charset=utf-8' }), 'Basic_Biomedical_Sciences_Summary_Revised_Edition.' + ext);
             };
         })();
     </script>
