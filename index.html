@@ -7,7 +7,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -15,134 +15,267 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace']
                     },
                     colors: {
-                        obsidian: '#09090b',
-                        surface: '#111114',
-                        surfaceHover: '#18181d',
-                        borderSubtle: '#27272a',
+                        obsidian: '#06070a',
+                        surface: '#0e1015',
+                        surfaceElevated: '#13161d',
+                        borderSubtle: '#222631',
                         accent: '#38bdf8',
-                        accentMuted: 'rgba(56, 189, 248, 0.12)'
+                        accentIndigo: '#818cf8'
                     }
                 }
             }
         };
     </script>
     <style>
+        :root {
+            --bg-obsidian: #06070a;
+            --surface: #0e1015;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(56, 189, 248, 0.35);
+            --accent: #38bdf8;
+        }
+
         body {
-            background-color: #09090b;
+            background-color: var(--bg-obsidian);
             color: #f4f4f5;
             font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            position: relative;
         }
+
+        /* Ambient architectural background */
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+            background-size: 56px 56px;
+            mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 50%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 50%, transparent 100%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(110px);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.42;
+        }
+
+        .ambient-orb-1 {
+            width: 520px;
+            height: 520px;
+            top: -180px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.24), transparent 70%);
+        }
+
+        .ambient-orb-2 {
+            width: 480px;
+            height: 480px;
+            top: 80px;
+            right: -140px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.18), transparent 70%);
+        }
+
+        /* Navigation glass */
         .glass-nav {
-            background: rgba(9, 9, 11, 0.82);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border-bottom: 1px solid rgba(39, 39, 42, 0.75);
+            background: rgba(6, 7, 10, 0.72);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
         }
+
+        /* Premium card surfaces */
         .card-surface {
-            background-color: #111114;
-            border: 1px solid #27272a;
-            transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+            position: relative;
+            background: linear-gradient(160deg, rgba(19, 22, 29, 0.85) 0%, rgba(12, 14, 19, 0.92) 100%);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+            transition: border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.28s ease;
         }
-        .card-surface:hover {
-            border-color: #3f3f46;
-            background-color: #151519;
+
+        .card-interactive:hover {
+            border-color: var(--border-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 1px 0 0 rgba(56, 189, 248, 0.18) inset,
+                        0 20px 44px -16px rgba(0, 0, 0, 0.75),
+                        0 0 28px -10px rgba(56, 189, 248, 0.16);
         }
+
+        .metric-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.008) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .metric-card:hover {
+            border-color: rgba(56, 189, 248, 0.28);
+            background: linear-gradient(180deg, rgba(56, 189, 248, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(110deg, #ffffff 15%, #e2e8f0 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
         .pageView {
             display: none;
+            position: relative;
+            z-index: 1;
         }
+
         .pageView.active {
             display: block;
-            animation: fadeIn 0.22s ease-out;
+            animation: viewEnter 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
+
+        @keyframes viewEnter {
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
         .activeTab {
-            background-color: rgba(56, 189, 248, 0.14) !important;
-            color: #38bdf8 !important;
-            border-color: rgba(56, 189, 248, 0.45) !important;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.12)) !important;
+            color: #7dd3fc !important;
+            border-color: rgba(56, 189, 248, 0.42) !important;
+            box-shadow: 0 0 16px -6px rgba(56, 189, 248, 0.45);
         }
+
         .modalBackdrop {
             display: none;
         }
+
         .modalBackdrop.openModal {
             display: flex;
+            animation: fadeOverlay 0.2s ease-out;
         }
+
+        @keyframes fadeOverlay {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
         .hiddenBox {
             display: none;
         }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #06070a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #232732;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #333a4b;
+        }
+
         /* Full embedded document styles */
         .doc-body {
-            font-size: 0.9rem;
-            line-height: 1.72;
+            font-size: 0.92rem;
+            line-height: 1.76;
             color: #d4d4d8;
         }
         .doc-body h2 {
-            font-size: 1.25rem;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 1.3rem;
             font-weight: 700;
             color: #ffffff;
-            margin-top: 2.25rem;
-            margin-bottom: 0.85rem;
-            padding-bottom: 0.45rem;
-            border-bottom: 1px solid #27272a;
-            letter-spacing: -0.01em;
+            margin-top: 2.5rem;
+            margin-bottom: 0.95rem;
+            padding-bottom: 0.55rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+            letter-spacing: -0.015em;
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+        }
+        .doc-body h2::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 1.1em;
+            border-radius: 9999px;
+            background: linear-gradient(180deg, #38bdf8, #818cf8);
+            flex-shrink: 0;
         }
         .doc-body h3 {
-            font-size: 1rem;
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-size: 1.02rem;
             font-weight: 600;
-            color: #38bdf8;
-            margin-top: 1.4rem;
-            margin-bottom: 0.5rem;
+            color: #7dd3fc;
+            margin-top: 1.5rem;
+            margin-bottom: 0.55rem;
         }
         .doc-body p {
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.85rem;
         }
         .doc-body ul, .doc-body ol {
-            margin: 0.5rem 0 0.9rem 1.35rem;
+            margin: 0.55rem 0 1rem 1.4rem;
             padding: 0;
         }
         .doc-body ul { list-style-type: disc; }
         .doc-body ol { list-style-type: decimal; }
-        .doc-body li { margin-bottom: 0.35rem; }
+        .doc-body li { margin-bottom: 0.38rem; }
         .doc-table-wrap {
             overflow-x: auto;
-            margin: 1rem 0 1.25rem;
-            border: 1px solid #27272a;
-            border-radius: 0.75rem;
-            background: #0c0c0f;
+            margin: 1.1rem 0 1.4rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.85rem;
+            background: rgba(9, 11, 15, 0.85);
+            box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
         }
         .doc-body table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 0.83rem;
+            font-size: 0.84rem;
             text-align: left;
         }
         .doc-body th {
-            background: #18181d;
-            color: #f4f4f5;
+            background: rgba(255, 255, 255, 0.04);
+            color: #f8fafc;
             font-weight: 600;
-            padding: 0.65rem 0.85rem;
-            border-bottom: 1px solid #27272a;
+            padding: 0.72rem 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+            letter-spacing: 0.01em;
         }
         .doc-body td {
-            padding: 0.6rem 0.85rem;
-            border-bottom: 1px solid #1f1f24;
+            padding: 0.68rem 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.045);
             vertical-align: top;
             color: #d4d4d8;
         }
         .doc-body tr:last-child td { border-bottom: none; }
+        .doc-body tbody tr:hover td {
+            background: rgba(56, 189, 248, 0.03);
+        }
         .doc-fig {
-            margin: 1rem 0 1.2rem;
-            padding: 0.9rem 1.1rem;
-            border: 1px solid #27272a;
-            border-radius: 0.75rem;
-            background: #0c0c0f;
-            font-size: 0.83rem;
-            line-height: 1.65;
+            margin: 1.15rem 0 1.35rem;
+            padding: 1rem 1.25rem;
+            border: 1px solid rgba(56, 189, 248, 0.18);
+            border-radius: 0.85rem;
+            background: linear-gradient(135deg, rgba(14, 18, 26, 0.92), rgba(9, 11, 16, 0.95));
+            font-size: 0.84rem;
+            line-height: 1.68;
             color: #e4e4e7;
         }
         .doc-fig-title {
@@ -150,17 +283,17 @@
             font-size: 0.72rem;
             font-weight: 600;
             color: #38bdf8;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.05em;
             margin-bottom: 0.45rem;
         }
         .doc-callout {
-            margin: 1.25rem 0 1.5rem;
-            padding: 0.95rem 1.15rem;
+            margin: 1.35rem 0 1.6rem;
+            padding: 1rem 1.25rem;
             border-left: 3px solid #38bdf8;
-            border-radius: 0 0.75rem 0.75rem 0;
-            background: rgba(56, 189, 248, 0.07);
-            font-size: 0.85rem;
-            line-height: 1.65;
+            border-radius: 0 0.85rem 0.85rem 0;
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.02));
+            font-size: 0.86rem;
+            line-height: 1.68;
             color: #e4e4e7;
         }
         .doc-callout-title {
@@ -169,182 +302,199 @@
             font-weight: 600;
             color: #38bdf8;
             margin-bottom: 0.35rem;
+            letter-spacing: 0.04em;
         }
         .doc-toc {
-            padding: 1rem 1.2rem;
-            border: 1px solid #27272a;
-            border-radius: 0.75rem;
-            background: #0c0c0f;
-            font-size: 0.84rem;
-            line-height: 1.6;
+            padding: 1.15rem 1.35rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.85rem;
+            background: rgba(9, 11, 15, 0.85);
+            font-size: 0.85rem;
+            line-height: 1.65;
         }
-        .doc-toc p { margin-bottom: 0.3rem; }
+        .doc-toc p { margin-bottom: 0.38rem; }
         .doc-ref p {
             padding-left: 1.75rem;
             text-indent: -1.75rem;
-            margin-bottom: 0.55rem;
+            margin-bottom: 0.6rem;
             font-size: 0.85rem;
         }
         .doc-meta {
             display: grid;
             grid-template-columns: max-content 1fr;
-            gap: 0.3rem 1.25rem;
-            padding: 0.95rem 1.15rem;
-            border: 1px solid #27272a;
-            border-radius: 0.75rem;
-            background: #0c0c0f;
+            gap: 0.4rem 1.5rem;
+            padding: 1.05rem 1.25rem;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 0.85rem;
+            background: rgba(9, 11, 15, 0.85);
             font-size: 0.85rem;
-            margin: 0.9rem 0 1.25rem;
+            margin: 1rem 0 1.35rem;
         }
         .doc-meta dt {
             color: #38bdf8;
             font-family: 'JetBrains Mono', monospace;
-            font-size: 0.76rem;
+            font-size: 0.75rem;
+            align-self: center;
         }
         .doc-meta dd { color: #f4f4f5; }
         .doc-signoff {
-            margin-top: 0.75rem;
+            margin-top: 0.9rem;
             color: #f4f4f5;
             font-weight: 500;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-sky-400/20 selection:text-sky-300">
+<body class="antialiased selection:bg-sky-400/25 selection:text-sky-200">
+
+    <!-- Ambient Background Layers -->
+    <div class="bg-grid"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
 
     <!-- Top Navigation -->
     <header class="glass-nav sticky top-0 z-40">
         <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4">
             <a href="#portfolio" onclick="switchView('portfolio'); return false;" class="flex items-center gap-2.5 group shrink-0">
-                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 group-hover:scale-125 transition-transform"></span>
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-50"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-sky-400 group-hover:scale-125 transition-transform"></span>
+                </span>
                 <span class="font-mono text-sm font-semibold tracking-tight text-zinc-100">frans<span class="text-sky-400">.salim</span></span>
             </a>
 
             <nav class="hidden md:flex items-center gap-1 lg:gap-1.5 text-xs font-medium text-zinc-400">
-                <button id="navPortfolio" type="button" onclick="switchView('portfolio')" class="activeTab px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Portfolio</button>
-                <button id="navMusic" type="button" onclick="switchView('music')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Music &amp; Audio</button>
-                <button id="navBiomedik" type="button" onclick="switchView('biomedik')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Biomedicine</button>
-                <button id="navPsychology" type="button" onclick="switchView('psychology')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Psychology</button>
-                <button id="navEnglish" type="button" onclick="switchView('english')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">English Compendium</button>
-                <button id="navAds" type="button" onclick="switchView('ads')" class="px-3 py-1.5 rounded-md border border-transparent hover:text-zinc-100 transition-colors cursor-pointer">Ads &amp; Video</button>
-                <button id="navApparel" type="button" onclick="switchView('apparel')" class="ml-1 px-3.5 py-1.5 rounded-md bg-zinc-100 text-zinc-950 font-semibold hover:bg-sky-400 transition-colors cursor-pointer">Eclipse_Studio.ID</button>
-                <a href="#contact" onclick="switchView('portfolio'); setTimeout(() => { const c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 60); return false;" class="ml-1 px-3.5 py-1.5 rounded-md bg-zinc-100 text-zinc-950 font-semibold hover:bg-sky-400 transition-colors">Discord</a>
+                <button id="navPortfolio" type="button" onclick="switchView('portfolio')" class="activeTab px-3 py-1.5 rounded-lg border border-transparent hover:text-zinc-100 hover:bg-white/5 transition-all cursor-pointer">Portfolio</button>
+                <button id="navMusic" type="button" onclick="switchView('music')" class="px-3 py-1.5 rounded-lg border border-transparent hover:text-zinc-100 hover:bg-white/5 transition-all cursor-pointer">Music &amp; Audio</button>
+                <button id="navBiomedik" type="button" onclick="switchView('biomedik')" class="px-3 py-1.5 rounded-lg border border-transparent hover:text-zinc-100 hover:bg-white/5 transition-all cursor-pointer">Biomedicine</button>
+                <button id="navPsychology" type="button" onclick="switchView('psychology')" class="px-3 py-1.5 rounded-lg border border-transparent hover:text-zinc-100 hover:bg-white/5 transition-all cursor-pointer">Psychology</button>
+                <button id="navEnglish" type="button" onclick="switchView('english')" class="px-3 py-1.5 rounded-lg border border-transparent hover:text-zinc-100 hover:bg-white/5 transition-all cursor-pointer">English Compendium</button>
+                <button id="navAds" type="button" onclick="switchView('ads')" class="px-3 py-1.5 rounded-lg border border-transparent hover:text-zinc-100 hover:bg-white/5 transition-all cursor-pointer">Ads &amp; Video</button>
+                <button id="navApparel" type="button" onclick="switchView('apparel')" class="ml-1.5 px-3.5 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-semibold hover:bg-sky-400 hover:shadow-[0_0_20px_-4px_rgba(56,189,248,0.65)] transition-all cursor-pointer">Eclipse_Studio.ID</button>
+                <a href="#contact" onclick="switchView('portfolio'); setTimeout(() => { const c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 60); return false;" class="ml-1 px-3.5 py-1.5 rounded-lg border border-sky-400/35 bg-sky-400/10 text-sky-300 font-semibold hover:bg-sky-400 hover:text-zinc-950 transition-all">Discord</a>
             </nav>
 
-            <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-md border border-zinc-800 text-zinc-300 hover:bg-zinc-900">
+            <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-white/10 text-zinc-300 hover:bg-white/5 transition-colors">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
             </button>
         </div>
 
-        <div id="mobileMenu" class="hiddenBox md:hidden border-t border-zinc-800/80 bg-zinc-950/95 px-5 py-4 space-y-2 text-sm">
-            <button type="button" onclick="switchView('portfolio')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Portfolio</button>
-            <button type="button" onclick="switchView('music')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Music &amp; Audio (@franssalim122)</button>
-            <button type="button" onclick="switchView('biomedik')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Human Biomedicine Notes (15 Systems)</button>
-            <button type="button" onclick="switchView('psychology')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Complete Summary of Psychology</button>
-            <button type="button" onclick="switchView('english')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Comprehensive English Compendium (CEFR A1&ndash;C2)</button>
-            <button type="button" onclick="switchView('ads')" class="block w-full text-left py-2 text-zinc-200 hover:text-sky-400">Ads &amp; Daily Video Editing</button>
-            <button type="button" onclick="switchView('apparel')" class="block w-full text-left py-2 text-sky-400 font-medium">Eclipse_Studio.ID (Apparel &amp; Logos)</button>
-            <a href="#contact" onclick="switchView('portfolio'); setTimeout(() => { const c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 60); return false;" class="block py-2 text-sky-400 font-medium">Discord Server</a>
+        <div id="mobileMenu" class="hiddenBox md:hidden border-t border-white/10 bg-[#090b10]/95 backdrop-blur-xl px-5 py-4 space-y-1.5 text-sm">
+            <button type="button" onclick="switchView('portfolio')" class="block w-full text-left py-2 px-2 rounded-md text-zinc-200 hover:text-sky-400 hover:bg-white/5 transition-colors">Portfolio</button>
+            <button type="button" onclick="switchView('music')" class="block w-full text-left py-2 px-2 rounded-md text-zinc-200 hover:text-sky-400 hover:bg-white/5 transition-colors">Music &amp; Audio (@franssalim122)</button>
+            <button type="button" onclick="switchView('biomedik')" class="block w-full text-left py-2 px-2 rounded-md text-zinc-200 hover:text-sky-400 hover:bg-white/5 transition-colors">Human Biomedicine Notes (15 Systems)</button>
+            <button type="button" onclick="switchView('psychology')" class="block w-full text-left py-2 px-2 rounded-md text-zinc-200 hover:text-sky-400 hover:bg-white/5 transition-colors">Complete Summary of Psychology</button>
+            <button type="button" onclick="switchView('english')" class="block w-full text-left py-2 px-2 rounded-md text-zinc-200 hover:text-sky-400 hover:bg-white/5 transition-colors">Comprehensive English Compendium (CEFR A1&ndash;C2)</button>
+            <button type="button" onclick="switchView('ads')" class="block w-full text-left py-2 px-2 rounded-md text-zinc-200 hover:text-sky-400 hover:bg-white/5 transition-colors">Ads &amp; Daily Video Editing</button>
+            <button type="button" onclick="switchView('apparel')" class="block w-full text-left py-2 px-2 rounded-md text-sky-400 font-medium hover:bg-sky-400/10 transition-colors">Eclipse_Studio.ID (Apparel &amp; Logos)</button>
+            <a href="#contact" onclick="switchView('portfolio'); setTimeout(() => { const c = document.getElementById('contact'); if (c) c.scrollIntoView({ behavior: 'smooth' }); }, 60); return false;" class="block py-2 px-2 rounded-md text-sky-400 font-medium hover:bg-sky-400/10 transition-colors">Discord Server</a>
         </div>
     </header>
 
     <!-- VIEW 1: PORTFOLIO -->
     <main id="viewPortfolio" class="pageView active">
         <!-- Hero -->
-        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 border-b border-zinc-900">
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-16 sm:pt-24 sm:pb-24 border-b border-white/[0.06]">
             <div class="max-w-3xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-400 font-mono text-xs mb-6">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-sky-400/10 border border-sky-400/25 text-sky-300 font-mono text-xs mb-7 shadow-[0_0_24px_-8px_rgba(56,189,248,0.45)]">
                     <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
                     Nursing Student (D3) &bull; Music, Design &amp; Community Systems
                 </div>
 
-                <h1 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-[1.12] mb-5">
+                <h1 class="font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-gradient leading-[1.08] mb-6">
                     Francesco Emanuel Ezekiel Benaiah Salim
                 </h1>
 
-                <p class="text-base sm:text-lg text-zinc-400 leading-relaxed mb-8">
-                    Known as <span class="text-zinc-200 font-medium">Francesco</span> or <span class="text-zinc-200 font-medium">Frans</span>. Diploma 3 Nursing student at <span class="text-zinc-200 font-medium">STIKES Elisabeth Semarang</span> (NIM <span class="font-mono text-xs text-zinc-300">202621009</span>), preparing for elderly care work in Taiwan later on while creating music and drums under <span class="font-mono text-xs text-sky-400">franssalim122</span>, designing clothes, hats, and logos with <span class="font-mono text-xs text-sky-400">Eclipse_Studio.ID</span>, and running Discord bots and community servers.
+                <p class="text-base sm:text-lg text-zinc-400 leading-relaxed mb-9 max-w-2xl">
+                    Known as <span class="text-zinc-100 font-medium">Francesco</span> or <span class="text-zinc-100 font-medium">Frans</span>. Diploma 3 Nursing student at <span class="text-zinc-100 font-medium">STIKES Elisabeth Semarang</span>, preparing for elderly care work in Taiwan later on while creating music and drums under <span class="font-mono text-xs text-sky-400">franssalim122</span>, designing clothes, hats, and logos with <span class="font-mono text-xs text-sky-400">Eclipse_Studio.ID</span>, and running Discord bots and community servers.
                 </p>
 
                 <div class="flex flex-wrap items-center gap-3">
-                    <button type="button" onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })" class="px-5 py-2.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-sm hover:bg-sky-300 transition-colors cursor-pointer">
+                    <button type="button" onclick="document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })" class="px-5 py-2.5 rounded-xl bg-sky-400 text-zinc-950 font-semibold text-sm hover:bg-sky-300 shadow-[0_8px_28px_-8px_rgba(56,189,248,0.65)] transition-all cursor-pointer">
                         View Projects &amp; Notes
                     </button>
-                    <button type="button" onclick="switchView('biomedik')" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-colors cursor-pointer">
+                    <button type="button" onclick="switchView('biomedik')" class="px-4.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-200 font-medium text-sm hover:border-sky-400/40 hover:bg-white/[0.08] hover:text-white transition-all cursor-pointer">
                         Biomedicine Notes (15 Systems)
                     </button>
-                    <button type="button" onclick="switchView('psychology')" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-colors cursor-pointer">
+                    <button type="button" onclick="switchView('psychology')" class="px-4.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-200 font-medium text-sm hover:border-sky-400/40 hover:bg-white/[0.08] hover:text-white transition-all cursor-pointer">
                         Psychology Summary
                     </button>
-                    <button type="button" onclick="switchView('english')" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-medium text-sm hover:border-zinc-700 hover:bg-zinc-800/70 transition-colors cursor-pointer">
+                    <button type="button" onclick="switchView('english')" class="px-4.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-zinc-200 font-medium text-sm hover:border-sky-400/40 hover:bg-white/[0.08] hover:text-white transition-all cursor-pointer">
                         English Compendium (A1&ndash;C2)
                     </button>
                 </div>
             </div>
 
             <!-- Quick Summary Metrics -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-10 border-t border-zinc-900/90">
-                <div>
-                    <div class="font-mono text-xs text-zinc-500 mb-1">APPAREL &amp; LOGOS</div>
-                    <div class="text-xl sm:text-2xl font-bold text-white">13 Clients</div>
-                    <div class="text-xs text-zinc-400 mt-0.5">Eclipse_Studio.ID (since Jun 21, 2025)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-14 pt-10 border-t border-white/[0.06]">
+                <div class="metric-card rounded-2xl p-4 sm:p-5">
+                    <div class="font-mono text-[11px] tracking-wider text-sky-400/80 mb-1.5">APPAREL &amp; LOGOS</div>
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">13 Clients</div>
+                    <div class="text-xs text-zinc-400 mt-1">Eclipse_Studio.ID (since Jun 21, 2025)</div>
                 </div>
-                <div>
-                    <div class="font-mono text-xs text-zinc-500 mb-1">BIOMEDICINE</div>
-                    <div class="text-xl sm:text-2xl font-bold text-white">15 Systems</div>
-                    <div class="text-xs text-zinc-400 mt-0.5">D3 Nursing notes &amp; PDF export</div>
+                <div class="metric-card rounded-2xl p-4 sm:p-5">
+                    <div class="font-mono text-[11px] tracking-wider text-sky-400/80 mb-1.5">BIOMEDICINE</div>
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">15 Systems</div>
+                    <div class="text-xs text-zinc-400 mt-1">D3 Nursing notes &amp; PDF export</div>
                 </div>
-                <div>
-                    <div class="font-mono text-xs text-zinc-500 mb-1">AUDIO &amp; DRUMS</div>
-                    <div class="text-xl sm:text-2xl font-bold text-white">franssalim122</div>
-                    <div class="text-xs text-zinc-400 mt-0.5">Ableton, FL Studio, XY &amp; Foley</div>
+                <div class="metric-card rounded-2xl p-4 sm:p-5">
+                    <div class="font-mono text-[11px] tracking-wider text-sky-400/80 mb-1.5">AUDIO &amp; DRUMS</div>
+                    <div class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight">franssalim122</div>
+                    <div class="text-xs text-zinc-400 mt-1">Ableton, FL Studio, XY &amp; Foley</div>
                 </div>
-                <div>
-                    <div class="font-mono text-xs text-zinc-500 mb-1">LANGUAGES</div>
-                    <div class="text-xl sm:text-2xl font-bold text-white">3 Languages</div>
-                    <div class="text-xs text-zinc-400 mt-0.5">Indonesian, English &amp; Chinese</div>
+                <div class="metric-card rounded-2xl p-4 sm:p-5">
+                    <div class="font-mono text-[11px] tracking-wider text-sky-400/80 mb-1.5">LANGUAGES</div>
+                    <div class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">3 Languages</div>
+                    <div class="text-xs text-zinc-400 mt-1">Indonesian, English &amp; Chinese</div>
                 </div>
             </div>
         </section>
 
         <!-- About -->
-        <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                <div class="lg:col-span-5 space-y-4">
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Who I Am &amp; What I'm Working Toward</h2>
-                    <p class="text-sm text-zinc-400 leading-relaxed">
+        <section id="about" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-22 border-b border-white/[0.06]">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="font-mono text-xs text-sky-400 tracking-wider uppercase">Background</div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight">Who I Am &amp; What I'm Working Toward</h2>
+                    <p class="text-sm sm:text-[15px] text-zinc-400 leading-relaxed">
                         Quiet introvert (He/Him), calm, soft-spoken, loyal, a good listener, and someone who appreciates physical touch and close bonds. When things get messy, I can step in and make calls without panicking.
                     </p>
-                    <p class="text-sm text-zinc-400 leading-relaxed">
+                    <p class="text-sm sm:text-[15px] text-zinc-400 leading-relaxed">
                         I speak Indonesian, English, and Chinese, and I am studying D3 Nursing at STIKES Elisabeth Semarang with plans to work in elderly care in Taiwan later on. On my own time, I play drums, swim, go on adventures, play video games and chess, code, eat, read novels and comics, paint, watch movies, make and listen to music, and design clothes and hats.
                     </p>
                 </div>
 
-                <div class="lg:col-span-7 card-surface rounded-2xl p-6 sm:p-7">
-                    <h3 class="text-base font-semibold text-white mb-4">Schools</h3>
-                    <dl class="divide-y divide-zinc-800/80 text-sm">
-                        <div class="py-3 first:pt-0 flex flex-col sm:flex-row sm:justify-between gap-1">
-                            <dt class="font-mono text-xs text-sky-400">College (Current)</dt>
-                            <dd class="text-zinc-200 sm:text-right">STIKES Elisabeth Semarang &mdash; D3 Nursing (NIM 202621009)</dd>
+                <div class="lg:col-span-7 card-surface rounded-2xl p-6 sm:p-8">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="font-display text-base font-semibold text-white">Schools</h3>
+                        <span class="font-mono text-[11px] text-zinc-500 uppercase tracking-wider">Education Timeline</span>
+                    </div>
+                    <dl class="divide-y divide-white/[0.06] text-sm">
+                        <div class="py-3.5 first:pt-0 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
+                            <dt class="font-mono text-xs text-sky-400 flex items-center gap-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+                                College (Current)
+                            </dt>
+                            <dd class="text-zinc-100 font-medium sm:text-right">STIKES Elisabeth Semarang &mdash; D3 Nursing</dd>
                         </div>
-                        <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
                             <dt class="font-mono text-xs text-zinc-400">College</dt>
                             <dd class="text-zinc-300 sm:text-right">UIC College BSD &mdash; Music Production</dd>
                         </div>
-                        <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
                             <dt class="font-mono text-xs text-zinc-400">High School</dt>
                             <dd class="text-zinc-300 sm:text-right">Secondary Bogor Montessori School</dd>
                         </div>
-                        <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
                             <dt class="font-mono text-xs text-zinc-400">Elementary</dt>
                             <dd class="text-zinc-300 sm:text-right">Marsudirini Senior High School (Elementary), Laurel Springs School &amp; Abeka Academy</dd>
                         </div>
-                        <div class="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
                             <dt class="font-mono text-xs text-zinc-400">Kindergarten</dt>
                             <dd class="text-zinc-300 sm:text-right">Fli &amp; Flo Kidz Club</dd>
                         </div>
-                        <div class="py-3 last:pb-0 flex flex-col sm:flex-row sm:justify-between gap-1">
+                        <div class="py-3.5 last:pb-0 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
                             <dt class="font-mono text-xs text-zinc-400">Preschool</dt>
                             <dd class="text-zinc-300 sm:text-right">Montessori School</dd>
                         </div>
@@ -354,44 +504,47 @@
         </section>
 
         <!-- Experience -->
-        <section id="experience" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
-            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-8">Experience</h2>
+        <section id="experience" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-22 border-b border-white/[0.06]">
+            <div class="mb-9">
+                <div class="font-mono text-xs text-sky-400 tracking-wider uppercase mb-2">Track Record</div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Experience</h2>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="card-surface rounded-xl p-6">
-                    <div class="flex items-start justify-between gap-3 mb-2">
-                        <h3 class="text-base font-semibold text-white">Eclipse_Studio.ID</h3>
-                        <button type="button" onclick="switchView('apparel')" class="font-mono text-xs text-sky-400 hover:underline shrink-0 cursor-pointer">Notes &rarr;</button>
+                <div class="card-surface card-interactive rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start justify-between gap-3 mb-2.5">
+                        <h3 class="font-display text-lg font-semibold text-white">Eclipse_Studio.ID</h3>
+                        <button type="button" onclick="switchView('apparel')" class="font-mono text-xs text-sky-400 hover:text-sky-300 transition-colors shrink-0 cursor-pointer">Notes &rarr;</button>
                     </div>
                     <p class="text-sm text-zinc-400 leading-relaxed">
                         Started June 21, 2025 with 13 clients so far for custom clothes, hats, front and back t-shirts, and logos, plus Discord bots when people ask.
                     </p>
                 </div>
 
-                <div class="card-surface rounded-xl p-6">
-                    <div class="flex items-start justify-between gap-3 mb-2">
-                        <h3 class="text-base font-semibold text-white">Music &amp; Drums (franssalim122)</h3>
-                        <button type="button" onclick="switchView('music')" class="font-mono text-xs text-sky-400 hover:underline shrink-0 cursor-pointer">Notes &rarr;</button>
+                <div class="card-surface card-interactive rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start justify-between gap-3 mb-2.5">
+                        <h3 class="font-display text-lg font-semibold text-white">Music &amp; Drums (franssalim122)</h3>
+                        <button type="button" onclick="switchView('music')" class="font-mono text-xs text-sky-400 hover:text-sky-300 transition-colors shrink-0 cursor-pointer">Notes &rarr;</button>
                     </div>
                     <p class="text-sm text-zinc-400 leading-relaxed">
                         Arrangement, mixing, XY stereo mics, and Foley in Ableton Live and FL Studio, plus drum covers, sticking clips, and songs under franssalim122.
                     </p>
                 </div>
 
-                <div class="card-surface rounded-xl p-6">
-                    <div class="flex items-start justify-between gap-3 mb-2">
-                        <h3 class="text-base font-semibold text-white">Ads &amp; Daily Video Edits</h3>
-                        <button type="button" onclick="switchView('ads')" class="font-mono text-xs text-sky-400 hover:underline shrink-0 cursor-pointer">Notes &rarr;</button>
+                <div class="card-surface card-interactive rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start justify-between gap-3 mb-2.5">
+                        <h3 class="font-display text-lg font-semibold text-white">Ads &amp; Daily Video Edits</h3>
+                        <button type="button" onclick="switchView('ads')" class="font-mono text-xs text-sky-400 hover:text-sky-300 transition-colors shrink-0 cursor-pointer">Notes &rarr;</button>
                     </div>
                     <p class="text-sm text-zinc-400 leading-relaxed">
                         Helped with ads for family businesses (housing and psychology center) during high school, editing company videos daily and posting on Instagram.
                     </p>
                 </div>
 
-                <div class="card-surface rounded-xl p-6">
-                    <div class="flex items-start justify-between gap-3 mb-2">
-                        <h3 class="text-base font-semibold text-white">Discord Bots &amp; Servers</h3>
-                        <span class="font-mono text-xs text-zinc-500 shrink-0">2024&ndash;Present</span>
+                <div class="card-surface card-interactive rounded-2xl p-6 sm:p-7">
+                    <div class="flex items-start justify-between gap-3 mb-2.5">
+                        <h3 class="font-display text-lg font-semibold text-white">Discord Bots &amp; Servers</h3>
+                        <span class="font-mono text-xs text-zinc-400 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/10 shrink-0">2024&ndash;Present</span>
                     </div>
                     <p class="text-sm text-zinc-400 leading-relaxed">
                         Built and set up Discord bots (including AEGIS Bot in Python with discord.py and SQLite), moderation/anti-raid tools, YAML configs, and servers.
@@ -401,190 +554,196 @@
         </section>
 
         <!-- Projects & Study Notes -->
-        <section id="projects" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight">Projects &amp; Notes</h2>
+        <section id="projects" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-22 border-b border-white/[0.06]">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-9">
+                <div>
+                    <div class="font-mono text-xs text-sky-400 tracking-wider uppercase mb-2">Library</div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Projects &amp; Notes</h2>
+                </div>
 
                 <div class="flex flex-wrap gap-1.5">
-                    <button type="button" data-filter="all" class="filterBtn activeTab px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">All</button>
-                    <button type="button" data-filter="music" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Music</button>
-                    <button type="button" data-filter="design" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Design &amp; Video</button>
-                    <button type="button" data-filter="tech" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Bots &amp; Code</button>
-                    <button type="button" data-filter="academic" class="filterBtn px-3 py-1.5 rounded-md text-xs font-mono bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white transition-colors cursor-pointer">Study Notes</button>
+                    <button type="button" data-filter="all" class="filterBtn activeTab px-3.5 py-1.5 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/10 text-zinc-300 hover:text-white transition-all cursor-pointer">All</button>
+                    <button type="button" data-filter="music" class="filterBtn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/10 text-zinc-300 hover:text-white transition-all cursor-pointer">Music</button>
+                    <button type="button" data-filter="design" class="filterBtn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/10 text-zinc-300 hover:text-white transition-all cursor-pointer">Design &amp; Video</button>
+                    <button type="button" data-filter="tech" class="filterBtn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/10 text-zinc-300 hover:text-white transition-all cursor-pointer">Bots &amp; Code</button>
+                    <button type="button" data-filter="academic" class="filterBtn px-3.5 py-1.5 rounded-lg text-xs font-mono bg-white/[0.03] border border-white/10 text-zinc-300 hover:text-white transition-all cursor-pointer">Study Notes</button>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <article data-category="music" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="music" class="projectCard card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-400 mb-2">@FRANSSALIM122</div>
-                        <h3 class="text-lg font-semibold text-white mb-2">DAW Mixing, Arrangement &amp; XY</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        <div class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3">@FRANSSALIM122</div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-2">DAW Mixing, Arrangement &amp; XY</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                             Ableton Live and FL Studio sessions, gain staging, EQ/compression, mashups, remixes, and coincident XY stereo mic notes.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
-                        <button type="button" onclick="switchView('music')" class="text-sky-400 hover:underline cursor-pointer">Open page &rarr;</button>
-                        <button type="button" data-project="musicprod" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">Details</button>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.06] text-xs font-mono">
+                        <button type="button" onclick="switchView('music')" class="text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">Open page &rarr;</button>
+                        <button type="button" data-project="musicprod" class="modalTrigger text-zinc-400 hover:text-white transition-colors cursor-pointer">Details</button>
                     </div>
                 </article>
 
-                <article data-category="music" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="music" class="projectCard card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-400 mb-2">@FRANSSALIM122</div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Foley, Drums &amp; Songs</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        <div class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3">@FRANSSALIM122</div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-2">Foley, Drums &amp; Songs</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                             Foley recordings lined up with picture, drum covers and sticking practice, and songwriting ideas.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
-                        <button type="button" onclick="downloadMusicFile('pdf')" class="text-sky-400 hover:underline cursor-pointer">Download PDF &darr;</button>
-                        <button type="button" data-project="audio" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">Details</button>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.06] text-xs font-mono">
+                        <button type="button" onclick="downloadMusicFile('pdf')" class="text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">Download PDF &darr;</button>
+                        <button type="button" data-project="audio" class="modalTrigger text-zinc-400 hover:text-white transition-colors cursor-pointer">Details</button>
                     </div>
                 </article>
 
-                <article data-category="design" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="design" class="projectCard card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-400 mb-2">ECLIPSE_STUDIO.ID &bull; 13 CLIENTS</div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Clothes, Hats, T-Shirts &amp; Logos</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        <div class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3">ECLIPSE_STUDIO.ID &bull; 13 CLIENTS</div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-2">Clothes, Hats, T-Shirts &amp; Logos</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                             Custom clothes, hats, front and back t-shirts, and logos made since June 21, 2025, plus painting.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
-                        <button type="button" onclick="switchView('apparel')" class="text-sky-400 hover:underline cursor-pointer">Open page &rarr;</button>
-                        <button type="button" data-project="tshirt" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">Details</button>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.06] text-xs font-mono">
+                        <button type="button" onclick="switchView('apparel')" class="text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">Open page &rarr;</button>
+                        <button type="button" data-project="tshirt" class="modalTrigger text-zinc-400 hover:text-white transition-colors cursor-pointer">Details</button>
                     </div>
                 </article>
 
-                <article data-category="design" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="design" class="projectCard card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-400 mb-2">ADS &amp; INSTAGRAM</div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Daily Video Edits &amp; Business Ads</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        <div class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3">ADS &amp; INSTAGRAM</div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-2">Daily Video Edits &amp; Business Ads</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                             Promotional visuals, daily company video cuts, and Instagram posts for family businesses.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
-                        <button type="button" onclick="switchView('ads')" class="text-sky-400 hover:underline cursor-pointer">Open page &rarr;</button>
-                        <button type="button" data-project="ads" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">Details</button>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.06] text-xs font-mono">
+                        <button type="button" onclick="switchView('ads')" class="text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">Open page &rarr;</button>
+                        <button type="button" data-project="ads" class="modalTrigger text-zinc-400 hover:text-white transition-colors cursor-pointer">Details</button>
                     </div>
                 </article>
 
-                <article data-category="tech" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="tech" class="projectCard card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-400 mb-2">PYTHON &bull; DISCORD.PY &bull; SQLITE</div>
-                        <h3 class="text-lg font-semibold text-white mb-2">AEGIS Bot &amp; Community Servers</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        <div class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3">PYTHON &bull; DISCORD.PY &bull; SQLITE</div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-2">AEGIS Bot &amp; Community Servers</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                             Moderation, anti-raid, anti-nuke, ticket systems, and server configuration.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
-                        <button type="button" data-project="servers" class="modalTrigger text-sky-400 hover:underline cursor-pointer">Details &rarr;</button>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.06] text-xs font-mono">
+                        <button type="button" data-project="servers" class="modalTrigger text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">Details &rarr;</button>
                         <span class="text-zinc-500">2024&ndash;Present</span>
                     </div>
                 </article>
 
-                <article data-category="tech" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="tech" class="projectCard card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-400 mb-2">PYTHON &bull; JS &bull; P5/ML5</div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Data Charts, ML Sketches &amp; Chat</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        <div class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3">PYTHON &bull; JS &bull; P5/ML5</div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-2">Data Charts, ML Sketches &amp; Chat</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                             Pandas and Matplotlib charts, p5.js and ml5.js experiments, and a character chat web app.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
-                        <button type="button" data-project="aiweb" class="modalTrigger text-sky-400 hover:underline cursor-pointer">Details &rarr;</button>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.06] text-xs font-mono">
+                        <button type="button" data-project="aiweb" class="modalTrigger text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">Details &rarr;</button>
                         <span class="text-zinc-500">Prototypes</span>
                     </div>
                 </article>
 
-                <article data-category="academic" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="academic" class="projectCard card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-400 mb-2">STIKES ELISABETH &bull; 15 SYSTEMS</div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Human Biomedicine Study Notes</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        <div class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3">STIKES ELISABETH &bull; 15 SYSTEMS</div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-2">Human Biomedicine Study Notes</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                             D3 Nursing notes on cells, biochemistry, and all 15 body systems with PDF, TXT, and MD downloads.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
-                        <button type="button" onclick="switchView('biomedik')" class="text-sky-400 hover:underline cursor-pointer">Open &amp; download &rarr;</button>
-                        <button type="button" data-project="academic" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">Details</button>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.06] text-xs font-mono">
+                        <button type="button" onclick="switchView('biomedik')" class="text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">Open &amp; download &rarr;</button>
+                        <button type="button" data-project="academic" class="modalTrigger text-zinc-400 hover:text-white transition-colors cursor-pointer">Details</button>
                     </div>
                 </article>
 
-                <article data-category="academic" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="academic" class="projectCard card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-400 mb-2">STIKES ELISABETH &bull; 12 CHAPTERS</div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Complete Summary of Psychology</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        <div class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3">STIKES ELISABETH &bull; 12 CHAPTERS</div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-2">Complete Summary of Psychology</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                             Twelve chapters linking psychology with holistic nursing care, glossary, and references.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
-                        <button type="button" onclick="switchView('psychology')" class="text-sky-400 hover:underline cursor-pointer">Open &amp; download &rarr;</button>
-                        <button type="button" data-project="psychology" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">Details</button>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.06] text-xs font-mono">
+                        <button type="button" onclick="switchView('psychology')" class="text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">Open &amp; download &rarr;</button>
+                        <button type="button" data-project="psychology" class="modalTrigger text-zinc-400 hover:text-white transition-colors cursor-pointer">Details</button>
                     </div>
                 </article>
 
-                <article data-category="academic" class="projectCard card-surface rounded-xl p-6 flex flex-col justify-between">
+                <article data-category="academic" class="projectCard card-surface card-interactive rounded-2xl p-6 flex flex-col justify-between">
                     <div>
-                        <div class="font-mono text-xs text-sky-400 mb-2">STIKES ELISABETH &bull; CEFR A1&ndash;C2</div>
-                        <h3 class="text-lg font-semibold text-white mb-2">Comprehensive English Compendium</h3>
-                        <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                        <div class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3">STIKES ELISABETH &bull; CEFR A1&ndash;C2</div>
+                        <h3 class="font-display text-lg font-semibold text-white mb-2">Comprehensive English Compendium</h3>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-5">
                             24-page nursing English guide covering A1&ndash;A2 ward basics and vital signs, B1&ndash;B2 SBAR and procedures, and C1&ndash;C2 academic discourse and case/literature analysis.
                         </p>
                     </div>
-                    <div class="flex items-center justify-between pt-3 border-t border-zinc-800/80 text-xs font-mono">
-                        <button type="button" onclick="switchView('english')" class="text-sky-400 hover:underline cursor-pointer">Open &amp; download &rarr;</button>
-                        <button type="button" data-project="english" class="modalTrigger text-zinc-400 hover:text-white cursor-pointer">Details</button>
+                    <div class="flex items-center justify-between pt-3.5 border-t border-white/[0.06] text-xs font-mono">
+                        <button type="button" onclick="switchView('english')" class="text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">Open &amp; download &rarr;</button>
+                        <button type="button" data-project="english" class="modalTrigger text-zinc-400 hover:text-white transition-colors cursor-pointer">Details</button>
                     </div>
                 </article>
             </div>
         </section>
 
         <!-- Skills & Hobbies -->
-        <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 border-b border-zinc-900">
-            <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-8">Skills &amp; Hobbies</h2>
+        <section id="skills" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-22 border-b border-white/[0.06]">
+            <div class="mb-9">
+                <div class="font-mono text-xs text-sky-400 tracking-wider uppercase mb-2">Capabilities</div>
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">Skills &amp; Hobbies</h2>
+            </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="card-surface rounded-xl p-5">
-                    <h3 class="text-sm font-semibold text-sky-400 font-mono mb-3">Music &amp; Audio</h3>
-                    <ul class="space-y-2 text-xs text-zinc-300">
-                        <li>Personal account: franssalim122</li>
-                        <li>Drums, sticking, covers &amp; songs</li>
-                        <li>Ableton Live &amp; FL Studio</li>
-                        <li>XY stereo mics &amp; Foley</li>
+                <div class="card-surface rounded-2xl p-6">
+                    <h3 class="text-xs font-semibold text-sky-400 font-mono uppercase tracking-wider mb-4">Music &amp; Audio</h3>
+                    <ul class="space-y-2.5 text-sm text-zinc-300">
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Personal account: franssalim122</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Drums, sticking, covers &amp; songs</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Ableton Live &amp; FL Studio</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>XY stereo mics &amp; Foley</span></li>
                     </ul>
                 </div>
 
-                <div class="card-surface rounded-xl p-5">
-                    <h3 class="text-sm font-semibold text-sky-400 font-mono mb-3">Apparel &amp; Visuals</h3>
-                    <ul class="space-y-2 text-xs text-zinc-300">
-                        <li>Eclipse_Studio.ID (13 clients)</li>
-                        <li>Clothes, hats, t-shirts &amp; logos</li>
-                        <li>Canva Pro &amp; painting</li>
-                        <li>Ads &amp; daily video edits</li>
+                <div class="card-surface rounded-2xl p-6">
+                    <h3 class="text-xs font-semibold text-sky-400 font-mono uppercase tracking-wider mb-4">Apparel &amp; Visuals</h3>
+                    <ul class="space-y-2.5 text-sm text-zinc-300">
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Eclipse_Studio.ID (13 clients)</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Clothes, hats, t-shirts &amp; logos</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Canva Pro &amp; painting</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Ads &amp; daily video edits</span></li>
                     </ul>
                 </div>
 
-                <div class="card-surface rounded-xl p-5">
-                    <h3 class="text-sm font-semibold text-sky-400 font-mono mb-3">Code &amp; Bots</h3>
-                    <ul class="space-y-2 text-xs text-zinc-300">
-                        <li>Python, Java, HTML/CSS, JS</li>
-                        <li>AEGIS Bot, discord.py, SQLite, YAML</li>
-                        <li>Pandas, Matplotlib, p5/ml5</li>
-                        <li>VS Code &amp; IDLE</li>
+                <div class="card-surface rounded-2xl p-6">
+                    <h3 class="text-xs font-semibold text-sky-400 font-mono uppercase tracking-wider mb-4">Code &amp; Bots</h3>
+                    <ul class="space-y-2.5 text-sm text-zinc-300">
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Python, Java, HTML/CSS, JS</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>AEGIS Bot, discord.py, SQLite, YAML</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Pandas, Matplotlib, p5/ml5</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>VS Code &amp; IDLE</span></li>
                     </ul>
                 </div>
 
-                <div class="card-surface rounded-xl p-5">
-                    <h3 class="text-sm font-semibold text-sky-400 font-mono mb-3">Nursing &amp; Hobbies</h3>
-                    <ul class="space-y-2 text-xs text-zinc-300">
-                        <li>D3 Nursing &bull; Taiwan elderly care goal</li>
-                        <li>Indonesian, English &amp; Chinese</li>
-                        <li>Swimming, chess, adventuring</li>
-                        <li>Novels, comics, movies &amp; games</li>
+                <div class="card-surface rounded-2xl p-6">
+                    <h3 class="text-xs font-semibold text-sky-400 font-mono uppercase tracking-wider mb-4">Nursing &amp; Hobbies</h3>
+                    <ul class="space-y-2.5 text-sm text-zinc-300">
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>D3 Nursing &bull; Taiwan elderly care goal</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Indonesian, English &amp; Chinese</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Swimming, chess, adventuring</span></li>
+                        <li class="flex items-start gap-2"><span class="text-sky-400 mt-1 text-[8px]">&#9679;</span><span>Novels, comics, movies &amp; games</span></li>
                     </ul>
                 </div>
             </div>
@@ -592,17 +751,18 @@
 
         <!-- Discord Contact -->
         <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
-            <div class="card-surface rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div class="card-surface rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 overflow-hidden" style="background: linear-gradient(135deg, rgba(16, 24, 39, 0.9) 0%, rgba(12, 14, 20, 0.96) 60%, rgba(56, 189, 248, 0.12) 100%);">
                 <div class="max-w-xl">
-                    <h2 class="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+                    <div class="font-mono text-xs text-sky-400 tracking-wider uppercase mb-2">Connect</div>
+                    <h2 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
                         Find me on Discord
                     </h2>
-                    <p class="text-sm text-zinc-400 leading-relaxed">
-                        Hop into the server for <span class="text-zinc-200 font-medium">Eclipse_Studio.ID</span> custom clothes, hats, or logos, <span class="text-zinc-200 font-medium">franssalim122</span> music and drum work, bots and servers, or study notes.
+                    <p class="text-sm sm:text-[15px] text-zinc-400 leading-relaxed">
+                        Hop into the server for <span class="text-zinc-100 font-medium">Eclipse_Studio.ID</span> custom clothes, hats, or logos, <span class="text-zinc-100 font-medium">franssalim122</span> music and drum work, bots and servers, or study notes.
                     </p>
                 </div>
 
-                <a href="https://discord.gg/95ACNd3aQA" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-sm text-center hover:bg-sky-300 transition-colors shrink-0">
+                <a href="https://discord.gg/95ACNd3aQA" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-sky-400 text-zinc-950 font-semibold text-sm text-center hover:bg-sky-300 shadow-[0_10px_30px_-8px_rgba(56,189,248,0.65)] transition-all shrink-0">
                     Join Discord Server
                 </a>
             </div>
@@ -612,27 +772,27 @@
     <!-- VIEW 2: MUSIC & AUDIO -->
     <section id="viewMusic" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
                 &larr; Back to Portfolio
             </button>
             <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadMusicFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadMusicFile('pdf')" class="px-4 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 shadow-[0_6px_18px_-6px_rgba(56,189,248,0.6)] transition-all cursor-pointer">
                     Download PDF &darr;
                 </button>
-                <button type="button" onclick="downloadMusicFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadMusicFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 font-mono text-xs hover:border-sky-400/40 transition-all cursor-pointer">
                     Download TXT &darr;
                 </button>
-                <button type="button" onclick="downloadMusicFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadMusicFile('md')" class="px-3.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 font-mono text-xs hover:border-sky-400/40 transition-all cursor-pointer">
                     Download MD &darr;
                 </button>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10">
+        <article class="card-surface rounded-3xl p-6 sm:p-11">
             <div id="musicFullDoc" class="doc-body">
-                <div class="border-b border-zinc-800 pb-6 mb-6">
+                <div class="border-b border-white/[0.08] pb-6 mb-6">
                     <div class="font-mono text-xs text-sky-400 mb-2">ACADEMIC &amp; PORTFOLIO SUMMARY PUBLIC PORTFOLIO EDITION</div>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
                         Music &amp; Audio Summary: Production, Recording, Mixing, and Sound Design
                     </h1>
                     <p class="text-sm text-zinc-300 mb-4">Compiled from Music Production Studies at UIC College BSD (@franssalim122)</p>
@@ -759,27 +919,27 @@
     <!-- VIEW 3: BIOMEDICINE -->
     <section id="viewBiomedik" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
                 &larr; Back to Portfolio
             </button>
             <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadBiomedikFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadBiomedikFile('pdf')" class="px-4 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 shadow-[0_6px_18px_-6px_rgba(56,189,248,0.6)] transition-all cursor-pointer">
                     Download PDF &darr;
                 </button>
-                <button type="button" onclick="downloadBiomedikFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadBiomedikFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 font-mono text-xs hover:border-sky-400/40 transition-all cursor-pointer">
                     Download TXT &darr;
                 </button>
-                <button type="button" onclick="downloadBiomedikFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadBiomedikFile('md')" class="px-3.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 font-mono text-xs hover:border-sky-400/40 transition-all cursor-pointer">
                     Download MD &darr;
                 </button>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10">
+        <article class="card-surface rounded-3xl p-6 sm:p-11">
             <div id="biomedikFullDoc" class="doc-body">
-                <div class="border-b border-zinc-800 pb-6 mb-6">
+                <div class="border-b border-white/[0.08] pb-6 mb-6">
                     <div class="font-mono text-xs text-sky-400 mb-2">ACADEMIC SUMMARY PUBLIC PORTFOLIO EDITION</div>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-4">
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight mb-4">
                         Basic Biomedical Sciences Summary: Human Anatomy, Physiology, and Biochemistry
                     </h1>
                     <dl class="doc-meta">
@@ -1183,35 +1343,33 @@
     <!-- VIEW 4: PSYCHOLOGY -->
     <section id="viewPsychology" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
                 &larr; Back to Portfolio
             </button>
             <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadPsychologyFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadPsychologyFile('pdf')" class="px-4 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 shadow-[0_6px_18px_-6px_rgba(56,189,248,0.6)] transition-all cursor-pointer">
                     Download PDF &darr;
                 </button>
-                <button type="button" onclick="downloadPsychologyFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadPsychologyFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 font-mono text-xs hover:border-sky-400/40 transition-all cursor-pointer">
                     Download TXT &darr;
                 </button>
-                <button type="button" onclick="downloadPsychologyFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadPsychologyFile('md')" class="px-3.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 font-mono text-xs hover:border-sky-400/40 transition-all cursor-pointer">
                     Download MD &darr;
                 </button>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10">
+        <article class="card-surface rounded-3xl p-6 sm:p-11">
             <div id="psychologyFullDoc" class="doc-body">
-                <div class="border-b border-zinc-800 pb-6 mb-6">
+                <div class="border-b border-white/[0.08] pb-6 mb-6">
                     <div class="font-mono text-xs text-sky-400 mb-2">INTEGRATED ACADEMIC COMPENDIUM &bull; 13 LECTURE MODULES</div>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
                         COMPREHENSIVE SUMMARY OF PSYCHOLOGY: FOUNDATIONS, COGNITIVE PROCESSES, AND CLINICAL APPLICATIONS
                     </h1>
                     <p class="text-sm text-zinc-300 mb-4">Integrated Academic Compendium Based on 13 Lecture Modules by Ryan Oktriansyah, S.Psi., M.Psi., Psikolog</p>
                     <dl class="doc-meta">
                         <dt>Prepared By</dt>
                         <dd>Francesco Emanuel Ezekiel Benaiah Salim</dd>
-                        <dt>Student ID (NIM)</dt>
-                        <dd>202621009</dd>
                         <dt>Study Program</dt>
                         <dd>D3 Nursing (D3 Keperawatan)</dd>
                         <dt>Institution</dt>
@@ -1356,35 +1514,33 @@
     <!-- VIEW 5: COMPREHENSIVE ENGLISH COMPENDIUM -->
     <section id="viewEnglish" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
                 &larr; Back to Portfolio
             </button>
             <div class="flex flex-wrap gap-2">
-                <button type="button" onclick="downloadEnglishFile('pdf')" class="px-3.5 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadEnglishFile('pdf')" class="px-4 py-1.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-xs hover:bg-sky-300 shadow-[0_6px_18px_-6px_rgba(56,189,248,0.6)] transition-all cursor-pointer">
                     Download PDF &darr;
                 </button>
-                <button type="button" onclick="downloadEnglishFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadEnglishFile('txt')" class="px-3.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 font-mono text-xs hover:border-sky-400/40 transition-all cursor-pointer">
                     Download TXT &darr;
                 </button>
-                <button type="button" onclick="downloadEnglishFile('md')" class="px-3.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-zinc-200 font-mono text-xs hover:border-zinc-700 transition-colors cursor-pointer">
+                <button type="button" onclick="downloadEnglishFile('md')" class="px-3.5 py-1.5 rounded-lg bg-white/[0.04] border border-white/10 text-zinc-200 font-mono text-xs hover:border-sky-400/40 transition-all cursor-pointer">
                     Download MD &darr;
                 </button>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10">
+        <article class="card-surface rounded-3xl p-6 sm:p-11">
             <div id="englishFullDoc" class="doc-body">
-                <div class="border-b border-zinc-800 pb-6 mb-6">
+                <div class="border-b border-white/[0.08] pb-6 mb-6">
                     <div class="font-mono text-xs text-sky-400 mb-2">CEFR A1 TO C2 GUIDE &bull; STIKES ELISABETH SEMARANG &bull; DECEMBER 2026</div>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
                         COMPREHENSIVE ENGLISH COMPENDIUM: GRAMMAR, ACADEMIC DISCOURSE, AND CLINICAL COMMUNICATION
                     </h1>
                     <p class="text-sm text-zinc-300 mb-4">A Practical CEFR A1 to C2 Guide for Nursing Students</p>
                     <dl class="doc-meta">
                         <dt>Author</dt>
                         <dd>Francesco Emanuel Ezekiel Benaiah Salim</dd>
-                        <dt>Student Identification Number (NIM)</dt>
-                        <dd>202621009</dd>
                         <dt>Study Program</dt>
                         <dd>Diploma III in Nursing (D3 Keperawatan)</dd>
                         <dt>Institution</dt>
@@ -1592,16 +1748,16 @@
     <!-- VIEW 6: ADS & VIDEO -->
     <section id="viewAds" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
                 &larr; Back to Portfolio
             </button>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10">
+        <article class="card-surface rounded-3xl p-6 sm:p-11">
             <div class="doc-body">
-                <div class="border-b border-zinc-800 pb-6 mb-6">
+                <div class="border-b border-white/[0.08] pb-6 mb-6">
                     <div class="font-mono text-xs text-sky-400 mb-2">MEDIA &amp; PROMOTION &bull; HIGH SCHOOL EXPERIENCE</div>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
                         Ads &amp; Daily Video Editing
                     </h1>
                     <p class="text-sm text-zinc-300 mb-4">Promotional visuals, daily company video cuts, and Instagram posting for both family businesses.</p>
@@ -1665,27 +1821,27 @@
     <!-- VIEW 7: ECLIPSE_STUDIO.ID -->
     <section id="viewApparel" class="pageView max-w-5xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:underline cursor-pointer">
+            <button type="button" onclick="switchView('portfolio')" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-sky-300 transition-colors cursor-pointer">
                 &larr; Back to Portfolio
             </button>
             <div class="flex flex-wrap gap-2">
-                <a href="https://discord.gg/95ACNd3aQA" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-zinc-100 text-zinc-950 font-semibold text-xs hover:bg-sky-400 transition-colors">
+                <a href="https://discord.gg/95ACNd3aQA" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-lg bg-zinc-100 text-zinc-950 font-semibold text-xs hover:bg-sky-400 transition-all">
                     Discord
                 </a>
-                <a href="https://www.instagram.com/eclipse_studio.id?dmpr=azBoeXVudzdmd2gw" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 font-semibold text-xs hover:border-sky-400 hover:text-sky-400 transition-colors">
+                <a href="https://www.instagram.com/eclipse_studio.id?dmpr=azBoeXVudzdmd2gw" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-lg bg-white/[0.04] border border-white/15 text-zinc-100 font-semibold text-xs hover:border-sky-400 hover:text-sky-400 transition-all">
                     Instagram DM
                 </a>
-                <a href="mailto:francescosalim122.work@gmail.com" class="px-4 py-1.5 rounded-md bg-zinc-900 border border-zinc-700 text-zinc-100 font-semibold text-xs hover:border-sky-400 hover:text-sky-400 transition-colors">
+                <a href="mailto:francescosalim122.work@gmail.com" class="px-4 py-1.5 rounded-lg bg-white/[0.04] border border-white/15 text-zinc-100 font-semibold text-xs hover:border-sky-400 hover:text-sky-400 transition-all">
                     Email
                 </a>
             </div>
         </div>
 
-        <article class="card-surface rounded-2xl p-6 sm:p-10">
+        <article class="card-surface rounded-3xl p-6 sm:p-11">
             <div class="doc-body">
-                <div class="border-b border-zinc-800 pb-6 mb-6">
+                <div class="border-b border-white/[0.08] pb-6 mb-6">
                     <div class="font-mono text-xs text-sky-400 mb-2">PERSONAL SHOP &bull; SINCE JUNE 21, 2025</div>
-                    <h1 class="text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+                    <h1 class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight mb-3">
                         Eclipse_Studio.ID (Apparel &amp; Logos)
                     </h1>
                     <p class="text-sm text-zinc-300 mb-4">Custom clothes, hats, front and back t-shirts, and logos made for 13 clients so far.</p>
@@ -1739,19 +1895,19 @@
                     <li>We lock in the concept, review the draft, and finalize your design.</li>
                 </ol>
 
-                <div class="mt-8 pt-6 border-t border-zinc-800 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+                <div class="mt-8 pt-6 border-t border-white/[0.08] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
                     <div>
-                        <div class="text-sm font-semibold text-white">Ready to start a custom design?</div>
+                        <div class="font-display text-base font-semibold text-white">Ready to start a custom design?</div>
                         <div class="text-xs text-zinc-400 mt-0.5">Contact directly on Discord, Instagram DM, or email for Eclipse_Studio.ID orders.</div>
                     </div>
                     <div class="flex flex-wrap gap-2.5 shrink-0">
-                        <a href="https://discord.gg/95ACNd3aQA" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-sky-400 text-zinc-950 font-semibold text-sm hover:bg-sky-300 transition-colors">
+                        <a href="https://discord.gg/95ACNd3aQA" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-sky-400 text-zinc-950 font-semibold text-sm hover:bg-sky-300 shadow-[0_8px_22px_-8px_rgba(56,189,248,0.6)] transition-all">
                             Join Discord Server
                         </a>
-                        <a href="https://www.instagram.com/eclipse_studio.id?dmpr=azBoeXVudzdmd2gw" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 font-semibold text-sm hover:border-sky-400 hover:text-sky-400 transition-colors">
+                        <a href="https://www.instagram.com/eclipse_studio.id?dmpr=azBoeXVudzdmd2gw" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-zinc-100 font-semibold text-sm hover:border-sky-400 hover:text-sky-400 transition-all">
                             DM on Instagram
                         </a>
-                        <a href="mailto:francescosalim122.work@gmail.com" class="px-5 py-2.5 rounded-lg bg-zinc-900 border border-zinc-700 text-zinc-100 font-semibold text-sm hover:border-sky-400 hover:text-sky-400 transition-colors">
+                        <a href="mailto:francescosalim122.work@gmail.com" class="px-5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-zinc-100 font-semibold text-sm hover:border-sky-400 hover:text-sky-400 transition-all">
                             Send Email
                         </a>
                     </div>
@@ -1761,16 +1917,16 @@
     </section>
 
     <!-- PROJECT DETAILS MODAL -->
-    <div id="projectModal" class="modalBackdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
-        <div class="card-surface rounded-2xl max-w-lg w-full p-6 sm:p-7 relative">
-            <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-zinc-800 cursor-pointer">
+    <div id="projectModal" class="modalBackdrop fixed inset-0 z-50 bg-black/75 backdrop-blur-md items-center justify-center p-4">
+        <div class="card-surface rounded-2xl max-w-lg w-full p-6 sm:p-8 relative shadow-2xl">
+            <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer">
                 &#10005;
             </button>
-            <div id="modalTag" class="font-mono text-xs text-sky-400 mb-2"></div>
-            <h3 id="modalTitle" class="text-xl font-bold text-white mb-3"></h3>
-            <p id="modalDesc" class="text-sm text-zinc-300 leading-relaxed mb-5"></p>
+            <div id="modalTag" class="inline-block font-mono text-[11px] text-sky-300 bg-sky-400/10 border border-sky-400/20 px-2.5 py-0.5 rounded-full mb-3"></div>
+            <h3 id="modalTitle" class="font-display text-xl font-bold text-white mb-3"></h3>
+            <p id="modalDesc" class="text-sm text-zinc-300 leading-relaxed mb-6"></p>
             <div class="flex justify-end gap-2">
-                <button id="modalCloseFooter" type="button" class="px-4 py-2 rounded-lg bg-zinc-800 text-zinc-200 text-xs font-medium hover:bg-zinc-700 cursor-pointer">Close</button>
+                <button id="modalCloseFooter" type="button" class="px-4 py-2 rounded-lg bg-white/10 text-zinc-100 text-xs font-medium hover:bg-white/20 transition-colors cursor-pointer">Close</button>
             </div>
         </div>
     </div>
